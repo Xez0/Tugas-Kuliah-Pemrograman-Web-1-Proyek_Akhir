@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>RestoDecide 72 - Data &amp; Katalog Menu Restoran</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23a6481d'/><text x='16' y='21' text-anchor='middle' fill='white' font-family='sans-serif' font-size='14' font-weight='bold'>72</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app-wrapper">
+    <!-- M13: Sidebar Kiri (E mod 2 = 0) -->
+    <aside id="sidebar-left">
+      <div class="brand-box">
+        <div class="brand-mark">
+          <span class="brand-monogram">RD</span>
+          <span class="brand-seed">72</span>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">RestoDecide <span class="seed-highlight">72</span></div>
+          <div class="brand-sub">Keputusan Dapur &bull; UNPAM</div>
+        </div>
+      </div>
+
+      <div class="nav-group-title">Navigasi Utama</div>
+      <ul class="nav-list">
+        <li>
+          <a href="index.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span class="nav-label">Beranda</span>
+          </a>
+        </li>
+        <li>
+          <a href="profil.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span class="nav-label">Profil &amp; Aturan NIM</span>
+          </a>
+        </li>
+        <li>
+          <a href="katalog.html" class="nav-link" aria-current="page">
+            <svg class="nav-icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            <span class="nav-label">Data / Katalog Menu</span>
+          </a>
+        </li>
+        <li>
+          <a href="multimedia.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="2" y1="7" x2="7" y2="7"></line><line x1="2" y1="17" x2="7" y2="17"></line><line x1="17" y1="17" x2="22" y2="17"></line><line x1="17" y1="7" x2="22" y2="7"></line></svg>
+            <span class="nav-label">Multimedia Lokal</span>
+          </a>
+        </li>
+        <li>
+          <a href="simulasi.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+            <span class="nav-label">Form Simulasi</span>
+          </a>
+        </li>
+        <li>
+          <a href="evaluasi.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            <span class="nav-label">Hasil &amp; Evaluasi</span>
+          </a>
+        </li>
+        <li>
+          <a href="frameset-demo.html" class="nav-link" target="_blank">
+            <svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+            <span class="nav-label">Demo Frame (Legacy)</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-meta">
+        <div class="student-badge-header">
+          <div class="student-avatar">HS</div>
+          <div class="student-info">
+            <div class="student-name">Hadi Sulaiman</div>
+            <div class="student-nim"><code>241011402572</code></div>
+          </div>
+        </div>
+        <div class="student-meta-chips">
+          <span class="meta-chip">05TPLM003</span>
+          <span class="meta-chip seed-chip">Seed +Rp 7.200</span>
+        </div>
+      </div>
+    </aside>
+
+    <div id="right-column">
+      <header id="header">
+        <div class="header-scope">
+          <div class="scope-badge">
+            <span class="status-dot"></span>
+            <span>Dataset 12 Menu Restoran &amp; Stok Bahan Baku</span>
+          </div>
+          <span>&bull;</span>
+          <span>Modul M7 &amp; M17</span>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="btn-toggle-theme" class="btn">Mode Gelap</button>
+          <a href="simulasi.html" class="btn btn-accent">Mulai Simulasi</a>
+        </div>
+      </header>
+
+      <main id="main-content">
+        <div class="title-row">
+          <div>
+            <h1>Data &amp; Katalog Menu Restoran</h1>
+            <p class="title-sub">
+              Daftar 12 entri menu restoran (dimulai dari ID <code>MN-072</code> dengan harga dasar <code>+Rp 7.200</code>) beserta rincian resep 7 komoditas bahan baku, kapasitas batch, dan skor keputusan.
+            </p>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <a href="simulasi.html" class="btn btn-primary">Gunakan Menu pada Simulasi</a>
+          </div>
+        </div>
+
+        <!-- Filter & Kontrol Pencarian Katalog -->
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Filter &amp; Pencarian Menu</h2>
+            <span id="info-jumlah-katalog" class="meta-note">Memuat data menu...</span>
+          </div>
+          <div class="form-grid">
+            <div class="field-group col-4">
+              <label for="filter-cari-menu">Cari Nama / ID Menu:</label>
+              <input type="text" id="filter-cari-menu" placeholder="Ketik nama hidangan atau ID..." />
+            </div>
+            <div class="field-group col-4">
+              <label for="filter-kategori-menu">Kategori Menu:</label>
+              <select id="filter-kategori-menu">
+                <option value="semua">Semua Kategori (12 Menu)</option>
+                <option value="Utama Cepat">Utama Cepat (Waktu 9 s.d. 12 mnt)</option>
+                <option value="Utama Reguler">Utama Reguler (Waktu 22 s.d. 25 mnt)</option>
+                <option value="Utama Lambat">Utama Lambat (Waktu 38 s.d. 45 mnt)</option>
+                <option value="Pendamping Sehat">Pendamping Sehat (8 mnt)</option>
+                <option value="Utama Ekonomis">Utama Ekonomis (28 mnt)</option>
+              </select>
+            </div>
+            <div class="field-group col-4">
+              <label for="filter-urut-menu">Urutan Tampilan:</label>
+              <select id="filter-urut-menu">
+                <option value="skor">Skor Keputusan Tertinggi (D mod 2 = 0)</option>
+                <option value="waktu">Waktu Masak Tercepat (B mod 3 = 1)</option>
+                <option value="harga">Harga Dasar Terendah</option>
+                <option value="id">Urutan ID Menu (MN-072 s.d. MN-083)</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Galeri Visual Hidangan Restoran Unggulan (Dirender dari KATALOG_MENU) -->
+        <section class="section-band">
+          <div class="panel-head">
+            <h2>Pratinjau Hidangan Unggulan Dapur</h2>
+            <span class="meta-note">Dokumentasi Foto Masakan Asli (Seed NIM 72: +Rp 7.200)</span>
+          </div>
+          <div class="food-grid" id="katalog-showcase-grid">
+            <!-- Diisi otomatis oleh js/app.js agar sinkron dengan KATALOG_MENU -->
+          </div>
+        </section>
+
+        <!-- Tabel 1: Katalog 12 Menu (M7 Tabel >= 10 Baris) -->
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Tabel Katalog 12 Menu Restoran</h2>
+            <span class="meta-note">Seed NIM 72: ID MN-072 &amp; Tambahan Rp 7.200</span>
+          </div>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel Katalog 12 Menu Restoran">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID Menu</th>
+                  <th>Nama Hidangan</th>
+                  <th>Kategori</th>
+                  <th class="num">Harga Ref</th>
+                  <th class="num">Seed NIM</th>
+                  <th class="num">Harga Dasar</th>
+                  <th class="num">Waktu Batch</th>
+                  <th class="num">Kapasitas</th>
+                  <th>Komposisi Resep per Porsi</th>
+                  <th class="num">Skor</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-katalog-menu">
+                <!-- Disuntikkan otomatis oleh js/app.js -->
+              </tbody>
+              <tfoot id="tfoot-katalog-menu">
+                <tr>
+                  <th colspan="3">Rekapitulasi Rata-rata Dataset</th>
+                  <th class="num">-</th>
+                  <th class="num">+Rp 7.200</th>
+                  <th class="num">-</th>
+                  <th class="num">-</th>
+                  <th class="num">-</th>
+                  <th>7 Komoditas Dapur</th>
+                  <th class="num">-</th>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </section>
+
+        <!-- Tabel 2: Stok 7 Bahan Baku (M7: colspan & rowspan) -->
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Kapasitas Stok 7 Bahan Baku Dapur</h2>
+            <span class="meta-note">Tabel dengan Rowspan &amp; Colspan (M7)</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th rowspan="2">Kelompok Bahan</th>
+                  <th rowspan="2">Kode</th>
+                  <th rowspan="2">Nama Bahan Baku</th>
+                  <th rowspan="2">Satuan</th>
+                  <th colspan="2" style="text-align: center;">Kapasitas Stok Gudang</th>
+                  <th rowspan="2" class="num">Estimasi Biaya / Unit</th>
+                  <th rowspan="2">Peruntukan Menu Utama</th>
+                </tr>
+                <tr>
+                  <th class="num">Stok Normal</th>
+                  <th class="num">Stok Kritis</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td rowspan="3"><strong>Protein Hewani</strong></td>
+                  <td><code>B01</code></td>
+                  <td>Daging Sapi Sirloin</td>
+                  <td>gram</td>
+                  <td class="num">9.000 g</td>
+                  <td class="num"><span class="text-neg">2.800 g</span></td>
+                  <td class="num">Rp 140/g</td>
+                  <td>Rawon Sapi (MN-076), Beef Bowl (MN-074), Iga Konro (MN-080)</td>
+                </tr>
+                <tr>
+                  <td><code>B02</code></td>
+                  <td>Dada Ayam Fillet</td>
+                  <td>gram</td>
+                  <td class="num">12.000 g</td>
+                  <td class="num">9.500 g</td>
+                  <td class="num">Rp 65/g</td>
+                  <td>Ayam Bakar (MN-073), Katsu (MN-079), Liwet (MN-083)</td>
+                </tr>
+                <tr>
+                  <td><code>B03</code></td>
+                  <td>Ikan Dori &amp; Udang</td>
+                  <td>gram</td>
+                  <td class="num">9.500 g</td>
+                  <td class="num">8.000 g</td>
+                  <td class="num">Rp 95/g</td>
+                  <td>Dori Matah (MN-075), Mie Seafood (MN-077), Capcay (MN-081)</td>
+                </tr>
+                <tr>
+                  <td rowspan="2"><strong>Karbohidrat &amp; Sayuran</strong></td>
+                  <td><code>B04</code></td>
+                  <td>Beras Premium &amp; Mi</td>
+                  <td>gram</td>
+                  <td class="num">28.000 g</td>
+                  <td class="num">26.000 g</td>
+                  <td class="num">Rp 18/g</td>
+                  <td>Seluruh 12 varian hidangan utama restoran</td>
+                </tr>
+                <tr>
+                  <td><code>B05</code></td>
+                  <td>Sayuran Segar Organik</td>
+                  <td>gram</td>
+                  <td class="num">14.000 g</td>
+                  <td class="num">11.000 g</td>
+                  <td class="num">Rp 25/g</td>
+                  <td>Capcay Kuah (MN-081), garnish, dan pelengkap sajian</td>
+                </tr>
+                <tr>
+                  <td rowspan="2"><strong>Bumbu &amp; Lemak</strong></td>
+                  <td><code>B06</code></td>
+                  <td>Bumbu Rempah Inti</td>
+                  <td>gram</td>
+                  <td class="num">6.000 g</td>
+                  <td class="num">5.000 g</td>
+                  <td class="num">Rp 45/g</td>
+                  <td>Rempah kuah rawon, bumbu bakar madu, dan marinasi katsu</td>
+                </tr>
+                <tr>
+                  <td><code>B07</code></td>
+                  <td>Minyak Masak &amp; Krim</td>
+                  <td>ml</td>
+                  <td class="num">7.000 ml</td>
+                  <td class="num">5.500 ml</td>
+                  <td class="num">Rp 30/ml</td>
+                  <td>Soto Betawi (MN-078), Pasta Creamy (MN-082), dan penggorengan</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th colspan="4">Total Akumulasi Stok Gudang Dapur</th>
+                  <th class="num">85.500 unit</th>
+                  <th class="num">67.800 unit</th>
+                  <th colspan="2">Dikelola dinamis oleh mesin simulasi keputusan RestoDecide 72</th>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <footer id="footer">
+        <div>
+          &copy; 2026 <strong>RestoDecide 72</strong> &bull; Hadi Sulaiman (<code>241011402572</code>) &bull; Teknik Informatika Universitas Pamulang.
+        </div>
+        <div>
+          <a href="mailto:241011402572@mahasiswa.unpam.ac.id">Kontak Mahasiswa</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Native HTML Top-Layer Recipe Dialog (closedby="any") -->
+  <dialog class="modal-dialog" id="modal-resep-dialog" closedby="any" aria-labelledby="modal-resep-title">
+    <button type="button" class="modal-close-btn" id="btn-close-modal" aria-label="Tutup dialog resep">&times;</button>
+    <div id="modal-resep-content">
+      <!-- Injected via JavaScript -->
+    </div>
+  </dialog>
+
+  <!-- Toast Container (21st.dev Notifications) -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <script src="js/dataset.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
