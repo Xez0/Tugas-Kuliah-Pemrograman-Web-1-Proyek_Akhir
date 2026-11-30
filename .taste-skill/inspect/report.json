@@ -1,0 +1,2156 @@
+{
+ "url": "evaluasi.html",
+ "at": "2026-10-26T07:12:58.597Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 5,
+   "filled": [
+    0.87,
+    0.89,
+    0.89,
+    0.84,
+    0.87
+   ],
+   "motion": {
+    "elements": 0,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 3615,
+     "screens": 4,
+     "words": 1330,
+     "img": 0,
+     "video": 0,
+     "canvas": 0,
+     "svg": 1,
+     "sections": 3,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Hasil & Evaluasi Keputusan Restoran",
+     "words": 5,
+     "chars": 35,
+     "lines": 1,
+     "size": 22,
+     "vw": 1.5,
+     "font": "IBM Plex Sans",
+     "weight": 600,
+     "tracking": -0.01,
+     "leading": 1.25,
+     "top": 77,
+     "tag": "h1",
+     "kind": "heading",
+     "align": "left",
+     "position": "left"
+    },
+    "h1": {
+     "text": "Hasil & Evaluasi Keputusan Restoran",
+     "words": 5,
+     "lines": 1,
+     "size": 22,
+     "font": "IBM Plex Sans"
+    },
+    "headings": [
+     {
+      "text": "115 / 135 porsi",
+      "words": 4,
+      "chars": 15,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "IBM Plex Sans",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.19,
+      "top": 596,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Konflik",
+      "words": 1,
+      "chars": 7,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "IBM Plex Sans",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.19,
+      "top": 616,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "90 / 45 mnt",
+      "words": 4,
+      "chars": 11,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "IBM Plex Sans",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.19,
+      "top": 616,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Rp 3.463.000",
+      "words": 2,
+      "chars": 12,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "IBM Plex Sans",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.19,
+      "top": 616,
+      "tag": "span",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 4,
+     "maxLines": 1,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 0,
+     "medianWords": 2,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "IBM Plex Sans",
+       "share": 0.97,
+       "mono": false
+      },
+      {
+       "family": "IBM Plex Mono",
+       "share": 0.03,
+       "mono": true
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      12,
+      13,
+      14,
+      16,
+      22,
+      28
+     ],
+     "sizeCount": 6,
+     "notLoaded": [],
+     "body": {
+      "font": "IBM Plex Sans",
+      "size": 13,
+      "leading": 1.5,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 6.6
+     },
+     "measureChars": 54,
+     "max": {
+      "size": 28,
+      "vw": 1.9,
+      "font": "IBM Plex Sans",
+      "text": "Konflik"
+     },
+     "monoShare": 0.03,
+     "monoProseShare": 0,
+     "monoFamilies": [
+      "IBM Plex Mono"
+     ],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.02,
+     "centerShare": 0.02,
+     "smallText": 46
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#f6f8f7",
+     "bodyBgHsl": {
+      "h": 150,
+      "s": 0.12,
+      "l": 0.97
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#f6f8f7",
+       "top": 0,
+       "hsl": {
+        "h": 150,
+        "s": 0.12,
+        "l": 0.97
+       }
+      },
+      {
+       "color": "#ffffff",
+       "top": 52,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#131416",
+       "share": 0.46
+      },
+      {
+       "color": "#525756",
+       "share": 0.34
+      },
+      {
+       "color": "#831c1e",
+       "share": 0.09
+      },
+      {
+       "color": "#c4242a",
+       "share": 0.06
+      },
+      {
+       "color": "#92400e",
+       "share": 0.02
+      }
+     ],
+     "button": {
+      "bg": "#ffffff",
+      "hsl": {
+       "h": 0,
+       "s": 0,
+       "l": 1
+      },
+      "fg": "#131416"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 9,
+     "inHero": 9,
+     "radius": 6,
+     "height": 36,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Hasil & Evaluasi →",
+      "Mode Gelap",
+      "Ubah Parameter Form",
+      "Kembali ke Form",
+      "Atur Ulang ke Default"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 14,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 16,
+     "boxRadius": 8,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 192
+      },
+      {
+       "count": 4,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 557
+      },
+      {
+       "count": 5,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 758
+      }
+     ]
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 1,
+     "fixed": false,
+     "height": 52,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "ibm plex mono",
+     "ibm plex sans"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 3615,
+    "margins": {
+     "left": 22,
+     "right": 54
+    },
+    "sections": [
+     {
+      "sel": "section.panel-raised",
+      "tag": "section",
+      "top": 319,
+      "height": 218,
+      "words": 57,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Panel Pengujian Dinamis Dosen",
+       "size": 16,
+       "tag": "h2"
+      },
+      "left": 272,
+      "right": 52,
+      "textLeft": 272,
+      "textRight": 52,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "div.kpi-strip",
+      "tag": "div",
+      "top": 557,
+      "height": 129,
+      "words": 67,
+      "media": 0,
+      "middle": 40,
+      "heading": {
+       "text": "Konflik",
+       "size": 28,
+       "tag": "span"
+      },
+      "left": 273,
+      "right": 125,
+      "textLeft": 273,
+      "textRight": 125,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.grid-12",
+      "tag": "div",
+      "top": 706,
+      "height": 635,
+      "words": 145,
+      "media": 1,
+      "middle": 62,
+      "heading": {
+       "text": "Evaluasi Konflik Aturan",
+       "size": 16,
+       "tag": "h2"
+      },
+      "left": 274,
+      "right": 54,
+      "textLeft": 274,
+      "textRight": 54,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.panel",
+      "tag": "div",
+      "top": 1361,
+      "height": 274,
+      "words": 103,
+      "media": 0,
+      "middle": 34,
+      "heading": {
+       "text": "Item Menu Tak Terpenuhi",
+       "size": 16,
+       "tag": "h2"
+      },
+      "left": 274,
+      "right": 62,
+      "textLeft": 274,
+      "textRight": 62,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.panel",
+      "tag": "div",
+      "top": 1654,
+      "height": 800,
+      "words": 355,
+      "media": 0,
+      "middle": 41,
+      "heading": {
+       "text": "Urutan Skor Keputusan Menu",
+       "size": 16,
+       "tag": "h2"
+      },
+      "left": 274,
+      "right": 54,
+      "textLeft": 274,
+      "textRight": 54,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div#evaluasi-alternatif.panel",
+      "tag": "div",
+      "top": 2474,
+      "height": 665,
+      "words": 247,
+      "media": 0,
+      "middle": 31,
+      "heading": {
+       "text": "Perbandingan 2 Alternatif Solusi",
+       "size": 16,
+       "tag": "h2"
+      },
+      "left": 274,
+      "right": 54,
+      "textLeft": 274,
+      "textRight": 54,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.panel",
+      "tag": "section",
+      "top": 3159,
+      "height": 388,
+      "words": 196,
+      "media": 0,
+      "middle": 27,
+      "heading": {
+       "text": "Dokumentasi Tiga Bukti Skenario Pengujian",
+       "size": 16,
+       "tag": "h2"
+      },
+      "left": 274,
+      "right": 54,
+      "textLeft": 274,
+      "textRight": 54,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Hasil & Evaluasi Keputusan Restoran",
+      "size": 22,
+      "top": 77,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 272,
+      "n": 7
+     },
+     {
+      "x": 253,
+      "n": 2
+     },
+     {
+      "x": 861,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 10,
+    "bodySize": 13,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0.07,
+    "voidBox": {
+     "x": 0,
+     "y": 420,
+     "w": 240,
+     "h": 360
+    }
+   },
+   "app": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "dark": false,
+    "ground": "#f6f8f7",
+    "sidebar": {
+     "w": 228,
+     "tag": "aside",
+     "links": 7,
+     "share": 0.16
+    },
+    "topbar": {
+     "h": 52
+    },
+    "canvas": {
+     "left": 44,
+     "right": 52
+    },
+    "hero": {
+     "text": "Hasil & Evaluasi Keputusan Restoran",
+     "words": 5,
+     "chars": 35,
+     "lines": 1,
+     "size": 22,
+     "vw": 1.5,
+     "font": "IBM Plex Sans",
+     "weight": 600,
+     "tracking": -0.01,
+     "leading": 1.25,
+     "top": 77,
+     "tag": "h1",
+     "kind": "heading",
+     "align": "left",
+     "position": "left"
+    },
+    "charts": 2,
+    "layout": {
+     "panels": 2,
+     "firstScreen": 2,
+     "ragged": [],
+     "voids": []
+    },
+    "tiles": 0,
+    "panels": {
+     "count": 16,
+     "radii": [
+      [
+       8,
+       15
+      ],
+      [
+       16,
+       1
+      ]
+     ],
+     "heavyBorders": 5,
+     "borderSamples": [
+      "#92400e on #fffbeb (6.84:1)",
+      "#c4242a on #ffedea (5.11:1)",
+      "#c4242a on #ffedea (5.11:1)"
+     ],
+     "heavyShadows": 0,
+     "softShadows": 0,
+     "shadowSamples": [],
+     "glass": 0
+    },
+    "chips": {
+     "count": 0,
+     "hues": 0,
+     "samples": []
+    },
+    "numbers": {
+     "cells": 19,
+     "leftAligned": 3,
+     "figures": 14,
+     "tabularShare": 1,
+     "kpiMax": 13
+    },
+    "rows": {
+     "count": 22,
+     "median": 82
+    },
+    "chartHues": 3,
+    "placeholders": [],
+    "type": {
+     "under13": 0.31,
+     "tiny": 0,
+     "tinySamples": [],
+     "sizes": [
+      12,
+      13,
+      14,
+      16,
+      22,
+      28
+     ]
+    },
+    "title": {
+     "text": "Hasil & Evaluasi Keputusan Restoran",
+     "size": 22,
+     "top": 77
+    },
+    "colourShare": 0.013
+   },
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 8,
+   "filled": [
+    0.79,
+    0.83,
+    0.83,
+    0.83,
+    0.83,
+    0.83,
+    0.83,
+    0.77
+   ],
+   "motion": {
+    "elements": 0,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 7665,
+     "screens": 7.5,
+     "words": 1330,
+     "img": 0,
+     "video": 0,
+     "canvas": 0,
+     "svg": 1,
+     "sections": 3,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 2,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Hasil & Evaluasi Keputusan Restoran",
+     "words": 5,
+     "chars": 35,
+     "lines": 1,
+     "size": 22,
+     "vw": 2.9,
+     "font": "IBM Plex Sans",
+     "weight": 600,
+     "tracking": -0.01,
+     "leading": 1.25,
+     "top": 109,
+     "tag": "h1",
+     "kind": "heading",
+     "align": "left",
+     "position": "left"
+    },
+    "h1": {
+     "text": "Hasil & Evaluasi Keputusan Restoran",
+     "words": 5,
+     "lines": 1,
+     "size": 22,
+     "font": "IBM Plex Sans"
+    },
+    "headings": [
+     {
+      "text": "90 / 45 mnt",
+      "words": 4,
+      "chars": 11,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "IBM Plex Sans",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.28,
+      "top": 1094,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Konflik",
+      "words": 1,
+      "chars": 7,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "IBM Plex Sans",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.28,
+      "top": 1114,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "115 / 135 porsi",
+      "words": 4,
+      "chars": 15,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "IBM Plex Sans",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.28,
+      "top": 1207,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Rp 3.463.000",
+      "words": 2,
+      "chars": 12,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "IBM Plex Sans",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.28,
+      "top": 1227,
+      "tag": "span",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 4,
+     "maxLines": 1,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 0,
+     "medianWords": 4,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "IBM Plex Sans",
+       "share": 0.97,
+       "mono": false
+      },
+      {
+       "family": "IBM Plex Mono",
+       "share": 0.03,
+       "mono": true
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      12,
+      13,
+      14,
+      16,
+      22,
+      28
+     ],
+     "sizeCount": 6,
+     "notLoaded": [],
+     "body": {
+      "font": "IBM Plex Sans",
+      "size": 13,
+      "leading": 1.5,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 6.6
+     },
+     "measureChars": 16,
+     "max": {
+      "size": 28,
+      "vw": 3.6,
+      "font": "IBM Plex Sans",
+      "text": "Konflik"
+     },
+     "monoShare": 0.03,
+     "monoProseShare": 0,
+     "monoFamilies": [
+      "IBM Plex Mono"
+     ],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.02,
+     "centerShare": 0.02,
+     "smallText": 46
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#f6f8f7",
+     "bodyBgHsl": {
+      "h": 150,
+      "s": 0.12,
+      "l": 0.97
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#f6f8f7",
+       "top": 0,
+       "hsl": {
+        "h": 150,
+        "s": 0.12,
+        "l": 0.97
+       }
+      },
+      {
+       "color": "#ffffff",
+       "top": 84,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      },
+      {
+       "color": "#f0f3f2",
+       "top": 490,
+       "hsl": {
+        "h": 160,
+        "s": 0.11,
+        "l": 0.95
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#131416",
+       "share": 0.46
+      },
+      {
+       "color": "#525756",
+       "share": 0.34
+      },
+      {
+       "color": "#831c1e",
+       "share": 0.09
+      },
+      {
+       "color": "#c4242a",
+       "share": 0.06
+      },
+      {
+       "color": "#92400e",
+       "share": 0.02
+      }
+     ],
+     "button": {
+      "bg": "#ffffff",
+      "hsl": {
+       "h": 0,
+       "s": 0,
+       "l": 1
+      },
+      "fg": "#131416"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 9,
+     "inHero": 9,
+     "radius": 6,
+     "height": 36,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Hasil & Evaluasi →",
+      "Mode Gelap",
+      "Ubah Parameter Form",
+      "Kembali ke Form",
+      "Atur Ulang ke Default"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 14,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 16,
+     "boxRadius": 8,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 275
+      },
+      {
+       "count": 4,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 1035
+      },
+      {
+       "count": 5,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 1369
+      },
+      {
+       "count": 4,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 3338
+      }
+     ]
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 1,
+     "fixed": false,
+     "height": 84,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "ibm plex mono",
+     "ibm plex sans"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 7665,
+    "margins": {
+     "left": 22,
+     "right": 44
+    },
+    "sections": [
+     {
+      "sel": "div.title-row",
+      "tag": "div",
+      "top": 109,
+      "height": 147,
+      "words": 39,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Hasil & Evaluasi Keputusan Restoran",
+       "size": 22,
+       "tag": "h1"
+      },
+      "left": 253,
+      "right": 43,
+      "textLeft": 253,
+      "textRight": 43,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.panel",
+      "tag": "section",
+      "top": 275,
+      "height": 195,
+      "words": 29,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Pilih Skenario untuk Dievaluasi",
+       "size": 16,
+       "tag": "h2"
+      },
+      "left": 274,
+      "right": 54,
+      "textLeft": 274,
+      "textRight": 54,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.panel-raised",
+      "tag": "section",
+      "top": 490,
+      "height": 525,
+      "words": 57,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Panel Pengujian Dinamis Dosen",
+       "size": 16,
+       "tag": "h2"
+      },
+      "left": 272,
+      "right": 52,
+      "textLeft": 272,
+      "textRight": 69,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "div.kpi-strip",
+      "tag": "div",
+      "top": 1035,
+      "height": 262,
+      "words": 67,
+      "media": 0,
+      "middle": 17,
+      "heading": {
+       "text": "Konflik",
+       "size": 28,
+       "tag": "span"
+      },
+      "left": 273,
+      "right": 64,
+      "textLeft": 273,
+      "textRight": 64,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.grid-12",
+      "tag": "div",
+      "top": 1317,
+      "height": 1001,
+      "words": 145,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "Evaluasi Konflik Aturan",
+       "size": 16,
+       "tag": "h2"
+      },
+      "left": 274,
+      "right": 54,
+      "textLeft": 274,
+      "textRight": 54,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.panel",
+      "tag": "div",
+      "top": 2338,
+      "height": 562,
+      "words": 103,
+      "media": 0,
+      "middle": 27,
+      "heading": {
+       "text": "Item Menu Tak Terpenuhi",
+       "size": 16,
+       "tag": "h2"
+      },
+      "left": 274,
+      "right": 62,
+      "textLeft": 274,
+      "textRight": 62,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.panel",
+      "tag": "div",
+      "top": 2920,
+      "height": 2198,
+      "words": 355,
+      "media": 0,
+      "middle": 40,
+      "heading": {
+       "text": "Urutan Skor Keputusan Menu",
+       "size": 16,
+       "tag": "h2"
+      },
+      "left": 274,
+      "right": 0,
+      "textLeft": 274,
+      "textRight": -108,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div#evaluasi-alternatif.panel",
+      "tag": "div",
+      "top": 5138,
+      "height": 1350,
+      "words": 247,
+      "media": 0,
+      "middle": 24,
+      "heading": {
+       "text": "Perbandingan 2 Alternatif Solusi",
+       "size": 16,
+       "tag": "h2"
+      },
+      "left": 274,
+      "right": 44,
+      "textLeft": 274,
+      "textRight": 44,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.panel",
+      "tag": "section",
+      "top": 6508,
+      "height": 1040,
+      "words": 196,
+      "media": 0,
+      "middle": 24,
+      "heading": {
+       "text": "Dokumentasi Tiga Bukti Skenario Pengujian",
+       "size": 16,
+       "tag": "h2"
+      },
+      "left": 274,
+      "right": 3,
+      "textLeft": 274,
+      "textRight": 3,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Hasil & Evaluasi Keputusan Restoran",
+      "size": 22,
+      "top": 109,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 272,
+      "n": 8
+     },
+     {
+      "x": 253,
+      "n": 2
+     }
+    ],
+    "leftBlocks": 10,
+    "bodySize": 13,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "dark": false,
+    "ground": "#f6f8f7",
+    "sidebar": {
+     "w": 228,
+     "tag": "aside",
+     "links": 7,
+     "share": 0.3
+    },
+    "topbar": {
+     "h": 84
+    },
+    "canvas": {
+     "left": 25,
+     "right": -108
+    },
+    "hero": {
+     "text": "Hasil & Evaluasi Keputusan Restoran",
+     "words": 5,
+     "chars": 35,
+     "lines": 1,
+     "size": 22,
+     "vw": 2.9,
+     "font": "IBM Plex Sans",
+     "weight": 600,
+     "tracking": -0.01,
+     "leading": 1.25,
+     "top": 109,
+     "tag": "h1",
+     "kind": "heading",
+     "align": "left",
+     "position": "left"
+    },
+    "charts": 2,
+    "layout": {
+     "panels": 2,
+     "firstScreen": 2,
+     "ragged": [],
+     "voids": []
+    },
+    "tiles": 0,
+    "panels": {
+     "count": 17,
+     "radii": [
+      [
+       8,
+       15
+      ],
+      [
+       16,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "heavyBorders": 5,
+     "borderSamples": [
+      "#92400e on #fffbeb (6.84:1)",
+      "#c4242a on #ffedea (5.11:1)",
+      "#c4242a on #ffedea (5.11:1)"
+     ],
+     "heavyShadows": 0,
+     "softShadows": 0,
+     "shadowSamples": [],
+     "glass": 0
+    },
+    "chips": {
+     "count": 0,
+     "hues": 0,
+     "samples": []
+    },
+    "numbers": {
+     "cells": 19,
+     "leftAligned": 3,
+     "figures": 14,
+     "tabularShare": 1,
+     "kpiMax": 13
+    },
+    "rows": {
+     "count": 22,
+     "median": 244
+    },
+    "chartHues": 3,
+    "placeholders": [],
+    "type": {
+     "under13": 0.31,
+     "tiny": 0,
+     "tinySamples": [],
+     "sizes": [
+      12,
+      13,
+      14,
+      16,
+      22,
+      28
+     ]
+    },
+    "title": {
+     "text": "Hasil & Evaluasi Keputusan Restoran",
+     "size": 22,
+     "top": 109
+    },
+    "colourShare": 0.019
+   },
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 11,
+   "filled": [
+    0.72,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.94
+   ],
+   "motion": {
+    "elements": 0,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 8928,
+     "screens": 10.6,
+     "words": 1316,
+     "img": 0,
+     "video": 0,
+     "canvas": 0,
+     "svg": 1,
+     "sections": 3,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 4,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Hasil & Evaluasi Keputusan Restoran",
+     "words": 5,
+     "chars": 35,
+     "lines": 2,
+     "size": 22,
+     "vw": 5.6,
+     "font": "IBM Plex Sans",
+     "weight": 600,
+     "tracking": -0.01,
+     "leading": 1.25,
+     "top": 458,
+     "tag": "h1",
+     "kind": "heading",
+     "align": "left",
+     "position": "left"
+    },
+    "h1": {
+     "text": "Hasil & Evaluasi Keputusan Restoran",
+     "words": 5,
+     "lines": 2,
+     "size": 22,
+     "font": "IBM Plex Sans"
+    },
+    "headings": [
+     {
+      "text": "Hasil & Evaluasi Keputusan Restoran",
+      "words": 5,
+      "chars": 35,
+      "lines": 2,
+      "size": 22,
+      "vw": 5.6,
+      "font": "IBM Plex Sans",
+      "weight": 600,
+      "tracking": -0.01,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.87,
+      "top": 458,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Konflik",
+      "words": 1,
+      "chars": 7,
+      "lines": 1,
+      "size": 28,
+      "vw": 7.2,
+      "font": "IBM Plex Sans",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.77,
+      "top": 1591,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "90 / 45 mnt",
+      "words": 4,
+      "chars": 11,
+      "lines": 1,
+      "size": 28,
+      "vw": 7.2,
+      "font": "IBM Plex Sans",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.77,
+      "top": 1684,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Rp 3.463.000",
+      "words": 2,
+      "chars": 12,
+      "lines": 1,
+      "size": 28,
+      "vw": 7.2,
+      "font": "IBM Plex Sans",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.77,
+      "top": 1778,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "115 / 135 porsi",
+      "words": 4,
+      "chars": 15,
+      "lines": 1,
+      "size": 28,
+      "vw": 7.2,
+      "font": "IBM Plex Sans",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.77,
+      "top": 1872,
+      "tag": "span",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 5,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 0,
+     "medianWords": 4,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "IBM Plex Sans",
+       "share": 0.98,
+       "mono": false
+      },
+      {
+       "family": "IBM Plex Mono",
+       "share": 0.02,
+       "mono": true
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      12,
+      13,
+      14,
+      16,
+      22,
+      28
+     ],
+     "sizeCount": 6,
+     "notLoaded": [],
+     "body": {
+      "font": "IBM Plex Sans",
+      "size": 13,
+      "leading": 1.5,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 6.6
+     },
+     "measureChars": 16,
+     "max": {
+      "size": 28,
+      "vw": 7.2,
+      "font": "IBM Plex Sans",
+      "text": "Konflik"
+     },
+     "monoShare": 0.02,
+     "monoProseShare": 0,
+     "monoFamilies": [
+      "IBM Plex Mono"
+     ],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.02,
+     "centerShare": 0.02,
+     "smallText": 42
+    },
+    "eyebrows": [
+     {
+      "text": "Waktu Dapur vs Tenggat Efektif (C mod 3 = 2)",
+      "above": "90 / 45 mnt",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 1661
+     },
+     {
+      "text": "Pemenuhan Porsi Pengunjung",
+      "above": "115 / 135 porsi",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 1848
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#f6f8f7",
+     "bodyBgHsl": {
+      "h": 150,
+      "s": 0.12,
+      "l": 0.97
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#f6f8f7",
+       "top": 0,
+       "hsl": {
+        "h": 150,
+        "s": 0.12,
+        "l": 0.97
+       }
+      },
+      {
+       "color": "#ffffff",
+       "top": 441,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      },
+      {
+       "color": "#f0f3f2",
+       "top": 959,
+       "hsl": {
+        "h": 160,
+        "s": 0.11,
+        "l": 0.95
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#131416",
+       "share": 0.45
+      },
+      {
+       "color": "#525756",
+       "share": 0.34
+      },
+      {
+       "color": "#831c1e",
+       "share": 0.09
+      },
+      {
+       "color": "#c4242a",
+       "share": 0.06
+      },
+      {
+       "color": "#92400e",
+       "share": 0.02
+      }
+     ],
+     "button": {
+      "bg": "#ffffff",
+      "hsl": {
+       "h": 0,
+       "s": 0,
+       "l": 1
+      },
+      "fg": "#525756"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 15,
+     "inHero": 13,
+     "radius": 6,
+     "height": 44,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Beranda →",
+      "Profil & Aturan NIM →",
+      "Data / Katalog Menu →",
+      "Multimedia Lokal →",
+      "Form Simulasi →"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 1,
+     "hairlineSamples": [
+      "aside#sidebar-left 390px"
+     ],
+     "outlinedBoxes": 14,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 15,
+     "boxRadius": 8,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 681
+      },
+      {
+       "count": 4,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 1532
+      },
+      {
+       "count": 5,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 2044
+      }
+     ]
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 0,
+     "fixed": false,
+     "height": 121,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "ibm plex mono",
+     "ibm plex sans"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 8928,
+    "margins": {
+     "left": 28,
+     "right": 19
+    },
+    "sections": [
+     {
+      "sel": "aside#sidebar-left",
+      "tag": "aside",
+      "top": 0,
+      "height": 320,
+      "words": 29,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": 24,
+      "right": 83,
+      "textLeft": 24,
+      "textRight": 83,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "header#header",
+      "tag": "header",
+      "top": 320,
+      "height": 121,
+      "words": 14,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": 28,
+      "right": 84,
+      "textLeft": 28,
+      "textRight": 84,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.title-row",
+      "tag": "div",
+      "top": 458,
+      "height": 203,
+      "words": 39,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Hasil & Evaluasi Keputusan Restoran",
+       "size": 22,
+       "tag": "h1"
+      },
+      "left": 25,
+      "right": 45,
+      "textLeft": 25,
+      "textRight": 45,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.panel",
+      "tag": "section",
+      "top": 681,
+      "height": 258,
+      "words": 29,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Pilih Skenario untuk Dievaluasi",
+       "size": 16,
+       "tag": "h2"
+      },
+      "left": 46,
+      "right": 46,
+      "textLeft": 46,
+      "textRight": 82,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.panel-raised",
+      "tag": "section",
+      "top": 959,
+      "height": 553,
+      "words": 57,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Panel Pengujian Dinamis Dosen",
+       "size": 16,
+       "tag": "h2"
+      },
+      "left": 44,
+      "right": 44,
+      "textLeft": 44,
+      "textRight": 46,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div#evaluasi-konten-dinamis",
+      "tag": "div",
+      "top": 1532,
+      "height": 6185,
+      "words": 917,
+      "media": 1,
+      "middle": 190,
+      "heading": {
+       "text": "Konflik",
+       "size": 28,
+       "tag": "span"
+      },
+      "left": 45,
+      "right": 0,
+      "textLeft": 45,
+      "textRight": -258,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.panel",
+      "tag": "section",
+      "top": 7737,
+      "height": 1061,
+      "words": 196,
+      "media": 0,
+      "middle": 101,
+      "heading": {
+       "text": "Dokumentasi Tiga Bukti Skenario Pengujian",
+       "size": 16,
+       "tag": "h2"
+      },
+      "left": 46,
+      "right": 0,
+      "textLeft": 46,
+      "textRight": -147,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Hasil & Evaluasi Keputusan Restoran",
+      "size": 22,
+      "top": 458,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 44,
+      "n": 8
+     },
+     {
+      "x": 25,
+      "n": 2
+     }
+    ],
+    "leftBlocks": 10,
+    "bodySize": 13,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "dark": false,
+    "ground": "#f6f8f7",
+    "sidebar": null,
+    "topbar": null,
+    "canvas": {
+     "left": 28,
+     "right": -258
+    },
+    "hero": {
+     "text": "Hasil & Evaluasi Keputusan Restoran",
+     "words": 5,
+     "chars": 35,
+     "lines": 2,
+     "size": 22,
+     "vw": 5.6,
+     "font": "IBM Plex Sans",
+     "weight": 600,
+     "tracking": -0.01,
+     "leading": 1.25,
+     "top": 458,
+     "tag": "h1",
+     "kind": "heading",
+     "align": "left",
+     "position": "left"
+    },
+    "charts": 2,
+    "layout": {
+     "panels": 1,
+     "firstScreen": 1,
+     "ragged": [],
+     "voids": []
+    },
+    "tiles": 0,
+    "panels": {
+     "count": 15,
+     "radii": [
+      [
+       8,
+       14
+      ],
+      [
+       16,
+       1
+      ]
+     ],
+     "heavyBorders": 5,
+     "borderSamples": [
+      "#92400e on #fffbeb (6.84:1)",
+      "#c4242a on #ffedea (5.11:1)",
+      "#c4242a on #ffedea (5.11:1)"
+     ],
+     "heavyShadows": 0,
+     "softShadows": 0,
+     "shadowSamples": [],
+     "glass": 0
+    },
+    "chips": {
+     "count": 0,
+     "hues": 0,
+     "samples": []
+    },
+    "numbers": {
+     "cells": 19,
+     "leftAligned": 3,
+     "figures": 13,
+     "tabularShare": 1,
+     "kpiMax": 13
+    },
+    "rows": {
+     "count": 22,
+     "median": 244
+    },
+    "chartHues": 3,
+    "placeholders": [],
+    "type": {
+     "under13": 0.31,
+     "tiny": 0,
+     "tinySamples": [],
+     "sizes": [
+      12,
+      13,
+      14,
+      16,
+      22,
+      28
+     ]
+    },
+    "title": {
+     "text": "Hasil & Evaluasi Keputusan Restoran",
+     "size": 22,
+     "top": 458
+    },
+    "colourShare": 0.061
+   },
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "WARN",
+   "id": "heavy-borders",
+   "width": 1440,
+   "message": "5 panel borders are dark against their ground: #92400e on #fffbeb (6.84:1) | #c4242a on #ffedea (5.11:1) | #c4242a on #ffedea (5.11:1)",
+   "fix": "A panel border is a whisper: about 1.1–1.3:1 against its ground on a light screen (#e5e7eb–#ededed on white), and about 1.2–1.5:1 on a dark one (#1a1a1a on #000, #2e2e2e on #111). Darker lines turn the screen into a grid of boxes; keep the stronger line for controls.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "C:\\Users\\DELL\\Downloads\\tugas-kuliah\\proyek-akhir-web1-241011402572\\.taste-skill\\inspect\\desktop-fold.jpg",
+   "pages": [
+    "C:\\Users\\DELL\\Downloads\\tugas-kuliah\\proyek-akhir-web1-241011402572\\.taste-skill\\inspect\\desktop-page-01.jpg",
+    "C:\\Users\\DELL\\Downloads\\tugas-kuliah\\proyek-akhir-web1-241011402572\\.taste-skill\\inspect\\desktop-page-02.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "C:\\Users\\DELL\\Downloads\\tugas-kuliah\\proyek-akhir-web1-241011402572\\.taste-skill\\inspect\\tablet-fold.jpg",
+   "pages": [
+    "C:\\Users\\DELL\\Downloads\\tugas-kuliah\\proyek-akhir-web1-241011402572\\.taste-skill\\inspect\\tablet-page-01.jpg",
+    "C:\\Users\\DELL\\Downloads\\tugas-kuliah\\proyek-akhir-web1-241011402572\\.taste-skill\\inspect\\tablet-page-02.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "C:\\Users\\DELL\\Downloads\\tugas-kuliah\\proyek-akhir-web1-241011402572\\.taste-skill\\inspect\\mobile-fold.jpg",
+   "pages": [
+    "C:\\Users\\DELL\\Downloads\\tugas-kuliah\\proyek-akhir-web1-241011402572\\.taste-skill\\inspect\\mobile-page-01.jpg",
+    "C:\\Users\\DELL\\Downloads\\tugas-kuliah\\proyek-akhir-web1-241011402572\\.taste-skill\\inspect\\mobile-page-02.jpg"
+   ],
+   "film": []
+  }
+ ]
+}
