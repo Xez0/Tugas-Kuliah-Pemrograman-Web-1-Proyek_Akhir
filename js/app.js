@@ -35,6 +35,112 @@ function ringkasResep(resep) {
     .join(", ");
 }
 
+// Helper CRUD Bersama: Tambah, Ubah, Hapus & Isi Panel Editor Menu (tanpa duplikasi)
+function buatIdMenuBaru(katalog) {
+  const maksAngka = katalog.reduce((maks, m) => Math.max(maks, Number(String(m.id).replace(/\D/g, "")) || 0), 81);
+  return "MN-" + String(Math.max(82, maksAngka + 1)).padStart(3, "0");
+}
+
+function simpanMenuKeState(state, targetId, formNilai) {
+  const nama = String(formNilai.nama || "").trim();
+  if (!nama) return { ok: false, pesan: "Isi nama menu terlebih dahulu." };
+  const hargaReferensi = Math.max(1000, Number(formNilai.hargaReferensi || 18000));
+  const hargaDasarBaru = hargaReferensi + IDENTITAS_PROYEK.tambahanHargaSeed;
+  const hargaJual = Math.max(1000, Number(formNilai.hargaJual || (hargaDasarBaru + 8000)));
+  const waktuMenit = Math.max(1, Number(formNilai.waktuMenit || 10));
+  const resep = { ...formNilai.resep };
+
+  state.menuTambahan = state.menuTambahan || [];
+  state.resepKustom = state.resepKustom || {};
+  state.menuDihapus = state.menuDihapus || [];
+
+  if (targetId === "__baru__") {
+    const idBaru = buatIdMenuBaru(getKatalogAktif(state));
+    state.menuTambahan.push({ id: idBaru, nama, hargaReferensi, hargaJual, waktuMenit, porsiDefault: 10, resep });
+    return { ok: true, id: idBaru, pesan: `${idBaru} (${nama}) ditambahkan.` };
+  }
+
+  const idx = state.menuTambahan.findIndex((t) => t.id === targetId);
+  if (idx >= 0) {
+    Object.assign(state.menuTambahan[idx], { nama, hargaReferensi, hargaJual, waktuMenit, resep });
+  } else {
+    state.resepKustom[targetId] = { nama, hargaReferensi, hargaJual, waktuMenit, resep };
+  }
+  return { ok: true, id: targetId, pesan: `Menu ${targetId} (${nama}) diperbarui.` };
+}
+
+function hapusMenuDariState(state, targetId) {
+  const aktif = getKatalogAktif(state);
+  if (aktif.length <= 1) return { ok: false, pesan: "Minimal 1 menu harus tersisa di katalog." };
+  const adaTambahan = (state.menuTambahan || []).some((t) => t.id === targetId);
+  if (adaTambahan) {
+    state.menuTambahan = state.menuTambahan.filter((t) => t.id !== targetId);
+  } else {
+    state.menuDihapus = Array.from(new Set([...(state.menuDihapus || []), targetId]));
+  }
+  if (state.resepKustom) delete state.resepKustom[targetId];
+  if (state.menuDipilih) delete state.menuDipilih[targetId];
+  return { ok: true, pesan: `Menu ${targetId} dihapus dari katalog.` };
+}
+
+function bindEditorCrudMenu(cfg) {
+  const sel = document.getElementById(cfg.selectId);
+  const elNama = document.getElementById(cfg.namaId);
+  const elWaktu = document.getElementById(cfg.waktuId);
+  const elHarga = document.getElementById(cfg.hargaId);
+  const elJual = document.getElementById(cfg.jualId);
+  const btnSimpan = document.getElementById(cfg.btnSimpanId);
+  const btnHapus = document.getElementById(cfg.btnHapusId);
+  const elInfo = document.getElementById(cfg.infoId);
+  if (!sel) return null;
+
+  function isi(targetId) {
+    const katalog = getKatalogAktif(cfg.getState());
+    const m = katalog.find((x) => x.id === targetId);
+    if (elNama) elNama.value = m ? m.nama : "";
+    if (elWaktu) elWaktu.value = m ? m.waktuMenit : 10;
+    if (elHarga) elHarga.value = m ? m.hargaReferensi : 18000;
+    if (elJual) elJual.value = m ? m.hargaJual : 33000;
+    if (btnHapus) btnHapus.hidden = !m;
+    for (const b of BAHAN_BAKU) {
+      const elB = document.getElementById(cfg.bahanPrefix + b.id);
+      if (elB) elB.value = m ? (m.resep[b.id] || 0) : (b.id === "B02" || b.id === "B04" ? 1 : 0);
+    }
+  }
+
+  function muatOpsi(selected = "__baru__") {
+    const katalog = getKatalogAktif(cfg.getState());
+    sel.innerHTML = `<option value="__baru__">+ Tambah Menu Baru</option>` +
+      katalog.map((m) => `<option value="${m.id}">${m.id} - ${m.nama}</option>`).join("");
+    sel.value = katalog.some((m) => m.id === selected) ? selected : "__baru__";
+    isi(sel.value);
+  }
+
+  sel.addEventListener("change", () => isi(sel.value));
+
+  btnSimpan?.addEventListener("click", () => {
+    const resep = {};
+    for (const b of BAHAN_BAKU) resep[b.id] = Number(document.getElementById(cfg.bahanPrefix + b.id)?.value || 0);
+    const res = cfg.onSave(sel.value, {
+      nama: elNama?.value,
+      waktuMenit: elWaktu?.value,
+      hargaReferensi: elHarga?.value,
+      hargaJual: elJual?.value,
+      resep
+    });
+    if (elInfo) elInfo.textContent = res.pesan;
+    if (res.ok) muatOpsi(res.id);
+  });
+
+  btnHapus?.addEventListener("click", () => {
+    const res = cfg.onDelete(sel.value);
+    if (elInfo) elInfo.textContent = res.pesan;
+    if (res.ok) muatOpsi("__baru__");
+  });
+
+  return { muatOpsi, pilih: (id) => { muatOpsi(id); elNama?.focus(); } };
+}
+
 // 0. Navigasi Popover Responsif (<= 960px topbar, > 960px sidebar kiri)
 function initResponsiveNav() {
   const btn = document.getElementById("btn-nav-toggle");
@@ -58,11 +164,18 @@ function initResponsiveNav() {
   sync();
 }
 
-// 1. Beranda: 5 menu skor tertinggi
+// 1. Beranda: 5 menu skor tertinggi dari katalog aktif
 function initBeranda() {
   const tbody = document.getElementById("beranda-ringkasan-menu");
   if (!tbody) return;
-  const hasil = jalankanSimulasiRestoran(PRESET_SKENARIO.normal);
+  const saved = ambilInputTersimpan();
+  const baseNormal = {
+    ...PRESET_SKENARIO.normal,
+    menuTambahan: saved.menuTambahan || [],
+    resepKustom: saved.resepKustom || {},
+    menuDihapus: saved.menuDihapus || []
+  };
+  const hasil = jalankanSimulasiRestoran(baseNormal);
   const lima = hasil.solusiUtama?.rincianMenu.slice(0, 5) || [];
   tbody.innerHTML = lima.map((m, i) => `
     <tr>
@@ -75,7 +188,7 @@ function initBeranda() {
     </tr>`).join("");
 }
 
-// 2. Katalog: Filter, Urut, Best Seller, Modal/Jual/Margin & Tfoot rata-rata
+// 2. Katalog: Filter, Urut, Best Seller & CRUD Menu Penuh
 function initKatalog() {
   const tbody = document.getElementById("tbody-katalog-menu");
   const tfoot = document.getElementById("tfoot-katalog-menu");
@@ -83,11 +196,37 @@ function initKatalog() {
   const inpCari = document.getElementById("filter-cari-menu");
   const selKat = document.getElementById("filter-kategori-menu");
   const selUrut = document.getElementById("filter-urut-menu");
+  const panelCrud = document.getElementById("panel-crud-katalog");
   if (!tbody) return;
 
-  const data = KATALOG_MENU.map((m) => ({ ...m, ...hitungSkorKeputusanMenu(m, true) }));
+  let state = ambilInputTersimpan();
+
+  const editor = bindEditorCrudMenu({
+    selectId: "kat-edit-id",
+    namaId: "kat-edit-nama",
+    waktuId: "kat-edit-waktu",
+    hargaId: "kat-edit-harga",
+    jualId: "kat-edit-jual",
+    bahanPrefix: "kat-edit-",
+    btnSimpanId: "btn-kat-simpan",
+    btnHapusId: "btn-kat-hapus",
+    infoId: "info-crud-katalog",
+    getState: () => state,
+    onSave: (targetId, payload) => {
+      const res = simpanMenuKeState(state, targetId, payload);
+      if (res.ok) { simpanInputSimulasi(state); render(); }
+      return res;
+    },
+    onDelete: (targetId) => {
+      const res = hapusMenuDariState(state, targetId);
+      if (res.ok) { simpanInputSimulasi(state); render(); }
+      return res;
+    }
+  });
 
   function render() {
+    const katalog = getKatalogAktif(state);
+    const data = katalog.map((m) => ({ ...m, ...hitungSkorKeputusanMenu(m, true) }));
     const q = (inpCari?.value || "").trim().toLowerCase();
     const kat = selKat?.value || "semua";
     const urut = selUrut?.value || "skor";
@@ -102,9 +241,9 @@ function initKatalog() {
         return b.skorKeputusan - a.skorKeputusan;
       });
 
-    if (info) info.textContent = `${list.length} dari ${KATALOG_MENU.length} menu`;
+    if (info) info.textContent = `${list.length} dari ${katalog.length} menu`;
     if (list.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;">Tidak ada menu yang cocok.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;">Tidak ada menu yang cocok.</td></tr>`;
       if (tfoot) tfoot.innerHTML = "";
       return;
     }
@@ -118,6 +257,12 @@ function initKatalog() {
         <td class="num" data-label="Jual & Margin"><strong>${formatRupiah(m.hargaJual)}</strong><div class="field-hint text-pos">+${formatRupiah(m.marginPorsi)}</div></td>
         <td class="num" data-label="Waktu">${m.waktuMenit} mnt</td>
         <td class="num" data-label="Skor"><strong>${m.skorKeputusan}</strong></td>
+        <td data-label="Aksi">
+          <div class="btn-row" style="gap: 4px; flex-wrap: nowrap;">
+            <button type="button" class="btn btn-sm" data-kat-ubah="${m.id}">Ubah</button>
+            <button type="button" class="btn btn-sm btn-danger" data-kat-hapus="${m.id}">Hapus</button>
+          </div>
+        </td>
       </tr>`).join("");
 
     if (tfoot) {
@@ -134,17 +279,45 @@ function initKatalog() {
           <th class="num" data-label="Rata Jual"><strong>${formatRupiah(avgJual)}</strong><div class="field-hint text-pos">+${formatRupiah(avgMargin)}</div></th>
           <th class="num" data-label="Rata Waktu">${avgWaktu} mnt</th>
           <th class="num" data-label="Rata Skor">${avgSkor}</th>
+          <th data-label="Aksi">&mdash;</th>
         </tr>`;
     }
   }
 
+  tbody.addEventListener("click", (e) => {
+    const btnUbah = e.target.closest("[data-kat-ubah]");
+    const btnHapus = e.target.closest("[data-kat-hapus]");
+    if (btnUbah) {
+      if (panelCrud) panelCrud.open = true;
+      editor?.pilih(btnUbah.getAttribute("data-kat-ubah"));
+      panelCrud?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    } else if (btnHapus) {
+      const res = hapusMenuDariState(state, btnHapus.getAttribute("data-kat-hapus"));
+      const elInfo = document.getElementById("info-crud-katalog");
+      if (elInfo) elInfo.textContent = res.pesan;
+      if (res.ok) { simpanInputSimulasi(state); editor?.muatOpsi("__baru__"); render(); }
+    }
+  });
+
+  document.getElementById("btn-kat-reset")?.addEventListener("click", () => {
+    state.menuTambahan = [];
+    state.resepKustom = {};
+    state.menuDihapus = [];
+    simpanInputSimulasi(state);
+    editor?.muatOpsi("__baru__");
+    const elInfo = document.getElementById("info-crud-katalog");
+    if (elInfo) elInfo.textContent = "Katalog dikembalikan ke 10 menu bawaan.";
+    render();
+  });
+
   inpCari?.addEventListener("input", render);
   selKat?.addEventListener("change", render);
   selUrut?.addEventListener("change", render);
+  editor?.muatOpsi("__baru__");
   render();
 }
 
-// 3. Form Simulasi Ringkas (M8 + Kapasitas + Promo + Kelola Resep)
+// 3. Form Simulasi (M8 + Preset + Input Manual Bebas + CRUD Menu/Resep)
 function initSimulasi() {
   const form = document.getElementById("form-simulasi-restoran");
   if (!form) return;
@@ -152,13 +325,13 @@ function initSimulasi() {
   const wadahStok = document.getElementById("wadah-input-stok");
   const wadahMenu = document.getElementById("wadah-pilihan-menu");
   const selGangguan = document.getElementById("input-menu-terdampak");
-  const selResep = document.getElementById("resep-pilih-menu");
   const ringkasan = document.getElementById("ringkasan-hasil-simulasi");
 
   let awalState = ambilInputTersimpan();
   let kodeAktif = awalState.kode || "normal";
   let menuTambahanAktif = JSON.parse(JSON.stringify(awalState.menuTambahan || []));
   let resepKustomAktif = JSON.parse(JSON.stringify(awalState.resepKustom || {}));
+  let menuDihapusAktif = JSON.parse(JSON.stringify(awalState.menuDihapus || []));
 
   const syncAria = (el) => { if (el?.matches?.("input, select, textarea")) el.setAttribute("aria-invalid", el.matches(":user-invalid") ? "true" : "false"); };
   form.querySelectorAll("input, select, textarea").forEach(syncAria);
@@ -174,8 +347,12 @@ function initSimulasi() {
       </div>`).join("");
   }
 
+  function katalogState() {
+    return { menuTambahan: menuTambahanAktif, resepKustom: resepKustomAktif, menuDihapus: menuDihapusAktif };
+  }
+
   function renderTabelMenuDanSelect(porsiMap = {}) {
-    const katalog = getKatalogAktif({ menuTambahan: menuTambahanAktif, resepKustom: resepKustomAktif });
+    const katalog = getKatalogAktif(katalogState());
     if (wadahMenu) {
       wadahMenu.innerHTML = katalog.map((m) => {
         const porsi = porsiMap[m.id] ?? m.porsiDefault;
@@ -190,27 +367,16 @@ function initSimulasi() {
       }).join("");
     }
     const opts = katalog.map((m) => `<option value="${m.id}">${m.id} - ${m.nama}</option>`).join("");
-    if (selGangguan) { const v = selGangguan.value; selGangguan.innerHTML = opts; if (v) selGangguan.value = v; }
-    if (selResep) { const v = selResep.value; selResep.innerHTML = `<option value="__baru__">+ Tambah Menu Baru</option>` + opts; if (v) selResep.value = v; }
+    if (selGangguan) { const v = selGangguan.value; selGangguan.innerHTML = opts; if (katalog.some((m) => m.id === v)) selGangguan.value = v; }
   }
 
-  function muatResepKePanel(id) {
-    const katalog = getKatalogAktif({ menuTambahan: menuTambahanAktif, resepKustom: resepKustomAktif });
-    const m = katalog.find((x) => x.id === id);
-    const namaEl = document.getElementById("resep-nama");
-    document.getElementById("resep-harga").value = m ? m.hargaReferensi : 18000;
-    document.getElementById("resep-waktu").value = m ? m.waktuMenit : 10;
-    document.getElementById("resep-porsi-baru").value = m ? (Number(document.getElementById("porsi-" + m.id)?.value) || m.porsiDefault) : 10;
-    if (namaEl) { namaEl.value = m ? m.nama : ""; namaEl.disabled = !!m; }
-    for (const b of BAHAN_BAKU) {
-      document.getElementById("resep-" + b.id).value = m ? (m.resep[b.id] || 0) : (b.id === "B02" || b.id === "B04" ? 1 : 0);
-    }
-  }
-
-  function isiForm(preset) {
+  function isiForm(preset, pertahankanKatalog = true) {
     kodeAktif = preset.kode || "kustom";
-    menuTambahanAktif = JSON.parse(JSON.stringify(preset.menuTambahan || []));
-    resepKustomAktif = JSON.parse(JSON.stringify(preset.resepKustom || {}));
+    if (!pertahankanKatalog) {
+      menuTambahanAktif = JSON.parse(JSON.stringify(preset.menuTambahan || []));
+      resepKustomAktif = JSON.parse(JSON.stringify(preset.resepKustom || {}));
+      menuDihapusAktif = JSON.parse(JSON.stringify(preset.menuDihapus || []));
+    }
     renderTabelMenuDanSelect(preset.menuDipilih || {});
 
     document.getElementById("input-nama-skenario").value = preset.namaSkenario || "Simulasi Kustom";
@@ -220,7 +386,7 @@ function initSimulasi() {
     document.getElementById("input-anggaran").value = preset.batasAnggaran;
     document.getElementById("input-waktu-normal").value = preset.waktuNormalMenit;
     document.getElementById("input-catatan").value = preset.catatanOperasional || "";
-    if (selGangguan) selGangguan.value = preset.menuTerdampakId || "MN-076";
+    if (selGangguan && preset.menuTerdampakId) selGangguan.value = preset.menuTerdampakId;
 
     form.querySelectorAll('input[name="modePerubahanMendadak"]').forEach((r) => { r.checked = r.value === (preset.modePerubahanMendadak || "cancel"); });
     for (const b of BAHAN_BAKU) {
@@ -236,7 +402,7 @@ function initSimulasi() {
       stokBahan[b.id] = raw === "" || raw === undefined ? 0 : Number(raw);
     }
     const menuDipilih = {};
-    for (const m of getKatalogAktif({ menuTambahan: menuTambahanAktif, resepKustom: resepKustomAktif })) {
+    for (const m of getKatalogAktif(katalogState())) {
       const chk = document.getElementById("chk-" + m.id)?.checked;
       const p = Number(document.getElementById("porsi-" + m.id)?.value || 0);
       if (chk && p > 0) menuDipilih[m.id] = p;
@@ -255,12 +421,13 @@ function initSimulasi() {
       batasAnggaran: ra === "" ? 0 : Number(ra),
       waktuNormalMenit: rw === "" ? 0 : Number(rw),
       modePerubahanMendadak: form.querySelector('input[name="modePerubahanMendadak"]:checked')?.value || "cancel",
-      menuTerdampakId: selGangguan?.value || "MN-076",
+      menuTerdampakId: selGangguan?.value || "",
       catatanOperasional: document.getElementById("input-catatan")?.value || "",
       stokBahan,
       menuDipilih,
+      menuTambahan: menuTambahanAktif,
       resepKustom: resepKustomAktif,
-      menuTambahan: menuTambahanAktif
+      menuDihapus: menuDihapusAktif
     };
   }
 
@@ -293,47 +460,83 @@ function initSimulasi() {
       </div>`;
   }
 
-  selResep?.addEventListener("change", (e) => muatResepKePanel(e.target.value));
-  document.getElementById("btn-simpan-resep")?.addEventListener("click", () => {
-    const target = selResep?.value || "__baru__";
-    const resepBaru = {};
-    for (const b of BAHAN_BAKU) resepBaru[b.id] = Number(document.getElementById("resep-" + b.id)?.value || 0);
-    const hargaReferensi = Number(document.getElementById("resep-harga")?.value || 18000);
-    const waktuMenit = Number(document.getElementById("resep-waktu")?.value || 10);
-    const porsi = Number(document.getElementById("resep-porsi-baru")?.value || 10);
-    const dataSaatIni = bacaForm();
-
-    if (target === "__baru__") {
-      const nama = (document.getElementById("resep-nama")?.value || "").trim();
-      if (!nama) { document.getElementById("info-simpan-resep").textContent = "Isi nama menu terlebih dahulu."; return; }
-      const idBaru = "MN-0" + (82 + menuTambahanAktif.length);
-      menuTambahanAktif.push({ id: idBaru, nama, hargaReferensi, hargaJual: hargaReferensi + 15200, waktuMenit, porsiDefault: porsi, resep: resepBaru });
-      dataSaatIni.menuDipilih[idBaru] = porsi;
-      document.getElementById("info-simpan-resep").textContent = `${idBaru} (${nama}) ditambahkan.`;
-    } else {
-      const idx = menuTambahanAktif.findIndex((t) => t.id === target);
-      if (idx >= 0) Object.assign(menuTambahanAktif[idx], { hargaReferensi, waktuMenit, resep: resepBaru });
-      else resepKustomAktif[target] = { hargaReferensi, waktuMenit, resep: resepBaru };
-      dataSaatIni.menuDipilih[target] = porsi;
-      document.getElementById("info-simpan-resep").textContent = `Resep ${target} diperbarui.`;
+  const editorSim = bindEditorCrudMenu({
+    selectId: "resep-pilih-menu",
+    namaId: "resep-nama",
+    waktuId: "resep-waktu",
+    hargaId: "resep-harga",
+    jualId: "resep-jual",
+    bahanPrefix: "resep-",
+    btnSimpanId: "btn-simpan-resep",
+    btnHapusId: "btn-hapus-resep",
+    infoId: "info-simpan-resep",
+    getState: bacaForm,
+    onSave: (targetId, payload) => {
+      const dataSaatIni = bacaForm();
+      const res = simpanMenuKeState(dataSaatIni, targetId, payload);
+      if (!res.ok) return res;
+      menuTambahanAktif = dataSaatIni.menuTambahan;
+      resepKustomAktif = dataSaatIni.resepKustom;
+      menuDihapusAktif = dataSaatIni.menuDihapus;
+      if (targetId === "__baru__") {
+        const p = Number(document.getElementById("resep-porsi-baru")?.value || 10);
+        dataSaatIni.menuDipilih[res.id] = p;
+      }
+      renderTabelMenuDanSelect(dataSaatIni.menuDipilih);
+      jalankan();
+      return res;
+    },
+    onDelete: (targetId) => {
+      const dataSaatIni = bacaForm();
+      const res = hapusMenuDariState(dataSaatIni, targetId);
+      if (!res.ok) return res;
+      menuTambahanAktif = dataSaatIni.menuTambahan;
+      resepKustomAktif = dataSaatIni.resepKustom;
+      menuDihapusAktif = dataSaatIni.menuDihapus;
+      renderTabelMenuDanSelect(dataSaatIni.menuDipilih);
+      jalankan();
+      return res;
     }
-    renderTabelMenuDanSelect(dataSaatIni.menuDipilih);
-    jalankan();
   });
 
   document.querySelectorAll("[data-preset]").forEach((b) => b.addEventListener("click", () => {
     const p = PRESET_SKENARIO[b.getAttribute("data-preset")];
-    if (p) { isiForm(JSON.parse(JSON.stringify(p))); jalankan(); }
+    if (p) { isiForm(JSON.parse(JSON.stringify(p)), true); editorSim?.muatOpsi("__baru__"); jalankan(); }
   }));
+
+  document.getElementById("btn-input-manual")?.addEventListener("click", () => {
+    const blanko = {
+      kode: "manual",
+      namaSkenario: "Simulasi Manual Versi Saya",
+      kapasitasKursi: 90,
+      jumlahPengunjung: 50,
+      promoPersen: 0,
+      batasAnggaran: 1500000,
+      waktuNormalMenit: 45,
+      modePerubahanMendadak: "reschedule",
+      menuTerdampakId: getKatalogAktif(katalogState())[0]?.id || "",
+      catatanOperasional: "",
+      stokBahan: { B01: 40, B02: 50, B03: 40, B04: 120 },
+      menuDipilih: {}
+    };
+    isiForm(blanko, true);
+    jalankan();
+    document.getElementById("input-nama-skenario")?.focus();
+  });
+
   form.addEventListener("submit", (e) => { e.preventDefault(); jalankan(); ringkasan?.scrollIntoView({ behavior: "smooth" }); });
   let tDebounce;
   form.addEventListener("input", () => { kodeAktif = "kustom"; clearTimeout(tDebounce); tDebounce = setTimeout(jalankan, 150); });
   form.addEventListener("change", () => { kodeAktif = "kustom"; jalankan(); });
-  form.addEventListener("reset", () => setTimeout(() => { isiForm(JSON.parse(JSON.stringify(PRESET_SKENARIO.normal))); jalankan(); }, 10));
+  form.addEventListener("reset", () => setTimeout(() => {
+    isiForm(JSON.parse(JSON.stringify(PRESET_SKENARIO.normal)), false);
+    editorSim?.muatOpsi("__baru__");
+    jalankan();
+  }, 10));
 
   const qp = new URLSearchParams(window.location.search).get("preset");
-  isiForm(qp && PRESET_SKENARIO[qp] ? JSON.parse(JSON.stringify(PRESET_SKENARIO[qp])) : awalState);
-  muatResepKePanel("__baru__");
+  isiForm(qp && PRESET_SKENARIO[qp] ? JSON.parse(JSON.stringify(PRESET_SKENARIO[qp])) : awalState, !qp);
+  editorSim?.muatOpsi("__baru__");
   jalankan();
 }
 
@@ -458,7 +661,9 @@ function initEvaluasi() {
 
   document.querySelectorAll("[data-eval-preset]").forEach((b) => b.addEventListener("click", () => {
     const p = PRESET_SKENARIO[b.getAttribute("data-eval-preset")];
-    if (p) render(JSON.parse(JSON.stringify(p)));
+    if (!p) return;
+    const prev = ambilInputTersimpan();
+    render({ ...JSON.parse(JSON.stringify(p)), menuTambahan: prev.menuTambahan || [], resepKustom: prev.resepKustom || {}, menuDihapus: prev.menuDihapus || [] });
   }));
 
   const terapkanParameter = () => {
@@ -479,7 +684,10 @@ function initEvaluasi() {
   ["param-pengunjung", "param-kapasitas", "param-promo", "param-anggaran", "param-waktu", "param-sapi"].forEach((id) => {
     document.getElementById(id)?.addEventListener("input", () => { clearTimeout(td); td = setTimeout(terapkanParameter, 180); });
   });
-  document.getElementById("btn-reset-evaluasi")?.addEventListener("click", () => render(JSON.parse(JSON.stringify(PRESET_SKENARIO.konflik))));
+  document.getElementById("btn-reset-evaluasi")?.addEventListener("click", () => {
+    const prev = ambilInputTersimpan();
+    render({ ...JSON.parse(JSON.stringify(PRESET_SKENARIO.konflik)), menuTambahan: prev.menuTambahan || [], resepKustom: prev.resepKustom || {}, menuDihapus: prev.menuDihapus || [] });
+  });
 
   render(ambilInputTersimpan());
 }

@@ -68,6 +68,7 @@
                 <option value="Cepat">Cepat (8-12 mnt)</option>
                 <option value="Sedang">Sedang (18-20 mnt)</option>
                 <option value="Lama">Lama (35-45 mnt)</option>
+                <option value="Kustom">Menu Kustom</option>
               </select>
             </div>
             <div class="field-group">
@@ -83,12 +84,37 @@
           </div>
         </section>
 
+        <details class="soft-box" id="panel-crud-katalog">
+          <summary>Kelola Menu Katalog (Tambah / Ubah / Hapus)</summary>
+          <div class="grid-3">
+            <div class="field-group"><label for="kat-edit-id">Mode / Target:</label><select id="kat-edit-id"><option value="__baru__">+ Tambah Menu Baru</option></select></div>
+            <div class="field-group"><label for="kat-edit-nama">Nama Menu:</label><input type="text" id="kat-edit-nama" placeholder="Contoh: Sate Taichan" /></div>
+            <div class="field-group"><label for="kat-edit-waktu">Waktu Masak (Mnt):</label><input type="number" id="kat-edit-waktu" value="10" min="1" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field-group"><label for="kat-edit-harga">Harga Ref (Modal +7.200):</label><input type="number" id="kat-edit-harga" value="18000" min="1000" step="500" /></div>
+            <div class="field-group"><label for="kat-edit-jual">Harga Jual (Rp):</label><input type="number" id="kat-edit-jual" value="33000" min="1000" step="500" /></div>
+          </div>
+          <div class="grid-4">
+            <div class="field-group"><label for="kat-edit-B01">Sapi (B01):</label><input type="number" id="kat-edit-B01" value="0" min="0" /></div>
+            <div class="field-group"><label for="kat-edit-B02">Ayam (B02):</label><input type="number" id="kat-edit-B02" value="1" min="0" /></div>
+            <div class="field-group"><label for="kat-edit-B03">Seafood (B03):</label><input type="number" id="kat-edit-B03" value="0" min="0" /></div>
+            <div class="field-group"><label for="kat-edit-B04">Nasi/Sayur (B04):</label><input type="number" id="kat-edit-B04" value="1" min="0" /></div>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="btn-kat-simpan" class="btn btn-accent">Simpan Menu</button>
+            <button type="button" id="btn-kat-hapus" class="btn btn-danger" hidden>Hapus Menu Ini</button>
+            <button type="button" id="btn-kat-reset" class="btn btn-end">Reset 10 Menu Bawaan</button>
+            <span class="meta-note" id="info-crud-katalog">Perubahan tersinkron ke Simulasi &amp; Evaluasi.</span>
+          </div>
+        </details>
+
         <section class="section-block">
           <div class="section-head">
-            <h2>Daftar 10 Menu Restoran</h2>
+            <h2>Daftar Menu Restoran</h2>
             <span class="meta-note">Modal HPP = Harga Ref + Rp 7.200</span>
           </div>
-          <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel katalog 10 menu restoran">
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel katalog menu restoran">
             <table class="table-stackable">
               <thead>
                 <tr>
@@ -99,6 +125,7 @@
                   <th class="num">Jual &amp; Margin</th>
                   <th class="num">Waktu</th>
                   <th class="num">Skor</th>
+                  <th>Aksi</th>
                 </tr>
               </thead>
               <tbody id="tbody-katalog-menu"></tbody>

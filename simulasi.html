@@ -48,11 +48,12 @@
       <main id="main-content">
         <section class="page-intro">
           <h1>Form Simulasi Keputusan &mdash; Dapur Nusantara 72</h1>
-          <p>Uji skenario nyata: atur kapasitas kursi (standar 90 kursi), jumlah pengunjung/request, anggaran modal (+Rp 7.200 seed), stok bahan, porsi menu, dan gangguan mendadak.</p>
+          <p>Pilih preset contoh atau klik <strong>Input Manual</strong> untuk mengisi kapasitas kursi, pengunjung, promo %, modal, stok bahan, dan pilihan menu versi kamu sendiri.</p>
           <div class="btn-row" style="margin-top: 6px;">
             <button type="button" class="btn btn-accent" data-preset="normal">1. Keadaan Normal</button>
             <button type="button" class="btn btn-primary" data-preset="konflik">2. Penuh &amp; Konflik</button>
             <button type="button" class="btn" data-preset="invalid">3. Input Tidak Valid</button>
+            <button type="button" class="btn" id="btn-input-manual">Input Manual</button>
             <a href="evaluasi.html" class="btn btn-end">Buka Evaluasi Lengkap</a>
           </div>
         </section>
@@ -117,12 +118,17 @@
           </section>
 
           <details class="soft-box" id="panel-kelola-resep">
-            <summary>Ubah Resep Menu / Tambah Resep Baru</summary>
-            <div class="grid-4">
+            <summary>Kelola Menu &amp; Resep (Tambah / Ubah / Hapus)</summary>
+            <div class="grid-3">
               <div class="field-group"><label for="resep-pilih-menu">Target Menu:</label><select id="resep-pilih-menu"><option value="__baru__">+ Tambah Menu Baru</option></select></div>
               <div class="field-group"><label for="resep-nama">Nama Menu:</label><input type="text" id="resep-nama" placeholder="Contoh: Sate Taichan" /></div>
+              <div class="field-group"><label for="resep-waktu">Waktu Masak (Mnt):</label><input type="number" id="resep-waktu" value="10" min="1" /></div>
+            </div>
+            <div class="grid-2">
               <div class="field-group"><label for="resep-harga">Harga Ref (Rp):</label><input type="number" id="resep-harga" value="18000" min="1000" step="500" /></div>
-              <div class="field-group"><label for="resep-waktu">Waktu (Mnt):</label><input type="number" id="resep-waktu" value="10" min="1" /></div>
+              <div class="field-group"><label for="resep-jual">Harga Jual (Rp):</label><input type="number" id="resep-jual" value="33000" min="1000" step="500" /></div>
+            </div>
+            <div class="grid-4">
               <div class="field-group"><label for="resep-B01">Sapi (B01):</label><input type="number" id="resep-B01" value="0" min="0" /></div>
               <div class="field-group"><label for="resep-B02">Ayam (B02):</label><input type="number" id="resep-B02" value="1" min="0" /></div>
               <div class="field-group"><label for="resep-B03">Seafood (B03):</label><input type="number" id="resep-B03" value="0" min="0" /></div>
@@ -130,8 +136,9 @@
             </div>
             <div class="btn-row">
               <input type="hidden" id="resep-porsi-baru" value="10" />
-              <button type="button" id="btn-simpan-resep" class="btn btn-primary">Simpan Resep</button>
-              <span class="meta-note" id="info-simpan-resep">Harga dasar otomatis +Rp 7.200.</span>
+              <button type="button" id="btn-simpan-resep" class="btn btn-primary">Simpan Menu / Resep</button>
+              <button type="button" id="btn-hapus-resep" class="btn btn-danger" hidden>Hapus Menu Ini</button>
+              <span class="meta-note" id="info-simpan-resep">Harga modal otomatis +Rp 7.200.</span>
             </div>
           </details>
 
@@ -142,7 +149,7 @@
             </div>
             <div class="btn-row">
               <button type="submit" class="btn btn-accent">Hitung Simulasi</button>
-              <button type="reset" class="btn">Reset ke Normal</button>
+              <button type="reset" class="btn">Reset Bawaan</button>
               <a href="evaluasi.html" class="btn btn-primary btn-end">Buka Evaluasi</a>
             </div>
           </section>
