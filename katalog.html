@@ -19,11 +19,11 @@
         </div>
       </div>
 
-      <div class="nav-group-title">Navigasi Utama</div>
+      <div class="nav-group-title">Navigasi</div>
       <ul class="nav-list">
         <li><a href="index.html" class="nav-link">Beranda</a></li>
-        <li><a href="profil.html" class="nav-link">Profil &amp; Aturan NIM</a></li>
-        <li><a href="katalog.html" class="nav-link" aria-current="page">Data / Katalog Menu</a></li>
+        <li><a href="profil.html" class="nav-link">Profil &amp; Tentang Proyek</a></li>
+        <li><a href="katalog.html" class="nav-link" aria-current="page">Data &amp; Katalog Menu</a></li>
         <li><a href="multimedia.html" class="nav-link">Multimedia Lokal</a></li>
         <li><a href="simulasi.html" class="nav-link">Form Simulasi</a></li>
         <li><a href="evaluasi.html" class="nav-link">Hasil &amp; Evaluasi</a></li>
@@ -33,13 +33,13 @@
       <div class="sidebar-meta">
         <strong>Hadi Sulaiman</strong>
         <div>NIM: <code>241011402572</code></div>
-        <div>Kelas: 05TPLM003 &bull; Seed +Rp 7.200</div>
+        <div>05TPLM003 &bull; Seed +Rp 7.200</div>
       </div>
     </aside>
 
     <div id="right-column">
       <header id="header">
-        <div>Dataset 12 Menu &amp; 7 Komoditas Bahan &bull; <strong>Modul M7 &amp; M17</strong></div>
+        <div>Dataset 10 Menu &amp; 4 Bahan Baku &bull; <strong>Modul M7 &amp; M17</strong></div>
         <a href="simulasi.html" class="btn btn-accent">Mulai Simulasi</a>
       </header>
 
@@ -48,31 +48,29 @@
           <div>
             <h1>Data &amp; Katalog Menu Restoran</h1>
             <p class="title-sub">
-              Daftar 12 menu restoran (<code>MN-072</code> s.d. <code>MN-083</code>) dengan tambahan harga dasar <code>+Rp 7.200</code> dan rincian takaran 7 bahan baku.
+              10 entri menu awal (<code>MN-072</code> s.d. <code>MN-081</code>) dengan tambahan seed <code>+Rp 7.200</code> dan kebutuhan bahan dalam satuan porsi.
             </p>
           </div>
           <a href="simulasi.html" class="btn btn-primary">Gunakan di Simulasi</a>
         </div>
 
-        <section class="panel">
-          <div class="panel-head">
-            <h2>Filter &amp; Pengurutan Dataset</h2>
+        <section class="panel-raised">
+          <div class="section-head">
+            <h2>Filter &amp; Pencarian</h2>
             <span id="info-jumlah-katalog" class="meta-note">Memuat...</span>
           </div>
           <div class="form-grid">
             <div class="field-group col-4">
-              <label for="filter-cari-menu">Cari Nama / ID Menu:</label>
+              <label for="filter-cari-menu">Cari Nama / ID:</label>
               <input type="text" id="filter-cari-menu" placeholder="Contoh: Rawon atau MN-074..." />
             </div>
             <div class="field-group col-4">
               <label for="filter-kategori-menu">Kategori:</label>
               <select id="filter-kategori-menu">
-                <option value="semua">Semua Kategori (12 Menu)</option>
-                <option value="Utama Cepat">Utama Cepat</option>
-                <option value="Utama Reguler">Utama Reguler</option>
-                <option value="Utama Lambat">Utama Lambat</option>
-                <option value="Pendamping Sehat">Pendamping Sehat</option>
-                <option value="Utama Ekonomis">Utama Ekonomis</option>
+                <option value="semua">Semua Kategori (10 Menu)</option>
+                <option value="Cepat">Cepat (8-12 mnt)</option>
+                <option value="Sedang">Sedang (18-20 mnt)</option>
+                <option value="Lama">Lama (35-45 mnt)</option>
               </select>
             </div>
             <div class="field-group col-4">
@@ -81,30 +79,29 @@
                 <option value="skor">Skor Keputusan Tertinggi (D mod 2 = 0)</option>
                 <option value="waktu">Waktu Tercepat (B mod 3 = 1)</option>
                 <option value="harga">Harga Dasar Terendah</option>
-                <option value="id">Urutan ID (MN-072 s.d. MN-083)</option>
+                <option value="id">Urutan ID (MN-072 s.d. MN-081)</option>
               </select>
             </div>
           </div>
         </section>
 
-        <section class="panel">
-          <div class="panel-head">
-            <h2>Tabel Katalog 12 Menu Restoran</h2>
-            <span class="meta-note">Minimal 10 entri (M7) &bull; Seed +Rp 7.200</span>
+        <section class="section-block">
+          <div class="section-head">
+            <h2>Tabel Katalog 10 Menu Restoran (M7 &ge; 10 Baris)</h2>
+            <span class="meta-note">Seed +Rp 7.200</span>
           </div>
-          <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel katalog 12 menu restoran">
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel katalog 10 menu restoran">
             <table>
               <thead>
                 <tr>
                   <th>ID</th>
-                  <th>Nama Hidangan</th>
+                  <th>Nama Menu</th>
                   <th>Kategori</th>
                   <th class="num">Harga Ref</th>
                   <th class="num">Seed</th>
                   <th class="num">Harga Dasar</th>
                   <th class="num">Waktu</th>
-                  <th class="num">Kapasitas</th>
-                  <th>Komposisi Resep per Porsi</th>
+                  <th>Resep per 1 Porsi</th>
                   <th class="num">Skor</th>
                 </tr>
               </thead>
@@ -114,12 +111,12 @@
           </div>
         </section>
 
-        <section class="panel">
-          <div class="panel-head">
-            <h2>Daftar 7 Bahan Baku Gudang</h2>
+        <section class="section-block">
+          <div class="section-head">
+            <h2>Stok 4 Bahan Utama Dapur</h2>
             <span class="meta-note">Tabel Colspan &amp; Rowspan (M7)</span>
           </div>
-          <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel stok 7 bahan baku gudang">
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel stok 4 bahan baku">
             <table>
               <thead>
                 <tr>
@@ -127,29 +124,24 @@
                   <th rowspan="2">Kode</th>
                   <th rowspan="2">Nama Bahan</th>
                   <th rowspan="2">Satuan</th>
-                  <th colspan="2" style="text-align: center;">Stok Gudang</th>
-                  <th rowspan="2" class="num">Harga / Unit</th>
+                  <th colspan="2" style="text-align: center;">Stok Skenario</th>
                 </tr>
                 <tr>
                   <th class="num">Normal</th>
-                  <th class="num">Kritis</th>
+                  <th class="num">Konflik</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><td rowspan="3"><strong>Protein Hewani</strong></td><td><code>B01</code></td><td>Daging Sapi Sirloin</td><td>gram</td><td class="num">9.000</td><td class="num text-neg">2.800</td><td class="num">Rp 140</td></tr>
-                <tr><td><code>B02</code></td><td>Dada Ayam Fillet</td><td>gram</td><td class="num">12.000</td><td class="num">9.500</td><td class="num">Rp 65</td></tr>
-                <tr><td><code>B03</code></td><td>Ikan Dori &amp; Udang</td><td>gram</td><td class="num">9.500</td><td class="num">8.000</td><td class="num">Rp 95</td></tr>
-                <tr><td rowspan="2"><strong>Karbo &amp; Sayur</strong></td><td><code>B04</code></td><td>Beras Premium &amp; Mi</td><td>gram</td><td class="num">28.000</td><td class="num">26.000</td><td class="num">Rp 18</td></tr>
-                <tr><td><code>B05</code></td><td>Sayuran Segar Organik</td><td>gram</td><td class="num">14.000</td><td class="num">11.000</td><td class="num">Rp 25</td></tr>
-                <tr><td rowspan="2"><strong>Bumbu &amp; Lemak</strong></td><td><code>B06</code></td><td>Bumbu Rempah Inti</td><td>gram</td><td class="num">6.000</td><td class="num">5.000</td><td class="num">Rp 45</td></tr>
-                <tr><td><code>B07</code></td><td>Minyak Masak &amp; Krim</td><td>ml</td><td class="num">7.000</td><td class="num">5.500</td><td class="num">Rp 30</td></tr>
+                <tr><td rowspan="3"><strong>Protein Utama</strong></td><td><code>B01</code></td><td>Daging Sapi</td><td>porsi</td><td class="num">40</td><td class="num text-neg">10</td></tr>
+                <tr><td><code>B02</code></td><td>Daging Ayam</td><td>porsi</td><td class="num">50</td><td class="num">55</td></tr>
+                <tr><td><code>B03</code></td><td>Seafood</td><td>porsi</td><td class="num">40</td><td class="num">55</td></tr>
+                <tr><td><strong>Pelengkap</strong></td><td><code>B04</code></td><td>Nasi &amp; Sayur</td><td>porsi</td><td class="num">120</td><td class="num">140</td></tr>
               </tbody>
               <tfoot>
                 <tr>
-                  <th colspan="4">Total Akumulasi Stok Gudang</th>
-                  <th class="num">85.500</th>
-                  <th class="num">67.800</th>
-                  <th class="num">7 Komoditas</th>
+                  <th colspan="4">Total Stok Bahan Gudang</th>
+                  <th class="num">250 porsi</th>
+                  <th class="num">260 porsi</th>
                 </tr>
               </tfoot>
             </table>
