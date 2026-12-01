@@ -19,11 +19,11 @@
         </div>
       </div>
 
-      <div class="nav-group-title">Navigasi Utama</div>
+      <div class="nav-group-title">Navigasi</div>
       <ul class="nav-list">
         <li><a href="index.html" class="nav-link" aria-current="page">Beranda</a></li>
-        <li><a href="profil.html" class="nav-link">Profil &amp; Aturan NIM</a></li>
-        <li><a href="katalog.html" class="nav-link">Data / Katalog Menu</a></li>
+        <li><a href="profil.html" class="nav-link">Profil &amp; Tentang Proyek</a></li>
+        <li><a href="katalog.html" class="nav-link">Data &amp; Katalog Menu</a></li>
         <li><a href="multimedia.html" class="nav-link">Multimedia Lokal</a></li>
         <li><a href="simulasi.html" class="nav-link">Form Simulasi</a></li>
         <li><a href="evaluasi.html" class="nav-link">Hasil &amp; Evaluasi</a></li>
@@ -33,46 +33,46 @@
       <div class="sidebar-meta">
         <strong>Hadi Sulaiman</strong>
         <div>NIM: <code>241011402572</code></div>
-        <div>Kelas: 05TPLM003 &bull; Seed +Rp 7.200</div>
+        <div>05TPLM003 &bull; Seed +Rp 7.200</div>
       </div>
     </aside>
 
     <div id="right-column">
       <header id="header">
-        <div>Sistem Simulasi Keputusan Restoran &bull; <strong>Soal Undian 07</strong></div>
+        <div>Simulasi Keputusan Restoran &bull; <strong>Soal Undian 07</strong></div>
         <a href="simulasi.html" class="btn btn-accent">Buka Form Simulasi</a>
       </header>
 
       <main id="main-content">
         <section class="hero-banner">
           <div>
-            <h1>Simulasi Keputusan Alokasi Menu, Bahan &amp; Tenggat Dapur</h1>
+            <h1>Simulasi Keputusan Menu, Stok Bahan &amp; Tenggat Restoran</h1>
             <p>
-              Aplikasi berbasis peramban untuk mengevaluasi kecukupan 7 bahan baku, memitigasi perubahan pesanan mendadak, dan menyajikan 2 alternatif solusi saat aturan anggaran atau tenggat berbenturan.
+              Hitung kecukupan 4 bahan utama, evaluasi benturan tenggat waktu, anggaran, dan gangguan mendadak, serta tampilkan 2 alternatif solusi langsung di peramban.
             </p>
             <div class="hero-actions">
               <a href="simulasi.html" class="btn btn-accent">Mulai Simulasi (M8)</a>
-              <a href="evaluasi.html" class="btn">Lihat Evaluasi &amp; Alternatif</a>
-              <a href="katalog.html" class="btn">Katalog 12 Menu</a>
+              <a href="evaluasi.html" class="btn">Hasil &amp; Uji Dosen</a>
+              <a href="katalog.html" class="btn">Katalog 10 Menu</a>
             </div>
           </div>
         </section>
 
-        <section class="kpi-strip" aria-label="Ringkasan parameter NIM">
+        <section class="kpi-strip" aria-label="Ringkasan aturan NIM">
           <div class="kpi-cell">
-            <span class="kpi-label">Seed Dataset (72)</span>
+            <span class="kpi-label">Seed NIM (72)</span>
             <span class="kpi-value">+Rp 7.200</span>
-            <span class="kpi-delta">ID Awal <code>MN-072</code> s.d. <code>MN-083</code></span>
+            <span class="kpi-delta">ID Awal <code>MN-072</code> s.d. <code>MN-081</code></span>
           </div>
           <div class="kpi-cell">
             <span class="kpi-label">A mod 3 = 2</span>
             <span class="kpi-value">Mendadak</span>
-            <span class="kpi-delta">Pembatalan / Jadwal Ulang</span>
+            <span class="kpi-delta">1 Pesanan Batal / Jadwal Ulang</span>
           </div>
           <div class="kpi-cell">
             <span class="kpi-label">B mod 3 = 1</span>
             <span class="kpi-value">Optimasi Waktu</span>
-            <span class="kpi-delta">Prioritas menu cepat + alasan</span>
+            <span class="kpi-delta">Menu cepat + alasan urutan</span>
           </div>
           <div class="kpi-cell">
             <span class="kpi-label">C mod 3 = 2</span>
@@ -81,32 +81,32 @@
           </div>
         </section>
 
-        <section class="panel">
-          <div class="panel-head">
-            <h2>Alur Kerja Simulasi Keputusan</h2>
-            <span class="meta-note">Berjalan Luring di Peramban</span>
+        <section class="section-block">
+          <div class="section-head">
+            <h2>Cara Kerja Sistem</h2>
+            <span class="meta-note">Client-Side JavaScript (Tanpa Backend)</span>
           </div>
           <ol class="styled-list">
-            <li><strong>Masukkan Data Dapur:</strong> Isi stok 7 bahan tersedia, anggaran belanja, target pengunjung, serta sesuaikan resep atau porsi menu di halaman <a href="simulasi.html">Form Simulasi</a>.</li>
-            <li><strong>Evaluasi 4 Aturan Prioritas:</strong> Sistem memotong tenggat 25% (<code>C mod 3 = 2</code>), memproses gangguan mendadak (<code>A mod 3 = 2</code>), memeriksa defisit stok, dan mendeteksi item tak terpenuhi.</li>
-            <li><strong>Bandingkan 2 Alternatif &amp; Uji Dosen:</strong> Halaman <a href="evaluasi.html">Hasil &amp; Evaluasi</a> mengurutkan skor (<code>D mod 2 = 0</code>), menampilkan 2 alternatif pemulihan, dan menyediakan panel uji 1-input dosen.</li>
+            <li><strong>Input Dapur (<a href="simulasi.html">Form Simulasi</a>):</strong> Masukkan stok 4 bahan (Sapi, Ayam, Seafood, Nasi &amp; Sayur), target pengunjung, batas anggaran, batas waktu, serta pilih atau ubah resep menu.</li>
+            <li><strong>Cek 4 Aturan Prioritas:</strong> Sistem memotong tenggat 25% (<code>C mod 3 = 2</code>), memproses gangguan mendadak (<code>A mod 3 = 2</code>), dan mendeteksi item gagal beserta penyebabnya.</li>
+            <li><strong>2 Alternatif &amp; Uji Dosen (<a href="evaluasi.html">Evaluasi</a>):</strong> Menu diurutkan menurut Skor Keputusan (<code>D mod 2 = 0</code>), tersedia Alternatif 1 (Cepat) &amp; Alternatif 2 (Hemat), serta panel uji 1-input dosen.</li>
           </ol>
         </section>
 
-        <section class="panel">
-          <div class="panel-head">
-            <h2>5 Menu Skor Tertinggi (Skenario Normal)</h2>
+        <section class="section-block">
+          <div class="section-head">
+            <h2>Menu Skor Tertinggi (Skenario Normal)</h2>
             <span class="meta-note">D mod 2 = 0 &bull; B mod 3 = 1</span>
           </div>
-          <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel 5 menu prioritas teratas">
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel menu skor tertinggi">
             <table>
               <thead>
                 <tr>
                   <th class="num">No</th>
-                  <th>ID &amp; Menu Restoran</th>
-                  <th class="num">Waktu/Batch</th>
+                  <th>ID &amp; Nama Menu</th>
+                  <th class="num">Waktu</th>
                   <th class="num">Harga Dasar (+7.200)</th>
-                  <th class="num">Skor Keputusan</th>
+                  <th class="num">Skor</th>
                   <th>Status</th>
                 </tr>
               </thead>
