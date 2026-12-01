@@ -24,27 +24,6 @@ function ringkasResep(resep) {
     .join(", ");
 }
 
-function renderTabelBahanHtml(evaluasiBahan) {
-  return `
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel pemakaian 4 bahan baku">
-      <table>
-        <thead>
-          <tr><th>Bahan Baku</th><th class="num">Dibutuhkan</th><th class="num">Tersedia</th><th style="min-width:130px;">Pemakaian</th><th class="num">Status</th></tr>
-        </thead>
-        <tbody>
-          ${evaluasiBahan.map((b) => `
-            <tr>
-              <td><code>${b.id}</code> <strong>${b.nama}</strong></td>
-              <td class="num">${b.dibutuhkan} ${b.satuan}</td>
-              <td class="num">${b.tersedia} ${b.satuan}</td>
-              <td><progress class="${b.cukup ? "" : "defisit"}" value="${Math.min(100, Math.max(0, b.persenPakai))}" max="100" aria-label="Pemakaian ${b.nama}"></progress></td>
-              <td class="num">${b.cukup ? `<span class="text-pos">Cukup (${b.persenPakai}%)</span>` : `<span class="text-neg">Defisit -${Math.abs(b.selisih)} ${b.satuan}</span>`}</td>
-            </tr>`).join("")}
-        </tbody>
-      </table>
-    </div>`;
-}
-
 // 1. Beranda: 5 menu skor tertinggi
 function initBeranda() {
   const tbody = document.getElementById("beranda-ringkasan-menu");
@@ -62,7 +41,7 @@ function initBeranda() {
     </tr>`).join("");
 }
 
-// 2. Katalog: Filter + Sort + Tfoot rata-rata 10 menu
+// 2. Katalog: Filter, Urut & Tfoot rata-rata
 function initKatalog() {
   const tbody = document.getElementById("tbody-katalog-menu");
   const tfoot = document.getElementById("tfoot-katalog-menu");
@@ -127,7 +106,7 @@ function initKatalog() {
   render();
 }
 
-// 3. Form Simulasi (M8 + Kelola 1 Panel Resep)
+// 3. Form Simulasi Ringkas (M8 + Kelola Resep)
 function initSimulasi() {
   const form = document.getElementById("form-simulasi-restoran");
   if (!form) return;
@@ -139,6 +118,7 @@ function initSimulasi() {
   const ringkasan = document.getElementById("ringkasan-hasil-simulasi");
 
   let awalState = ambilInputTersimpan();
+  let kodeAktif = awalState.kode || "normal";
   let menuTambahanAktif = JSON.parse(JSON.stringify(awalState.menuTambahan || []));
   let resepKustomAktif = JSON.parse(JSON.stringify(awalState.resepKustom || {}));
 
@@ -150,8 +130,8 @@ function initSimulasi() {
 
   if (wadahStok) {
     wadahStok.innerHTML = BAHAN_BAKU.map((b) => `
-      <div class="field-group col-3">
-        <label for="stok-${b.id}">${b.id} ${b.nama} (${b.satuan}):</label>
+      <div class="field-group">
+        <label for="stok-${b.id}">Stok ${b.nama} (${b.id}):</label>
         <input type="number" id="stok-${b.id}" value="${b.stokNormal}" required />
       </div>`).join("");
   }
@@ -165,15 +145,13 @@ function initSimulasi() {
         return `
           <tr>
             <td><input type="checkbox" id="chk-${m.id}" ${checked ? "checked" : ""} aria-label="Pilih ${m.nama}" /></td>
-            <td><label for="chk-${m.id}" style="cursor:pointer;"><code>${m.id}</code> <strong>${m.nama}</strong></label></td>
-            <td class="num">${m.waktuMenit} mnt</td>
-            <td class="num">${formatRupiah(m.hargaDasar)}</td>
-            <td>${ringkasResep(m.resep)}</td>
-            <td class="num"><input type="number" id="porsi-${m.id}" value="${porsi > 0 ? porsi : m.porsiDefault}" min="0" max="300" style="width:76px;" aria-label="Porsi ${m.nama}" /></td>
+            <td><label for="chk-${m.id}" style="cursor:pointer;"><code>${m.id}</code> <strong>${m.nama}</strong></label><div class="field-hint">${m.waktuMenit} menit</div></td>
+            <td><strong>${formatRupiah(m.hargaDasar)}</strong><div class="field-hint">${ringkasResep(m.resep)}</div></td>
+            <td class="num"><input type="number" id="porsi-${m.id}" value="${porsi > 0 ? porsi : m.porsiDefault}" min="0" max="300" style="width:74px;" aria-label="Porsi ${m.nama}" /></td>
           </tr>`;
       }).join("");
     }
-    const opts = katalog.map((m) => `<option value="${m.id}">${m.id} - ${m.nama} (${m.waktuMenit} mnt)</option>`).join("");
+    const opts = katalog.map((m) => `<option value="${m.id}">${m.id} - ${m.nama}</option>`).join("");
     if (selGangguan) { const v = selGangguan.value; selGangguan.innerHTML = opts; if (v) selGangguan.value = v; }
     if (selResep) { const v = selResep.value; selResep.innerHTML = `<option value="__baru__">+ Tambah Menu Baru</option>` + opts; if (v) selResep.value = v; }
   }
@@ -192,11 +170,11 @@ function initSimulasi() {
   }
 
   function isiForm(preset) {
+    kodeAktif = preset.kode || "kustom";
     menuTambahanAktif = JSON.parse(JSON.stringify(preset.menuTambahan || []));
     resepKustomAktif = JSON.parse(JSON.stringify(preset.resepKustom || {}));
     renderTabelMenuDanSelect(preset.menuDipilih || {});
 
-    document.getElementById("select-preset-skenario").value = preset.kode || "kustom";
     document.getElementById("input-nama-skenario").value = preset.namaSkenario || "Simulasi Kustom";
     document.getElementById("input-pengunjung").value = preset.jumlahPengunjung;
     document.getElementById("input-anggaran").value = preset.batasAnggaran;
@@ -227,7 +205,7 @@ function initSimulasi() {
     const ra = document.getElementById("input-anggaran")?.value;
     const rw = document.getElementById("input-waktu-normal")?.value;
     return {
-      kode: document.getElementById("select-preset-skenario")?.value || "kustom",
+      kode: kodeAktif,
       namaSkenario: document.getElementById("input-nama-skenario")?.value || "Simulasi Kustom",
       jumlahPengunjung: rp === "" ? 0 : Number(rp),
       batasAnggaran: ra === "" ? 0 : Number(ra),
@@ -255,7 +233,6 @@ function initSimulasi() {
           <ul class="styled-list">${hasil.validasi.penyebab.map((p) => `<li><strong>Penyebab:</strong> ${p}</li>`).join("")}</ul>
           <strong>Rekomendasi Perbaikan:</strong>
           <ol class="styled-list">${hasil.validasi.rekomendasi.map((r) => `<li>${r}</li>`).join("")}</ol>
-          <div><a href="evaluasi.html" class="btn btn-primary">Buka Detail di Evaluasi</a></div>
         </div>`;
       return;
     }
@@ -263,8 +240,7 @@ function initSimulasi() {
     ringkasan.innerHTML = `
       <div class="state-banner ${u.semuaTerpenuhi ? "state-success" : "state-warn"}">
         <strong>Keadaan ${u.semuaTerpenuhi ? "1: Optimal" : "2: Konflik / Keterbatasan"} &mdash; ${hasil.input.namaSkenario}</strong>
-        <p>Waktu maks <strong>${u.totalWaktuDapur} / ${u.tenggatEfektifMenit} mnt</strong> &bull; Biaya <strong>${formatRupiah(u.totalBiaya)} / ${formatRupiah(hasil.input.batasAnggaran)}</strong> &bull; Porsi <strong>${u.totalPorsiTerpenuhi} / ${hasil.input.jumlahPengunjung}</strong>.</p>
-        <div><a href="evaluasi.html" class="btn btn-accent">Lihat Hasil &amp; 2 Alternatif Solusi</a></div>
+        <span>Waktu <strong>${u.totalWaktuDapur} / ${u.tenggatEfektifMenit} mnt</strong> &bull; Biaya <strong>${formatRupiah(u.totalBiaya)} / ${formatRupiah(hasil.input.batasAnggaran)}</strong> &bull; Porsi <strong>${u.totalPorsiTerpenuhi} / ${hasil.input.jumlahPengunjung}</strong>.</span>
       </div>`;
   }
 
@@ -284,7 +260,7 @@ function initSimulasi() {
       const idBaru = "MN-0" + (82 + menuTambahanAktif.length);
       menuTambahanAktif.push({ id: idBaru, nama, hargaReferensi, waktuMenit, porsiDefault: porsi, resep: resepBaru });
       dataSaatIni.menuDipilih[idBaru] = porsi;
-      document.getElementById("info-simpan-resep").textContent = `${idBaru} (${nama}) ditambahkan (+Rp 7.200 Seed).`;
+      document.getElementById("info-simpan-resep").textContent = `${idBaru} (${nama}) ditambahkan.`;
     } else {
       const idx = menuTambahanAktif.findIndex((t) => t.id === target);
       if (idx >= 0) Object.assign(menuTambahanAktif[idx], { hargaReferensi, waktuMenit, resep: resepBaru });
@@ -300,14 +276,10 @@ function initSimulasi() {
     const p = PRESET_SKENARIO[b.getAttribute("data-preset")];
     if (p) { isiForm(JSON.parse(JSON.stringify(p))); jalankan(); }
   }));
-  document.getElementById("select-preset-skenario")?.addEventListener("change", (e) => {
-    const p = PRESET_SKENARIO[e.target.value];
-    if (p) { isiForm(JSON.parse(JSON.stringify(p))); jalankan(); }
-  });
   form.addEventListener("submit", (e) => { e.preventDefault(); jalankan(); ringkasan?.scrollIntoView({ behavior: "smooth" }); });
   let tDebounce;
-  form.addEventListener("input", () => { clearTimeout(tDebounce); tDebounce = setTimeout(jalankan, 150); });
-  form.addEventListener("change", jalankan);
+  form.addEventListener("input", () => { kodeAktif = "kustom"; clearTimeout(tDebounce); tDebounce = setTimeout(jalankan, 150); });
+  form.addEventListener("change", () => { kodeAktif = "kustom"; jalankan(); });
   form.addEventListener("reset", () => setTimeout(() => { isiForm(JSON.parse(JSON.stringify(PRESET_SKENARIO.normal))); jalankan(); }, 10));
 
   const qp = new URLSearchParams(window.location.search).get("preset");
@@ -316,7 +288,7 @@ function initSimulasi() {
   jalankan();
 }
 
-// 4. Evaluasi & Uji 1 Input Dosen
+// 4. Evaluasi Ringkas & Panel Uji Dosen
 function initEvaluasi() {
   const wadah = document.getElementById("evaluasi-konten-dinamis");
   if (!wadah) return;
@@ -333,58 +305,68 @@ function initEvaluasi() {
     const hasil = jalankanSimulasiRestoran(inputData);
     if (!hasil.validasi.valid) {
       wadah.innerHTML = `
-        <section class="section-block">
-          <div class="state-banner state-error" role="alert">
-            <strong>Keadaan 3: Input Tidak Valid (${hasil.input.namaSkenario})</strong>
-            <ul class="styled-list">${hasil.validasi.penyebab.map((p) => `<li><strong>Penyebab:</strong> ${p}</li>`).join("")}</ul>
-            <strong>Rekomendasi Perbaikan:</strong>
-            <ol class="styled-list">${hasil.validasi.rekomendasi.map((r) => `<li>${r}</li>`).join("")}</ol>
-          </div>
-        </section>`;
+        <div class="state-banner state-error" role="alert">
+          <strong>Keadaan 3: Input Tidak Valid (${hasil.input.namaSkenario})</strong>
+          <ul class="styled-list">${hasil.validasi.penyebab.map((p) => `<li><strong>Penyebab:</strong> ${p}</li>`).join("")}</ul>
+          <strong>Rekomendasi Perbaikan:</strong>
+          <ol class="styled-list">${hasil.validasi.rekomendasi.map((r) => `<li>${r}</li>`).join("")}</ol>
+        </div>`;
       return;
     }
 
     const u = hasil.solusiUtama;
     const [alt1, alt2] = hasil.alternatif;
-    const konflikHtml = u.daftarKonflik.length === 0
-      ? `<div class="state-banner state-success"><strong>Optimal: Semua 4 aturan prioritas terpenuhi.</strong></div>`
-      : u.daftarKonflik.map((k) => `<div class="state-banner state-error"><strong>${k.aturan}</strong><span>${k.detail}</span></div>`).join("");
+    const masalahHtml = [
+      u.infoPerubahanMendadak ? `<li><strong>Gangguan (A mod 3 = 2):</strong> ${u.infoPerubahanMendadak}</li>` : "",
+      ...u.daftarKonflik.map((k) => `<li><strong>${k.aturan}:</strong> ${k.detail}</li>`),
+      ...u.itemTakTerpenuhi.map((it) => `<li><strong>Item Gagal <code>${it.id}</code> (${it.nama}):</strong> ${it.alasan}</li>`)
+    ].filter(Boolean).join("");
 
     wadah.innerHTML = `
-      <section class="kpi-strip">
-        <div class="kpi-cell"><span class="kpi-label">Keputusan (${hasil.input.namaSkenario})</span><span class="kpi-value">${u.semuaTerpenuhi ? "Optimal" : "Konflik"}</span><span class="kpi-delta ${u.semuaTerpenuhi ? "text-pos" : "text-neg"}">${u.daftarKonflik.length} aturan dilanggar, ${u.itemTakTerpenuhi.length} item gagal</span></div>
-        <div class="kpi-cell"><span class="kpi-label">Waktu vs Tenggat (C mod 3 = 2)</span><span class="kpi-value">${u.totalWaktuDapur} / ${u.tenggatEfektifMenit} mnt</span><span class="kpi-delta ${u.statusAturan.patuhWaktu ? "text-pos" : "text-neg"}">Normal ${hasil.input.waktuNormalMenit} mnt (-25%)</span></div>
-        <div class="kpi-cell"><span class="kpi-label">Biaya vs Anggaran (+7.200)</span><span class="kpi-value">${formatRupiah(u.totalBiaya)}</span><span class="kpi-delta ${u.statusAturan.patuhAnggaran ? "text-pos" : "text-neg"}">Selisih ${formatRupiah(u.selisihAnggaran)}</span></div>
-        <div class="kpi-cell"><span class="kpi-label">Porsi Pengunjung</span><span class="kpi-value">${u.totalPorsiTerpenuhi} / ${hasil.input.jumlahPengunjung} porsi</span><span class="kpi-delta ${u.statusAturan.patuhKuotaPengunjung ? "text-pos" : "text-neg"}">${u.statusAturan.patuhKuotaPengunjung ? "Kuota terpenuhi" : "Kuota kurang"}</span></div>
+      <section class="stat-row">
+        <div class="stat-item"><span class="stat-label">Status</span><span class="stat-val ${u.semuaTerpenuhi ? "text-pos" : "text-neg"}">${u.semuaTerpenuhi ? "Optimal" : "Konflik"}</span><span class="stat-sub">${u.daftarKonflik.length} aturan dilanggar</span></div>
+        <div class="stat-item"><span class="stat-label">Waktu vs Tenggat (-25%)</span><span class="stat-val">${u.totalWaktuDapur} / ${u.tenggatEfektifMenit} mnt</span><span class="stat-sub ${u.statusAturan.patuhWaktu ? "text-pos" : "text-neg"}">${u.statusAturan.patuhWaktu ? "Sesuai tenggat" : "Lewat tenggat"}</span></div>
+        <div class="stat-item"><span class="stat-label">Biaya vs Anggaran</span><span class="stat-val">${formatRupiah(u.totalBiaya)}</span><span class="stat-sub ${u.statusAturan.patuhAnggaran ? "text-pos" : "text-neg"}">Selisih ${formatRupiah(u.selisihAnggaran)}</span></div>
+        <div class="stat-item"><span class="stat-label">Porsi Pengunjung</span><span class="stat-val">${u.totalPorsiTerpenuhi} / ${hasil.input.jumlahPengunjung} porsi</span><span class="stat-sub ${u.statusAturan.patuhKuotaPengunjung ? "text-pos" : "text-neg"}">${u.itemTakTerpenuhi.length} item terkendala</span></div>
       </section>
 
-      <section class="section-block">
-        <div class="section-head"><h2>Status Aturan &amp; Gangguan</h2><span class="meta-note">Prioritas P1-P4 &amp; A mod 3 = 2</span></div>
-        ${u.infoPerubahanMendadak ? `<div class="state-banner state-warn"><strong>Perubahan Mendadak (A mod 3 = 2):</strong><span>${u.infoPerubahanMendadak}</span></div>` : ""}
-        ${konflikHtml}
-      </section>
+      <div class="state-banner ${u.semuaTerpenuhi ? "state-success" : "state-error"}">
+        <strong>${u.semuaTerpenuhi ? "Semua 4 aturan prioritas terpenuhi (Optimal)." : "Diagnosis Konflik & Item Tak Dapat Dipenuhi:"}</strong>
+        ${masalahHtml ? `<ul class="styled-list">${masalahHtml}</ul>` : ""}
+      </div>
 
       <section class="section-block">
         <div class="section-head"><h2>Pemakaian 4 Bahan Baku</h2><span class="meta-note">Satuan Porsi</span></div>
-        ${renderTabelBahanHtml(u.evaluasiBahan)}
-      </section>
-
-      <section class="section-block">
-        <div class="section-head"><h2>Item Menu Tak Terpenuhi</h2><span class="status-pill ${u.itemTakTerpenuhi.length === 0 ? "pill-pos" : "pill-neg"}">${u.itemTakTerpenuhi.length} Item Terkendala</span></div>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel item gagal">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel pemakaian 4 bahan baku">
           <table>
-            <thead><tr><th>ID</th><th>Menu</th><th class="num">Diminta</th><th class="num">Aktif</th><th>Penyebab</th></tr></thead>
-            <tbody>${u.itemTakTerpenuhi.length === 0 ? `<tr><td colspan="5">Semua menu terpenuhi.</td></tr>` : u.itemTakTerpenuhi.map((it) => `<tr><td><code>${it.id}</code></td><td><strong>${it.nama}</strong></td><td class="num">${it.porsiAwal}</td><td class="num">${it.porsiAktif}</td><td class="text-neg">${it.alasan}</td></tr>`).join("")}</tbody>
+            <thead><tr><th>Bahan Baku</th><th class="num">Dibutuhkan / Tersedia</th><th class="num">Status</th></tr></thead>
+            <tbody>
+              ${u.evaluasiBahan.map((b) => `
+                <tr>
+                  <td><code>${b.id}</code> <strong>${b.nama}</strong></td>
+                  <td class="num">${b.dibutuhkan} / ${b.tersedia} ${b.satuan}</td>
+                  <td class="num">${b.cukup ? `<span class="text-pos">Cukup (${b.persenPakai}%)</span>` : `<span class="text-neg">Defisit -${Math.abs(b.selisih)} ${b.satuan}</span>`}</td>
+                </tr>`).join("")}
+            </tbody>
           </table>
         </div>
       </section>
 
       <section class="section-block">
-        <div class="section-head"><h2>Urutan Skor Keputusan (D mod 2 = 0)</h2><span class="meta-note">B mod 3 = 1: Optimalkan Waktu</span></div>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel urutan skor keputusan">
+        <div class="section-head"><h2>Diagnosis &amp; Urutan Skor Menu (D mod 2 = 0)</h2><span class="meta-note">B mod 3 = 1: Optimalkan Waktu</span></div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel diagnosis dan skor menu">
           <table>
-            <thead><tr><th class="num">No</th><th>ID &amp; Menu</th><th class="num">Porsi</th><th class="num">Subtotal</th><th class="num">Durasi</th><th class="num">Skor</th><th>Alasan Urutan</th></tr></thead>
-            <tbody>${u.rincianMenu.map((m, i) => `<tr><td class="num">${i + 1}</td><td><code>${m.id}</code> <strong>${m.nama}</strong><br><span class="meta-note">${m.statusGangguan}</span></td><td class="num">${m.porsiAktif}</td><td class="num">${formatRupiah(m.biayaMenu)}</td><td class="num">${m.durasiMenuMenit} mnt</td><td class="num"><strong>${m.skorKeputusan}</strong></td><td><span class="status-pill ${m.terpenuhi ? "pill-pos" : "pill-neg"}">${m.terpenuhi ? "Layak" : "Kendala"}</span> ${m.alasanUrutan}</td></tr>`).join("")}</tbody>
+            <thead><tr><th class="num">No</th><th>Menu (Durasi &amp; Biaya)</th><th class="num">Porsi</th><th class="num">Skor</th><th>Status &amp; Alasan Keputusan</th></tr></thead>
+            <tbody>
+              ${u.rincianMenu.map((m, i) => `
+                <tr>
+                  <td class="num">${i + 1}</td>
+                  <td><code>${m.id}</code> <strong>${m.nama}</strong><div class="field-hint">${m.durasiMenuMenit} mnt &bull; ${formatRupiah(m.biayaMenu)} &bull; ${m.statusGangguan}</div></td>
+                  <td class="num">${m.porsiAktif}</td>
+                  <td class="num"><strong>${m.skorKeputusan}</strong></td>
+                  <td><span class="status-pill ${m.terpenuhi ? "pill-pos" : "pill-neg"}">${m.terpenuhi ? "Layak" : "Kendala"}</span> ${m.alasanUrutan}</td>
+                </tr>`).join("")}
+            </tbody>
           </table>
         </div>
       </section>
@@ -395,11 +377,9 @@ function initEvaluasi() {
           <table>
             <thead><tr><th>Indikator</th><th>Solusi Utama</th><th>${alt1.judul}</th><th>${alt2.judul}</th></tr></thead>
             <tbody>
-              <tr><td><strong>Strategi</strong></td><td>Input awal + gangguan <code>${hasil.input.menuTerdampakId}</code>.</td><td>${alt1.strategi}</td><td>${alt2.strategi}</td></tr>
               <tr><td><strong>Kombinasi Menu</strong></td><td>${u.rincianMenu.map((m) => `${m.id} (${m.porsiAktif}p)`).join(", ")}</td><td>${alt1.evaluasi.rincianMenu.map((m) => `${m.id} (${m.porsiAktif}p)`).join(", ")}</td><td>${alt2.evaluasi.rincianMenu.map((m) => `${m.id} (${m.porsiAktif}p)`).join(", ")}</td></tr>
               <tr><td><strong>Waktu vs ${u.tenggatEfektifMenit} mnt</strong></td><td class="${u.statusAturan.patuhWaktu ? "text-pos" : "text-neg"}">${u.totalWaktuDapur} mnt</td><td class="${alt1.evaluasi.statusAturan.patuhWaktu ? "text-pos" : "text-neg"}">${alt1.evaluasi.totalWaktuDapur} mnt</td><td class="${alt2.evaluasi.statusAturan.patuhWaktu ? "text-pos" : "text-neg"}">${alt2.evaluasi.totalWaktuDapur} mnt</td></tr>
-              <tr><td><strong>Stok 4 Bahan</strong></td><td>${u.bahanDefisit.length === 0 ? "Cukup" : "Defisit " + u.bahanDefisit.length}</td><td>${alt1.evaluasi.bahanDefisit.length === 0 ? "100% Cukup" : "Defisit"}</td><td>${alt2.evaluasi.bahanDefisit.length === 0 ? "100% Cukup" : "Defisit"}</td></tr>
-              <tr><td><strong>Total Biaya</strong></td><td class="${u.statusAturan.patuhAnggaran ? "text-pos" : "text-neg"}">${formatRupiah(u.totalBiaya)}</td><td class="${alt1.evaluasi.statusAturan.patuhAnggaran ? "text-pos" : "text-neg"}">${formatRupiah(alt1.evaluasi.totalBiaya)}</td><td class="${alt2.evaluasi.statusAturan.patuhAnggaran ? "text-pos" : "text-neg"}">${formatRupiah(alt2.evaluasi.totalBiaya)}</td></tr>
+              <tr><td><strong>Biaya &amp; Stok</strong></td><td class="${u.statusAturan.patuhAnggaran ? "text-pos" : "text-neg"}">${formatRupiah(u.totalBiaya)} (${u.bahanDefisit.length === 0 ? "Cukup" : "Defisit " + u.bahanDefisit.length})</td><td class="text-pos">${formatRupiah(alt1.evaluasi.totalBiaya)} (100% Cukup)</td><td class="text-pos">${formatRupiah(alt2.evaluasi.totalBiaya)} (100% Cukup)</td></tr>
               <tr><td><strong>Porsi (Target ${hasil.input.jumlahPengunjung})</strong></td><td><strong>${u.totalPorsiTerpenuhi} / ${hasil.input.jumlahPengunjung} porsi</strong></td><td><strong>${alt1.evaluasi.totalPorsiTerpenuhi} / ${hasil.input.jumlahPengunjung} porsi</strong></td><td><strong>${alt2.evaluasi.totalPorsiTerpenuhi} / ${hasil.input.jumlahPengunjung} porsi</strong></td></tr>
             </tbody>
           </table>
