@@ -34,7 +34,7 @@ body {
   background-color: var(--surface);
   color: var(--text);
   font-family: var(--font-ui);
-  font-size: 14.5px;
+  font-size: clamp(14.5px, 14px + 0.12vw, 15.5px);
   line-height: 1.55;
 }
 ::selection { background-color: #faeee7; color: var(--text); }
@@ -75,7 +75,7 @@ blockquote {
 /* M13 Layout DIV: Sidebar Kiri (>960px, E mod 2 = 0) & Topbar Kompak (<=960px) */
 #app-wrapper {
   display: grid;
-  grid-template-columns: 216px minmax(0, 1fr);
+  grid-template-columns: 232px minmax(0, 1fr);
   min-height: 100dvh;
 }
 
@@ -166,27 +166,27 @@ blockquote {
 }
 
 #header {
-  max-width: 860px;
+  max-width: 1180px;
   width: 100%;
-  padding: 14px 0;
+  padding: 16px 0;
   border-bottom: 1px solid var(--rule);
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--muted);
 }
 
 #main-content {
   flex: 1;
-  max-width: 860px;
+  max-width: 1180px;
   width: 100%;
-  padding: 20px 0;
+  padding: 22px 0;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 22px;
   min-width: 0;
 }
 
 #footer {
-  max-width: 860px;
+  max-width: 1180px;
   width: 100%;
   padding-top: 14px;
   border-top: 1px solid var(--rule);
@@ -194,7 +194,7 @@ blockquote {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--muted);
 }
 
@@ -231,9 +231,9 @@ blockquote {
 /* Ringkasan Metrik Baris Datar */
 .stat-row {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  padding: 12px 0;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 14px;
+  padding: 14px 0;
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
 }
@@ -399,7 +399,8 @@ tfoot td, tfoot th { background-color: var(--ground); font-weight: 600; border-t
 /* M8 Formulir & Fluid Grids */
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
 .media-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 14px; }
 .field-group { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .field-group label { font-weight: 600; font-size: 13px; }
@@ -443,7 +444,12 @@ details summary { font-weight: 600; color: var(--accent); cursor: pointer; }
   border-radius: var(--radius);
 }
 
-/* Breakpoint Responsif: <=960px Topbar Kompak + Popover Menu */
+/* Breakpoint Responsif: <=1120px adaptif laptop kecil & <=960px Topbar Kompak + Popover Menu */
+@media (max-width: 1120px) {
+  #app-wrapper { grid-template-columns: 212px minmax(0, 1fr); }
+  .grid-4, .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 960px) {
   #app-wrapper {
     grid-template-columns: minmax(0, 1fr);
@@ -509,7 +515,7 @@ details summary { font-weight: 600; color: var(--accent); cursor: pointer; }
 }
 
 @media (max-width: 480px) {
-  .grid-4 { grid-template-columns: minmax(0, 1fr); }
+  .grid-4, .grid-5 { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 380px) {
