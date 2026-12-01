@@ -10,6 +10,12 @@ function formatUntungRugi(angka) {
   return (n >= 0 ? "+" : "-") + "Rp " + Math.abs(Math.round(n)).toLocaleString("id-ID");
 }
 
+function badgeBestSeller(menu) {
+  return menu?.bestSeller
+    ? ` <span class="cat-pill" style="background: var(--warn-soft); color: var(--warn-ink);">Best Seller</span>`
+    : "";
+}
+
 function ambilInputTersimpan() {
   try {
     const mentah = localStorage.getItem(STORAGE_KEY_SIMULASI);
@@ -61,7 +67,7 @@ function initBeranda() {
   tbody.innerHTML = lima.map((m, i) => `
     <tr>
       <td class="num" data-label="No">${i + 1}</td>
-      <td data-label="Menu"><code>${m.id}</code> <strong>${m.nama}</strong></td>
+      <td data-label="Menu"><code>${m.id}</code> <strong>${m.nama}</strong>${badgeBestSeller(m)}</td>
       <td class="num" data-label="Waktu">${m.waktuMenit} mnt</td>
       <td class="num" data-label="Modal (+7.200)">${formatRupiah(m.hargaDasar)}</td>
       <td class="num" data-label="Skor"><strong>${m.skorKeputusan}</strong></td>
@@ -69,7 +75,7 @@ function initBeranda() {
     </tr>`).join("");
 }
 
-// 2. Katalog: Filter, Urut, Modal/Jual/Margin & Tfoot rata-rata
+// 2. Katalog: Filter, Urut, Best Seller, Modal/Jual/Margin & Tfoot rata-rata
 function initKatalog() {
   const tbody = document.getElementById("tbody-katalog-menu");
   const tfoot = document.getElementById("tfoot-katalog-menu");
@@ -88,7 +94,13 @@ function initKatalog() {
 
     const list = data
       .filter((m) => (!q || m.nama.toLowerCase().includes(q) || m.id.toLowerCase().includes(q)) && (kat === "semua" || m.kategori === kat))
-      .sort((a, b) => urut === "waktu" ? a.waktuMenit - b.waktuMenit : urut === "harga" ? a.hargaDasar - b.hargaDasar : urut === "id" ? a.id.localeCompare(b.id) : b.skorKeputusan - a.skorKeputusan);
+      .sort((a, b) => {
+        if (urut === "bestseller") return (b.bestSeller ? 1 : 0) - (a.bestSeller ? 1 : 0) || b.skorKeputusan - a.skorKeputusan;
+        if (urut === "waktu") return a.waktuMenit - b.waktuMenit;
+        if (urut === "harga") return a.hargaDasar - b.hargaDasar;
+        if (urut === "id") return a.id.localeCompare(b.id);
+        return b.skorKeputusan - a.skorKeputusan;
+      });
 
     if (info) info.textContent = `${list.length} dari ${KATALOG_MENU.length} menu`;
     if (list.length === 0) {
@@ -100,7 +112,7 @@ function initKatalog() {
     tbody.innerHTML = list.map((m) => `
       <tr>
         <td data-label="ID"><code>${m.id}</code></td>
-        <td data-label="Menu & Resep"><strong>${m.nama}</strong><div class="field-hint">${ringkasResep(m.resep)}</div></td>
+        <td data-label="Menu & Resep"><strong>${m.nama}</strong>${badgeBestSeller(m)}<div class="field-hint">${ringkasResep(m.resep)}</div></td>
         <td data-label="Kategori"><span class="cat-pill">${m.kategori}</span></td>
         <td class="num" data-label="Modal (+7.200)"><strong>${formatRupiah(m.hargaDasar)}</strong><div class="field-hint">Ref ${formatRupiah(m.hargaReferensi)}</div></td>
         <td class="num" data-label="Jual & Margin"><strong>${formatRupiah(m.hargaJual)}</strong><div class="field-hint text-pos">+${formatRupiah(m.marginPorsi)}</div></td>
@@ -132,7 +144,7 @@ function initKatalog() {
   render();
 }
 
-// 3. Form Simulasi Ringkas (M8 + Kapasitas + Kelola Resep)
+// 3. Form Simulasi Ringkas (M8 + Kapasitas + Promo + Kelola Resep)
 function initSimulasi() {
   const form = document.getElementById("form-simulasi-restoran");
   if (!form) return;
@@ -171,7 +183,7 @@ function initSimulasi() {
         return `
           <tr>
             <td class="sim-chk"><input type="checkbox" id="chk-${m.id}" ${checked ? "checked" : ""} aria-label="Pilih ${m.nama}" /></td>
-            <td class="sim-name"><label for="chk-${m.id}" style="cursor:pointer;"><code>${m.id}</code> <strong>${m.nama}</strong></label><div class="field-hint">${m.waktuMenit} menit</div></td>
+            <td class="sim-name"><label for="chk-${m.id}" style="cursor:pointer;"><code>${m.id}</code> <strong>${m.nama}</strong>${badgeBestSeller(m)}</label><div class="field-hint">${m.waktuMenit} menit</div></td>
             <td class="sim-meta"><strong>Modal ${formatRupiah(m.hargaDasar)}</strong> &bull; Jual ${formatRupiah(m.hargaJual)}<div class="field-hint">${ringkasResep(m.resep)}</div></td>
             <td class="num sim-qty"><input type="number" id="porsi-${m.id}" value="${porsi > 0 ? porsi : m.porsiDefault}" min="0" max="300" style="width:74px;" aria-label="Porsi ${m.nama}" /></td>
           </tr>`;
@@ -204,6 +216,7 @@ function initSimulasi() {
     document.getElementById("input-nama-skenario").value = preset.namaSkenario || "Simulasi Kustom";
     document.getElementById("input-kapasitas").value = preset.kapasitasKursi ?? IDENTITAS_PROYEK.kapasitasDefault;
     document.getElementById("input-pengunjung").value = preset.jumlahPengunjung;
+    document.getElementById("input-promo").value = preset.promoPersen ?? 0;
     document.getElementById("input-anggaran").value = preset.batasAnggaran;
     document.getElementById("input-waktu-normal").value = preset.waktuNormalMenit;
     document.getElementById("input-catatan").value = preset.catatanOperasional || "";
@@ -230,6 +243,7 @@ function initSimulasi() {
     }
     const rk = document.getElementById("input-kapasitas")?.value;
     const rp = document.getElementById("input-pengunjung")?.value;
+    const rpr = document.getElementById("input-promo")?.value;
     const ra = document.getElementById("input-anggaran")?.value;
     const rw = document.getElementById("input-waktu-normal")?.value;
     return {
@@ -237,6 +251,7 @@ function initSimulasi() {
       namaSkenario: document.getElementById("input-nama-skenario")?.value || "Simulasi Kustom",
       kapasitasKursi: rk === "" ? 0 : Number(rk),
       jumlahPengunjung: rp === "" ? 0 : Number(rp),
+      promoPersen: rpr === "" ? 0 : Number(rpr),
       batasAnggaran: ra === "" ? 0 : Number(ra),
       waktuNormalMenit: rw === "" ? 0 : Number(rw),
       modePerubahanMendadak: form.querySelector('input[name="modePerubahanMendadak"]:checked')?.value || "cancel",
@@ -269,10 +284,12 @@ function initSimulasi() {
     const infoPenuh = u.kelebihanPengunjung > 0
       ? `Penuh (+${u.kelebihanPengunjung} tamu melebihi ${u.kapasitasKursi} kursi)`
       : `Kursi ${hasil.input.jumlahPengunjung}/${u.kapasitasKursi}`;
+    const infoBest = u.bestSellerSesi ? ` &bull; Best Seller <strong>${u.bestSellerSesi.id} (${u.bestSellerSesi.porsiAktif}p)</strong>` : "";
+    const infoRugi = u.rugiGagalJual > 0 ? ` &bull; Rugi Gagal Jual <strong>${formatRupiah(u.rugiGagalJual)}</strong>` : "";
     ringkasan.innerHTML = `
       <div class="state-banner ${u.semuaTerpenuhi ? "state-success" : "state-warn"}">
         <strong>Keadaan ${u.semuaTerpenuhi ? "1: Optimal" : "2: Konflik / Restoran Penuh"} &mdash; ${hasil.input.namaSkenario}</strong>
-        <span>${infoPenuh} &bull; Waktu <strong>${u.totalWaktuDapur}/${u.tenggatEfektifMenit} mnt</strong> &bull; Modal <strong>${formatRupiah(u.totalBiaya)}/${formatRupiah(hasil.input.batasAnggaran)}</strong> &bull; Estimasi ${u.untungRugiBersih >= 0 ? "Untung" : "Rugi"} <strong>${formatUntungRugi(u.untungRugiBersih)}</strong>.</span>
+        <span>${infoPenuh} &bull; Promo <strong>${u.promoPersen}%</strong> &bull; Pendapatan <strong>${formatRupiah(u.totalOmzetLayak)}</strong> &bull; Profit Bersih <strong>${formatUntungRugi(u.profitBersihLayak)}</strong>${infoRugi}${infoBest}.</span>
       </div>`;
   }
 
@@ -331,6 +348,7 @@ function initEvaluasi() {
     const isi = (id, v) => { const el = document.getElementById(id); if (el && aktif !== el) el.value = v; };
     isi("param-pengunjung", inputData.jumlahPengunjung);
     isi("param-kapasitas", inputData.kapasitasKursi ?? IDENTITAS_PROYEK.kapasitasDefault);
+    isi("param-promo", inputData.promoPersen ?? 0);
     isi("param-anggaran", inputData.batasAnggaran);
     isi("param-waktu", inputData.waktuNormalMenit);
     isi("param-sapi", inputData.stokBahan?.B01 ?? 40);
@@ -349,7 +367,9 @@ function initEvaluasi() {
 
     const u = hasil.solusiUtama;
     const [alt1, alt2] = hasil.alternatif;
+    const ringkasKeuangan = `<li><strong>Keuangan &amp; Terlaris:</strong> Pendapatan bersih <strong>${formatRupiah(u.totalOmzetLayak)}</strong> (promo ${u.promoPersen}%${u.totalDiskonPromo > 0 ? ", diskon " + formatRupiah(u.totalDiskonPromo) : ""}) &minus; Modal terjual <strong>${formatRupiah(u.totalModalLayak)}</strong> = <strong>${u.profitBersihLayak >= 0 ? "Profit " : "Rugi Jual "}${formatUntungRugi(u.profitBersihLayak)}</strong>${u.rugiGagalJual > 0 ? " &bull; Potensi rugi gagal jual " + formatRupiah(u.rugiGagalJual) : ""}${u.bestSellerSesi ? " &bull; Best Seller: <strong>" + u.bestSellerSesi.id + " (" + u.bestSellerSesi.nama + ", " + u.bestSellerSesi.porsiAktif + " porsi)</strong>" : ""}.</li>`;
     const masalahHtml = [
+      ringkasKeuangan,
       u.infoPerubahanMendadak ? `<li><strong>Gangguan (A mod 3 = 2):</strong> ${u.infoPerubahanMendadak}</li>` : "",
       ...u.daftarKonflik.map((k) => `<li><strong>${k.aturan}:</strong> ${k.detail}</li>`),
       ...u.itemTakTerpenuhi.map((it) => `<li><strong>Item Gagal <code>${it.id}</code> (${it.nama}):</strong> ${it.alasan}</li>`)
@@ -358,20 +378,21 @@ function initEvaluasi() {
     const labelKursi = u.kelebihanPengunjung > 0
       ? `Penuh (+${u.kelebihanPengunjung} dialihkan Takeaway)`
       : `Tersedia (sisa ${u.sisaKursi} kursi)`;
-    const labelLaba = u.untungRugiBersih >= 0 ? "Untung Bersih" : "Rugi / Defisit Jual";
+    const labelProfit = u.profitBersihLayak >= 0 ? "Profit Bersih (Layak)" : "Rugi Jual (Promo)";
+    const best = u.bestSellerSesi;
 
     wadah.innerHTML = `
       <section class="stat-row">
         <div class="stat-item"><span class="stat-label">Status &amp; Kapasitas</span><span class="stat-val ${u.semuaTerpenuhi ? "text-pos" : "text-neg"}">${u.semuaTerpenuhi ? "Optimal" : "Konflik"} (${hasil.input.jumlahPengunjung}/${u.kapasitasKursi})</span><span class="stat-sub ${u.statusAturan.patuhKapasitas ? "text-pos" : "text-neg"}">${labelKursi}</span></div>
-        <div class="stat-item"><span class="stat-label">Request Pesanan</span><span class="stat-val">${u.totalPorsiTerpenuhi} / ${hasil.input.jumlahPengunjung} porsi</span><span class="stat-sub">${u.jumlahMenuDipesan} menu diminta &bull; ${u.itemTakTerpenuhi.length} terkendala</span></div>
+        <div class="stat-item"><span class="stat-label">Request &amp; Best Seller</span><span class="stat-val">${u.totalPorsiTerpenuhi} / ${hasil.input.jumlahPengunjung} porsi</span><span class="stat-sub">${best ? "Terlaris: " + best.id + " (" + best.porsiAktif + "p)" : u.jumlahMenuDipesan + " menu diminta"}</span></div>
         <div class="stat-item"><span class="stat-label">Waktu vs Tenggat (-25%)</span><span class="stat-val">${u.totalWaktuDapur} / ${u.tenggatEfektifMenit} mnt</span><span class="stat-sub ${u.statusAturan.patuhWaktu ? "text-pos" : "text-neg"}">${u.statusAturan.patuhWaktu ? "Sesuai tenggat C" : "Lewat (normal " + u.tenggatNormalMenit + " mnt)"}</span></div>
         <div class="stat-item"><span class="stat-label">Anggaran &amp; Modal HPP</span><span class="stat-val">${formatRupiah(u.totalBiaya)}</span><span class="stat-sub ${u.statusAturan.patuhAnggaran ? "text-pos" : "text-neg"}">Pagu ${formatRupiah(hasil.input.batasAnggaran)} (${formatUntungRugi(u.selisihAnggaran)})</span></div>
-        <div class="stat-item"><span class="stat-label">Omzet &amp; ${labelLaba}</span><span class="stat-val ${u.untungRugiBersih >= 0 ? "text-pos" : "text-neg"}">${formatUntungRugi(u.untungRugiBersih)}</span><span class="stat-sub">Omzet layak ${formatRupiah(u.totalOmzetLayak)}${u.omzetHilang > 0 ? " &bull; Hilang " + formatRupiah(u.omzetHilang) : ""}</span></div>
+        <div class="stat-item"><span class="stat-label">Pendapatan &amp; ${labelProfit}</span><span class="stat-val ${u.profitBersihLayak >= 0 ? "text-pos" : "text-neg"}">${formatUntungRugi(u.profitBersihLayak)}</span><span class="stat-sub">Omzet ${formatRupiah(u.totalOmzetLayak)}${u.rugiGagalJual > 0 ? " &bull; Rugi gagal " + formatRupiah(u.rugiGagalJual) : u.totalDiskonPromo > 0 ? " &bull; Diskon " + formatRupiah(u.totalDiskonPromo) : ""}</span></div>
       </section>
 
       <div class="state-banner ${u.semuaTerpenuhi ? "state-success" : "state-error"}">
-        <strong>${u.semuaTerpenuhi ? "Semua 5 aturan prioritas terpenuhi (Optimal)." : "Respon Sistem — Diagnosis Masalah Nyata & Item Gagal:"}</strong>
-        ${masalahHtml ? `<ul class="styled-list">${masalahHtml}</ul>` : ""}
+        <strong>${u.semuaTerpenuhi ? "Semua aturan prioritas terpenuhi (Optimal)." : "Respon Sistem — Diagnosis Masalah Nyata & Item Gagal:"}</strong>
+        <ul class="styled-list">${masalahHtml}</ul>
       </div>
 
       <section class="section-block">
@@ -401,7 +422,7 @@ function initEvaluasi() {
       </section>
 
       <section class="section-block">
-        <div class="section-head"><h2>Diagnosis &amp; Urutan Skor Menu (D mod 2 = 0)</h2><span class="meta-note">B mod 3 = 1: Optimalkan Waktu + Alasan</span></div>
+        <div class="section-head"><h2>Diagnosis &amp; Urutan Skor Menu (D mod 2 = 0)</h2><span class="meta-note">B mod 3 = 1: Optimalkan Waktu + Alasan &bull; Promo ${u.promoPersen}%</span></div>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel diagnosis dan skor menu">
           <table class="table-stackable">
             <thead><tr><th class="num">No</th><th>Menu (Durasi &amp; Keuangan)</th><th class="num">Porsi</th><th class="num">Skor</th><th>Status &amp; Alasan Keputusan</th></tr></thead>
@@ -409,7 +430,7 @@ function initEvaluasi() {
               ${u.rincianMenu.map((m, i) => `
                 <tr>
                   <td class="num" data-label="No">${i + 1}</td>
-                  <td data-label="Menu"><code>${m.id}</code> <strong>${m.nama}</strong><div class="field-hint">${m.durasiMenuMenit} mnt &bull; Modal ${formatRupiah(m.biayaMenu)} &bull; Jual ${formatRupiah(m.omzetMenu)} &bull; ${m.statusGangguan}</div></td>
+                  <td data-label="Menu"><code>${m.id}</code> <strong>${m.nama}</strong>${badgeBestSeller(m)}<div class="field-hint">${m.durasiMenuMenit} mnt &bull; Modal ${formatRupiah(m.biayaMenu)} &bull; Pendapatan ${formatRupiah(m.pendapatanEfektifMenu)} &bull; ${m.statusGangguan}</div></td>
                   <td class="num" data-label="Porsi">${m.porsiAktif}</td>
                   <td class="num" data-label="Skor"><strong>${m.skorKeputusan}</strong></td>
                   <td data-label="Status & Alasan"><span class="status-pill ${m.terpenuhi ? "pill-pos" : "pill-neg"}">${m.terpenuhi ? "Layak" : "Kendala"}</span> ${m.alasanUrutan}</td>
@@ -427,7 +448,7 @@ function initEvaluasi() {
             <tbody>
               <tr><td data-label="Indikator"><strong>Kombinasi Menu &amp; Kursi</strong></td><td data-label="Solusi Utama">${u.rincianMenu.map((m) => `${m.id} (${m.porsiAktif}p)`).join(", ")}<div class="field-hint">Dine-in ${u.porsiDineIn}/${u.kapasitasKursi}${u.kelebihanPengunjung > 0 ? " (Penuh +" + u.kelebihanPengunjung + ")" : ""}</div></td><td data-label="Alternatif 1">${alt1.evaluasi.rincianMenu.map((m) => `${m.id} (${m.porsiAktif}p)`).join(", ")}<div class="field-hint">Dine-in ${alt1.evaluasi.porsiDineIn}${alt1.evaluasi.porsiTakeaway > 0 ? " + Takeaway " + alt1.evaluasi.porsiTakeaway + "p" : ""}</div></td><td data-label="Alternatif 2">${alt2.evaluasi.rincianMenu.map((m) => `${m.id} (${m.porsiAktif}p)`).join(", ")}<div class="field-hint">Dine-in ${alt2.evaluasi.porsiDineIn}${alt2.evaluasi.porsiTakeaway > 0 ? " + Takeaway " + alt2.evaluasi.porsiTakeaway + "p" : ""}</div></td></tr>
               <tr><td data-label="Indikator"><strong>Waktu vs ${u.tenggatEfektifMenit} mnt</strong></td><td class="${u.statusAturan.patuhWaktu ? "text-pos" : "text-neg"}" data-label="Solusi Utama">${u.totalWaktuDapur} mnt</td><td class="${alt1.evaluasi.statusAturan.patuhWaktu ? "text-pos" : "text-neg"}" data-label="Alternatif 1">${alt1.evaluasi.totalWaktuDapur} mnt</td><td class="${alt2.evaluasi.statusAturan.patuhWaktu ? "text-pos" : "text-neg"}" data-label="Alternatif 2">${alt2.evaluasi.totalWaktuDapur} mnt</td></tr>
-              <tr><td data-label="Indikator"><strong>Modal, Stok &amp; Untung/Rugi</strong></td><td class="${u.untungRugiBersih >= 0 && u.statusAturan.patuhAnggaran ? "text-pos" : "text-neg"}" data-label="Solusi Utama">Modal ${formatRupiah(u.totalBiaya)} (${u.bahanDefisit.length === 0 ? "Stok Cukup" : "Defisit " + u.bahanDefisit.length})<div class="field-hint">Laba/Rugi: <strong>${formatUntungRugi(u.untungRugiBersih)}</strong></div></td><td class="text-pos" data-label="Alternatif 1">Modal ${formatRupiah(alt1.evaluasi.totalBiaya)} (100% Cukup)<div class="field-hint">Untung: <strong>${formatUntungRugi(alt1.evaluasi.untungRugiBersih)}</strong></div></td><td class="text-pos" data-label="Alternatif 2">Modal ${formatRupiah(alt2.evaluasi.totalBiaya)} (100% Cukup)<div class="field-hint">Untung: <strong>${formatUntungRugi(alt2.evaluasi.untungRugiBersih)}</strong></div></td></tr>
+              <tr><td data-label="Indikator"><strong>Pendapatan, Modal &amp; Profit</strong></td><td class="${u.profitBersihLayak >= 0 && u.rugiGagalJual === 0 ? "text-pos" : "text-neg"}" data-label="Solusi Utama">Omzet ${formatRupiah(u.totalOmzetLayak)} &bull; Modal ${formatRupiah(u.totalModalLayak)}<div class="field-hint">Profit: <strong>${formatUntungRugi(u.profitBersihLayak)}</strong>${u.rugiGagalJual > 0 ? " (Rugi gagal " + formatRupiah(u.rugiGagalJual) + ")" : ""}</div></td><td class="text-pos" data-label="Alternatif 1">Omzet ${formatRupiah(alt1.evaluasi.totalOmzetLayak)} &bull; Modal ${formatRupiah(alt1.evaluasi.totalModalLayak)}<div class="field-hint">Profit (Promo ${alt1.evaluasi.promoPersen}%): <strong>${formatUntungRugi(alt1.evaluasi.profitBersihLayak)}</strong></div></td><td class="text-pos" data-label="Alternatif 2">Omzet ${formatRupiah(alt2.evaluasi.totalOmzetLayak)} &bull; Modal ${formatRupiah(alt2.evaluasi.totalModalLayak)}<div class="field-hint">Profit (Promo ${alt2.evaluasi.promoPersen}%): <strong>${formatUntungRugi(alt2.evaluasi.profitBersihLayak)}</strong></div></td></tr>
               <tr><td data-label="Indikator"><strong>Request (Target ${hasil.input.jumlahPengunjung})</strong></td><td data-label="Solusi Utama"><strong>${u.totalPorsiTerpenuhi} / ${hasil.input.jumlahPengunjung} porsi</strong></td><td data-label="Alternatif 1"><strong>${alt1.evaluasi.totalPorsiTerpenuhi} / ${hasil.input.jumlahPengunjung} porsi</strong></td><td data-label="Alternatif 2"><strong>${alt2.evaluasi.totalPorsiTerpenuhi} / ${hasil.input.jumlahPengunjung} porsi</strong></td></tr>
             </tbody>
           </table>
@@ -446,6 +467,7 @@ function initEvaluasi() {
     cur.namaSkenario = "Penyesuaian Parameter Cepat";
     cur.jumlahPengunjung = num("param-pengunjung", cur.jumlahPengunjung);
     cur.kapasitasKursi = num("param-kapasitas", cur.kapasitasKursi ?? IDENTITAS_PROYEK.kapasitasDefault);
+    cur.promoPersen = num("param-promo", cur.promoPersen ?? 0);
     cur.batasAnggaran = num("param-anggaran", cur.batasAnggaran);
     cur.waktuNormalMenit = num("param-waktu", cur.waktuNormalMenit);
     cur.stokBahan = { ...(cur.stokBahan || {}), B01: num("param-sapi", 40) };
@@ -454,7 +476,7 @@ function initEvaluasi() {
 
   document.getElementById("btn-terapkan-parameter")?.addEventListener("click", terapkanParameter);
   let td;
-  ["param-pengunjung", "param-kapasitas", "param-anggaran", "param-waktu", "param-sapi"].forEach((id) => {
+  ["param-pengunjung", "param-kapasitas", "param-promo", "param-anggaran", "param-waktu", "param-sapi"].forEach((id) => {
     document.getElementById(id)?.addEventListener("input", () => { clearTimeout(td); td = setTimeout(terapkanParameter, 180); });
   });
   document.getElementById("btn-reset-evaluasi")?.addEventListener("click", () => render(JSON.parse(JSON.stringify(PRESET_SKENARIO.konflik))));
