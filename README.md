@@ -67,10 +67,10 @@ Ketika Solusi Utama (rencana awal pengguna) mengalami kegagalan/konflik, sistem 
 - **M5:** Tautan internal antar 7 halaman, tautan eksternal (`target="_blank"`), anchor link (`#perhitungan-nim`, `#aturan-eksplisit`), dan `mailto:241011402572@mahasiswa.unpam.ac.id`.
 - **M6:** `ol` (urutan prioritas aturan), `ul` (daftar spesifikasi), `dl/dt/dd` (data profil mahasiswa).
 - **M7:** Tabel &ge; 10 baris (katalog 12 menu restoran), `th/td`, `colspan` dan `rowspan` (tabel 7 bahan baku).
-- **M8:** Formulir lengkap `text`, `number`, `radio`, `checkbox`, `select`, `textarea`, `submit`, `reset`, termasuk ubah takaran/waktu resep inline dan tambah resep menu kustom (`MN-084+`).
+- **M8:** Formulir lengkap `text`, `number`, `radio`, `checkbox`, `select`, `textarea`, `submit`, `reset`, termasuk panel ringkas untuk ubah resep atau tambah resep menu kustom (`MN-084+`).
 - **M9:** Halaman demonstrasi `frameset` terpisah legacy (`frameset-demo.html`).
 - **M10:** Sematan `<iframe>` pada halaman multimedia.
-- **M11-12:** CSS eksternal (`css/style.css`), pseudo-class `:hover`, `:focus-visible`, `:nth-child`, `:checked`, `:user-invalid`, variabel CSS, mode gelap/terang (`color-scheme`).
+- **M11-12:** CSS eksternal (`css/style.css`), pseudo-class `:hover`, `:focus-visible`, `:nth-child`, `:checked`, `:user-invalid`, dan variabel CSS terpusat.
 - **M13:** Tata letak DIV: header, sidebar kiri (`E mod 2 = 0`), konten utama (sheet), dan footer.
 - **M14-15:** JavaScript eksternal (`dataset.js`, `engine.js`, `app.js`), tipe data, operator aritmatika, perbandingan, logika, modulo.
 - **M16:** Struktur kontrol `if/else`, `switch-case`, `for`, `for...of`, `while`.
