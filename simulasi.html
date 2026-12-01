@@ -3,101 +3,44 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
   <title>RestoDecide 72 - Form Simulasi Keputusan Restoran</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23a6481d'/><text x='16' y='21' text-anchor='middle' fill='white' font-family='sans-serif' font-size='14' font-weight='bold'>72</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a6481d'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='white' font-family='sans-serif' font-size='14' font-weight='bold'%3E72%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <div id="app-wrapper">
-    <!-- M13: Sidebar Kiri (E mod 2 = 0) -->
     <aside id="sidebar-left">
       <div class="brand-box">
-        <div class="brand-mark">
-          <span class="brand-monogram">RD</span>
-          <span class="brand-seed">72</span>
-        </div>
-        <div class="brand-text">
-          <div class="brand-title">RestoDecide <span class="seed-highlight">72</span></div>
+        <div class="brand-mark">RD72</div>
+        <div>
+          <div class="brand-title">RestoDecide 72</div>
           <div class="brand-sub">Keputusan Dapur &bull; UNPAM</div>
         </div>
       </div>
 
       <div class="nav-group-title">Navigasi Utama</div>
       <ul class="nav-list">
-        <li>
-          <a href="index.html" class="nav-link">
-            <svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-            <span class="nav-label">Beranda</span>
-          </a>
-        </li>
-        <li>
-          <a href="profil.html" class="nav-link">
-            <svg class="nav-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-            <span class="nav-label">Profil &amp; Aturan NIM</span>
-          </a>
-        </li>
-        <li>
-          <a href="katalog.html" class="nav-link">
-            <svg class="nav-icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-            <span class="nav-label">Data / Katalog Menu</span>
-          </a>
-        </li>
-        <li>
-          <a href="multimedia.html" class="nav-link">
-            <svg class="nav-icon" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="2" y1="7" x2="7" y2="7"></line><line x1="2" y1="17" x2="7" y2="17"></line><line x1="17" y1="17" x2="22" y2="17"></line><line x1="17" y1="7" x2="22" y2="7"></line></svg>
-            <span class="nav-label">Multimedia Lokal</span>
-          </a>
-        </li>
-        <li>
-          <a href="simulasi.html" class="nav-link" aria-current="page">
-            <svg class="nav-icon" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
-            <span class="nav-label">Form Simulasi</span>
-          </a>
-        </li>
-        <li>
-          <a href="evaluasi.html" class="nav-link">
-            <svg class="nav-icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-            <span class="nav-label">Hasil &amp; Evaluasi</span>
-          </a>
-        </li>
-        <li>
-          <a href="frameset-demo.html" class="nav-link" target="_blank">
-            <svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
-            <span class="nav-label">Demo Frame (Legacy)</span>
-          </a>
-        </li>
+        <li><a href="index.html" class="nav-link">Beranda</a></li>
+        <li><a href="profil.html" class="nav-link">Profil &amp; Aturan NIM</a></li>
+        <li><a href="katalog.html" class="nav-link">Data / Katalog Menu</a></li>
+        <li><a href="multimedia.html" class="nav-link">Multimedia Lokal</a></li>
+        <li><a href="simulasi.html" class="nav-link" aria-current="page">Form Simulasi</a></li>
+        <li><a href="evaluasi.html" class="nav-link">Hasil &amp; Evaluasi</a></li>
+        <li><a href="frameset-demo.html" class="nav-link" target="_blank">Demo Frame (Legacy)</a></li>
       </ul>
 
       <div class="sidebar-meta">
-        <div class="student-badge-header">
-          <div class="student-avatar">HS</div>
-          <div class="student-info">
-            <div class="student-name">Hadi Sulaiman</div>
-            <div class="student-nim"><code>241011402572</code></div>
-          </div>
-        </div>
-        <div class="student-meta-chips">
-          <span class="meta-chip">05TPLM003</span>
-          <span class="meta-chip seed-chip">Seed +Rp 7.200</span>
-        </div>
+        <strong>Hadi Sulaiman</strong>
+        <div>NIM: <code>241011402572</code></div>
+        <div>Kelas: 05TPLM003 &bull; Seed +Rp 7.200</div>
       </div>
     </aside>
 
     <div id="right-column">
       <header id="header">
-        <div class="header-scope">
-          <div class="scope-badge">
-            <span class="status-dot"></span>
-            <span>Parameter Operasional &amp; Simulasi Keputusan</span>
-          </div>
-          <span>&bull;</span>
-          <span>Modul M8 &amp; M16</span>
-        </div>
-        <div class="header-actions">
-          <button type="button" id="btn-toggle-theme" class="btn">Mode Gelap</button>
-          <a href="evaluasi.html" class="btn btn-accent">Lihat Hasil Evaluasi</a>
-        </div>
+        <div>Form Parameter Dapur, Bahan &amp; Resep &bull; <strong>Modul M8 &amp; M16</strong></div>
+        <a href="evaluasi.html" class="btn btn-accent">Lihat Hasil Evaluasi</a>
       </header>
 
       <main id="main-content">
@@ -105,199 +48,168 @@
           <div>
             <h1>Form Simulasi Keputusan Restoran</h1>
             <p class="title-sub">
-              Silakan atur stok bahan baku, pilih resep menu aktif, masukkan batas anggaran dan jumlah pengunjung, serta tentukan skenario gangguan untuk menguji ketahanan keputusan dapur.
+              Atur stok 7 bahan baku, parameter pengunjung/anggaran/waktu, pilih atau ubah resep menu, dan uji 3 keadaan keputusan.
             </p>
           </div>
-          <div style="display: flex; gap: 8px;">
-            <a href="evaluasi.html" class="btn btn-primary">Buka Halaman Evaluasi</a>
-          </div>
+          <a href="evaluasi.html" class="btn btn-primary">Buka Evaluasi Detail</a>
         </div>
 
-        <!-- Tombol Tiga Skenario Pengujian Cepat -->
         <section class="panel">
           <div class="panel-head">
-            <h2>Pilih Skenario Pengujian Cepat</h2>
-            <span class="meta-note">Memenuhi Wajib 3 Keadaan Uji</span>
+            <h2>Pilih Cepat 3 Keadaan Pengujian</h2>
+            <span class="meta-note">Wajib Pengujian</span>
           </div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button type="button" class="btn btn-accent" data-preset="normal">Skenario 1: Keadaan Normal (Optimal)</button>
-            <button type="button" class="btn btn-primary" data-preset="konflik">Skenario 2: Konflik Stok, Waktu &amp; Biaya</button>
-            <button type="button" class="btn" data-preset="invalid">Skenario 3: Uji Input Tidak Valid</button>
+            <button type="button" class="btn btn-accent" data-preset="normal">Skenario 1: Normal (Optimal)</button>
+            <button type="button" class="btn btn-primary" data-preset="konflik">Skenario 2: Konflik &amp; Keterbatasan</button>
+            <button type="button" class="btn" data-preset="invalid">Skenario 3: Input Tidak Valid</button>
           </div>
         </section>
 
-        <!-- Kotak Ringkasan Hasil Dinamis -->
-        <div id="ringkasan-hasil-simulasi">
-          <!-- Disuntikkan otomatis oleh js/app.js -->
-        </div>
+        <div id="ringkasan-hasil-simulasi" aria-live="polite"></div>
 
-        <!-- Form Lengkap Modul M8 -->
         <form id="form-simulasi-restoran" class="panel">
           <div class="panel-head">
-            <h2>Parameter Operasional &amp; Batasan Dapur</h2>
-            <span class="meta-note">M8: Text, Number, Radio, Checkbox, Select, Textarea, Submit &amp; Reset</span>
+            <h2>Input Operasional Dapur (M8)</h2>
+            <span class="meta-note">Text, Number, Select, Radio, Checkbox, Textarea, Submit, Reset</span>
           </div>
 
-          <!-- Parameter Global -->
           <div class="form-grid">
             <div class="field-group col-4">
-              <label for="select-preset-skenario">Preset Uji Cepat:</label>
+              <label for="select-preset-skenario">Preset Skenario:</label>
               <select id="select-preset-skenario">
-                <option value="konflik">Skenario 2: Konflik Stok, Waktu &amp; Biaya (Aktif)</option>
-                <option value="normal">Skenario 1: Keadaan Normal &amp; Terkendali</option>
-                <option value="invalid">Skenario 3: Input Batas Tidak Valid</option>
+                <option value="normal">Skenario 1: Keadaan Normal</option>
+                <option value="konflik">Skenario 2: Konflik Stok &amp; Waktu</option>
+                <option value="invalid">Skenario 3: Input Tidak Valid</option>
                 <option value="kustom">Pengaturan Kustom</option>
               </select>
             </div>
             <div class="field-group col-4">
-              <label for="input-nama-skenario">Nama Skenario Simulasi:</label>
+              <label for="input-nama-skenario">Nama Skenario:</label>
               <input type="text" id="input-nama-skenario" name="namaSkenario" value="Simulasi Dapur Restoran" required />
             </div>
             <div class="field-group col-4">
-              <label for="input-pengunjung">Target Jumlah Pengunjung (Porsi):</label>
-              <input type="number" id="input-pengunjung" name="jumlahPengunjung" value="135" min="-50" max="1000" required />
-              <span class="field-hint">Target porsi yang wajib dipenuhi dapur</span>
+              <label for="input-pengunjung">Jumlah Pengunjung (Porsi):</label>
+              <input type="number" id="input-pengunjung" name="jumlahPengunjung" value="80" min="-50" max="1000" required />
             </div>
 
             <div class="field-group col-6">
-              <label for="input-anggaran">Batas Anggaran Operasional (Rupiah):</label>
-              <input type="number" id="input-anggaran" name="batasAnggaran" value="3450000" step="10000" required />
-              <span class="field-hint">Maksimal belanja bahan porsi (Seed +Rp 7.200)</span>
+              <label for="input-anggaran">Batas Anggaran (Rupiah):</label>
+              <input type="number" id="input-anggaran" name="batasAnggaran" value="2800000" step="10000" required />
+              <span class="field-hint">Termasuk seed harga dasar +Rp 7.200/porsi</span>
             </div>
             <div class="field-group col-6">
-              <label for="input-waktu-normal">Batas Waktu Normal Layanan (Menit):</label>
-              <input type="number" id="input-waktu-normal" name="waktuNormalMenit" value="60" min="5" max="300" required />
-              <span class="field-hint">Tenggat efektif (C mod 3 = 2) dipotong 25% otomatis</span>
+              <label for="input-waktu-normal">Waktu Layanan Normal (Menit):</label>
+              <input type="number" id="input-waktu-normal" name="waktuNormalMenit" value="95" min="5" max="300" required />
+              <span class="field-hint">Aturan C mod 3 = 2 memotong tenggat 25% otomatis</span>
             </div>
           </div>
 
-          <!-- Bagian Penanganan Perubahan Mendadak (A mod 3 = 2) -->
-          <div class="panel-raised" style="margin-top: 8px;">
+          <div class="panel-raised">
             <div class="panel-head">
-              <h3>Perubahan Mendadak Operasional (Variasi A mod 3 = 2)</h3>
-              <span class="meta-note">1 Pemesanan Dibatalkan atau Dijadwalkan Ulang</span>
+              <h3>Perubahan Mendadak (A mod 3 = 2)</h3>
+              <span class="meta-note">Pembatalan / Jadwal Ulang</span>
             </div>
             <div class="form-grid">
               <div class="field-group col-6">
-                <label>Mode Penanganan Gangguan:</label>
-                <div style="display: flex; gap: 16px; margin-top: 6px;">
-                  <label style="cursor: pointer; display: flex; align-items: center; gap: 6px;">
-                    <input type="radio" name="modePerubahanMendadak" value="cancel" checked />
-                    <span>Batalkan Mendadak (Realokasi Porsi)</span>
+                <label>Tindakan Perubahan Mendadak:</label>
+                <div style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 4px;">
+                  <label style="display: flex; align-items: center; gap: 6px; font-weight: 400; cursor: pointer;">
+                    <input type="radio" name="modePerubahanMendadak" value="cancel" checked /> Batalkan Mendadak
                   </label>
-                  <label style="cursor: pointer; display: flex; align-items: center; gap: 6px;">
-                    <input type="radio" name="modePerubahanMendadak" value="reschedule" />
-                    <span>Jadwalkan Ulang Gelombang 2</span>
+                  <label style="display: flex; align-items: center; gap: 6px; font-weight: 400; cursor: pointer;">
+                    <input type="radio" name="modePerubahanMendadak" value="reschedule" /> Jadwalkan Ulang
                   </label>
                 </div>
               </div>
               <div class="field-group col-6">
-                <label for="input-menu-terdampak">Pilih Menu yang Mengalami Gangguan:</label>
-                <select id="input-menu-terdampak">
-                  <!-- Disuntikkan otomatis oleh js/app.js -->
-                </select>
+                <label for="input-menu-terdampak">Menu Terdampak Gangguan:</label>
+                <select id="input-menu-terdampak"></select>
               </div>
             </div>
           </div>
 
-          <!-- Input Stok 7 Bahan Baku Dapur -->
-          <div style="margin-top: 8px;">
+          <div>
             <div class="panel-head">
-              <h3>Kapasitas Stok 7 Bahan Baku Tersedia di Gudang</h3>
-              <span class="meta-note">Satuan gram / ml</span>
+              <h3>Stok 7 Bahan Baku Tersedia (gram / ml)</h3>
+              <span class="meta-note">Kapasitas Gudang</span>
             </div>
-            <div class="form-grid" id="wadah-input-stok">
-              <!-- 7 field stok disuntikkan otomatis oleh js/app.js -->
-            </div>
+            <div class="form-grid" id="wadah-input-stok" style="margin-top: 10px;"></div>
           </div>
 
-          <!-- Pilihan Resep 12 Menu Restoran + Kustomisasi Resep -->
-          <div style="margin-top: 8px;">
+          <div>
             <div class="panel-head">
-              <h3>Daftar Pilihan Resep Menu &amp; Target Porsi</h3>
-              <span class="meta-note">Centang menu, atur porsi, atau buka "Ubah Takaran Resep"</span>
+              <h3>Pilihan Menu &amp; Target Porsi</h3>
+              <span class="meta-note">Centang menu &amp; tentukan porsi</span>
             </div>
-            <div class="choice-list" id="wadah-pilihan-menu">
-              <!-- 12 checkbox, porsi & editor takaran resep disuntikkan otomatis oleh js/app.js -->
-            </div>
+            <div class="choice-list" id="wadah-pilihan-menu" style="margin-top: 10px;"></div>
 
-            <!-- Tambah Resep Menu Baru oleh Pengguna (Soal 07) -->
-            <details class="resep-details" id="panel-tambah-resep-kustom" style="margin-top: 14px; padding: 12px 14px; background: var(--raised); border: 1px solid var(--border); border-radius: var(--radius-control);">
-              <summary>+ Tambah Resep Menu Kustom ke Simulasi</summary>
+            <!-- 1 Panel Ringkas untuk Ubah / Tambah Resep Menu (Soal 07) -->
+            <details class="resep-details panel-raised" id="panel-kelola-resep" style="margin-top: 12px;">
+              <summary>Ubah Resep Menu / Tambah Menu Kustom</summary>
               <div class="form-grid" style="margin-top: 10px;">
                 <div class="field-group col-4">
-                  <label for="kustom-nama">Nama Menu Baru:</label>
-                  <input type="text" id="kustom-nama" placeholder="Contoh: Ikan Bakar Rica" />
+                  <label for="resep-pilih-menu">Pilih Target Menu:</label>
+                  <select id="resep-pilih-menu">
+                    <option value="__baru__">+ Tambah Resep Menu Baru</option>
+                  </select>
                 </div>
-                <div class="field-group col-2">
-                  <label for="kustom-harga">Harga Ref (Rp):</label>
-                  <input type="number" id="kustom-harga" value="18000" step="500" min="1000" />
+                <div class="field-group col-4">
+                  <label for="resep-nama">Nama Menu:</label>
+                  <input type="text" id="resep-nama" placeholder="Contoh: Sate Taichan Express" />
                 </div>
-                <div class="field-group col-2">
-                  <label for="kustom-waktu">Waktu Batch (mnt):</label>
-                  <input type="number" id="kustom-waktu" value="10" min="1" />
+                <div class="field-group col-4">
+                  <label for="resep-harga">Harga Referensi (Rp):</label>
+                  <input type="number" id="resep-harga" value="18000" min="1000" step="500" />
                 </div>
-                <div class="field-group col-2">
-                  <label for="kustom-kapasitas">Kapasitas Batch:</label>
-                  <input type="number" id="kustom-kapasitas" value="12" min="1" />
+                <div class="field-group col-4">
+                  <label for="resep-waktu">Waktu Masak / Batch (mnt):</label>
+                  <input type="number" id="resep-waktu" value="10" min="1" />
                 </div>
-                <div class="field-group col-2">
-                  <label for="kustom-porsi">Target Porsi:</label>
-                  <input type="number" id="kustom-porsi" value="10" min="1" />
+                <div class="field-group col-4">
+                  <label for="resep-kapasitas">Kapasitas / Batch (porsi):</label>
+                  <input type="number" id="resep-kapasitas" value="12" min="1" />
+                </div>
+                <div class="field-group col-4">
+                  <label for="resep-porsi-baru">Target Porsi Aktif:</label>
+                  <input type="number" id="resep-porsi-baru" value="10" min="1" />
                 </div>
               </div>
-              <div class="resep-grid-mini" style="margin-top: 10px;">
-                <label>Sapi B01 (g)<input type="number" id="kustom-B01" value="0" min="0" /></label>
-                <label>Ayam B02 (g)<input type="number" id="kustom-B02" value="100" min="0" /></label>
-                <label>Seafood B03 (g)<input type="number" id="kustom-B03" value="0" min="0" /></label>
-                <label>Beras/Mi B04 (g)<input type="number" id="kustom-B04" value="180" min="0" /></label>
-                <label>Sayur B05 (g)<input type="number" id="kustom-B05" value="50" min="0" /></label>
-                <label>Bumbu B06 (g)<input type="number" id="kustom-B06" value="25" min="0" /></label>
-                <label>Minyak B07 (ml)<input type="number" id="kustom-B07" value="20" min="0" /></label>
+              <div class="resep-grid-mini">
+                <label>Sapi B01 (g)<input type="number" id="resep-B01" value="0" min="0" /></label>
+                <label>Ayam B02 (g)<input type="number" id="resep-B02" value="100" min="0" /></label>
+                <label>Seafood B03 (g)<input type="number" id="resep-B03" value="0" min="0" /></label>
+                <label>Beras/Mi B04 (g)<input type="number" id="resep-B04" value="180" min="0" /></label>
+                <label>Sayur B05 (g)<input type="number" id="resep-B05" value="50" min="0" /></label>
+                <label>Bumbu B06 (g)<input type="number" id="resep-B06" value="25" min="0" /></label>
+                <label>Minyak B07 (ml)<input type="number" id="resep-B07" value="20" min="0" /></label>
               </div>
-              <div style="margin-top: 10px; display: flex; gap: 8px; align-items: center;">
-                <button type="button" id="btn-tambah-menu-kustom" class="btn btn-primary">Tambahkan Resep &amp; Hitung Ulang</button>
-                <span class="meta-note">Harga dasar otomatis ditambah Seed NIM +Rp 7.200</span>
+              <div style="margin-top: 10px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <button type="button" id="btn-simpan-resep" class="btn btn-primary">Simpan Resep &amp; Hitung Ulang</button>
+                <span class="meta-note" id="info-simpan-resep">Harga dasar otomatis +Rp 7.200 (Seed NIM 72)</span>
               </div>
             </details>
           </div>
 
-          <!-- Textarea Catatan Manajer Dapur -->
-          <div class="field-group" style="margin-top: 8px;">
-            <label for="input-catatan">Catatan Khusus Manajer Dapur:</label>
-            <textarea id="input-catatan" name="catatanOperasional" placeholder="Tuliskan catatan instruksi khusus operasional dapur, shift kerja, atau arahan pelanggan di sini..."></textarea>
+          <div class="field-group">
+            <label for="input-catatan">Catatan Operasional Dapur:</label>
+            <textarea id="input-catatan" name="catatanOperasional" placeholder="Catatan manajer dapur..."></textarea>
           </div>
 
-          <!-- Tombol Aksi Submit & Reset (M8) -->
-          <div style="display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap;">
-            <button type="submit" class="btn btn-accent" style="min-width: 220px;">Jalankan Evaluasi Keputusan</button>
-            <button type="reset" class="btn">Atur Ulang Parameter</button>
-            <a href="evaluasi.html" class="btn btn-primary" style="margin-left: auto;">Buka Halaman Evaluasi Detail</a>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="submit" class="btn btn-accent">Jalankan Simulasi Keputusan</button>
+            <button type="reset" class="btn">Reset Parameter</button>
+            <a href="evaluasi.html" class="btn btn-primary" style="margin-left: auto;">Buka Hasil &amp; Evaluasi</a>
           </div>
         </form>
       </main>
 
       <footer id="footer">
-        <div>
-          &copy; 2026 <strong>RestoDecide 72</strong> &bull; Hadi Sulaiman (<code>241011402572</code>) &bull; Teknik Informatika Universitas Pamulang.
-        </div>
-        <div>
-          <a href="mailto:241011402572@mahasiswa.unpam.ac.id">Kontak Mahasiswa</a>
-        </div>
+        <div>&copy; 2026 <strong>RestoDecide 72</strong> &bull; Hadi Sulaiman (<code>241011402572</code>) &bull; Universitas Pamulang</div>
+        <div><a href="mailto:241011402572@mahasiswa.unpam.ac.id">Kontak Mahasiswa</a></div>
       </footer>
     </div>
   </div>
-
-  <!-- Native HTML Top-Layer Recipe Dialog (closedby="any") -->
-  <dialog class="modal-dialog" id="modal-resep-dialog" closedby="any" aria-labelledby="modal-resep-title">
-    <button type="button" class="modal-close-btn" id="btn-close-modal" aria-label="Tutup dialog resep">&times;</button>
-    <div id="modal-resep-content">
-      <!-- Injected via JavaScript -->
-    </div>
-  </dialog>
-
-  <!-- Toast Container (21st.dev Notifications) -->
-  <div id="toast-container" aria-live="polite"></div>
 
   <script src="js/dataset.js"></script>
   <script src="js/engine.js"></script>
