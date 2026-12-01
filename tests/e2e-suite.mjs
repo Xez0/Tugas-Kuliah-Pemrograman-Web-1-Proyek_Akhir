@@ -120,9 +120,13 @@ async function runE2ESuite() {
 
     console.log('\n2. Memeriksa Beranda & Katalog 10 Menu...');
     await page.goto(`${baseUrl}/index.html`, { settleMs: 400 });
-    await page.screenshot({ path: join(inspectTmpDir, 'desktop-index-distilled.png'), format: 'png', fullPage: true });
-    const rowsBeranda = await page.eval(() => document.querySelectorAll('#beranda-ringkasan-menu tr').length);
-    assert('Beranda menampilkan 5 menu skor tertinggi', rowsBeranda === 5, `Rows=${rowsBeranda}`);
+    await page.screenshot({ path: join(inspectTmpDir, 'desktop-index-calm.png'), format: 'png', fullPage: true });
+    const berandaInfo = await page.eval(() => ({
+      rows: document.querySelectorAll('#beranda-ringkasan-menu tr').length,
+      hasHero: !!document.querySelector('.hero-banner'),
+      hasSidebar: !!document.querySelector('aside#sidebar-left')
+    }));
+    assert('Beranda bersih (tanpa hero foto, sidebar kiri, 5 menu teratas)', berandaInfo.rows === 5 && !berandaInfo.hasHero && berandaInfo.hasSidebar, JSON.stringify(berandaInfo));
 
     await page.goto(`${baseUrl}/katalog.html`, { settleMs: 400 });
     const kat = await page.eval(() => ({
@@ -155,6 +159,14 @@ async function runE2ESuite() {
 
     console.log('\n4. Menguji Simulasi 3 Skenario & Kelola Resep...');
     await page.goto(`${baseUrl}/simulasi.html`, { settleMs: 500 });
+    await page.screenshot({ path: join(inspectTmpDir, 'desktop-simulasi-calm.png'), format: 'png', fullPage: true });
+    const simUi = await page.eval(() => ({
+      hasGangguanDetails: document.getElementById('panel-gangguan')?.tagName === 'DETAILS',
+      hasResepDetails: document.getElementById('panel-kelola-resep')?.tagName === 'DETAILS',
+      menuCols: document.getElementById('wadah-pilihan-menu')?.closest('table')?.querySelectorAll('thead th').length || 0,
+      hasPresetSelect: !!document.getElementById('select-preset-skenario')
+    }));
+    assert('Simulasi ringkas (<details> sekunder, tabel menu 4 kolom, tanpa dropdown preset ganda)', simUi.hasGangguanDetails && simUi.hasResepDetails && simUi.menuCols === 4 && !simUi.hasPresetSelect, JSON.stringify(simUi));
     await page.eval(() => document.querySelector('button[data-preset="normal"]')?.click());
     await sleep(300);
     const s1Txt = await page.eval(() => document.getElementById('ringkasan-hasil-simulasi')?.textContent || '');
@@ -187,9 +199,12 @@ async function runE2ESuite() {
     const s2 = await page.eval(() => ({
       txt: document.getElementById('evaluasi-konten-dinamis')?.textContent || '',
       alt: document.getElementById('evaluasi-alternatif')?.textContent || '',
-      progressCount: document.querySelectorAll('#evaluasi-konten-dinamis progress').length
+      stokRows: document.querySelectorAll('#evaluasi-konten-dinamis table')[0]?.querySelectorAll('tbody tr').length || 0,
+      hasProgress: document.querySelectorAll('#evaluasi-konten-dinamis progress').length > 0
     }));
-    assert('Skenario 2 menampilkan 4 aturan dilanggar, Defisit -40 porsi, & 4 <progress> bar', s2.txt.includes('A mod 3 = 2') && s2.txt.includes('-40 porsi') && s2.progressCount === 4);
+    assert('Skenario 2 menampilkan 4 aturan dilanggar, Defisit -40, Item Gagal (MN-074/076/080), & 4 baris stok tanpa progress bar',
+      s2.txt.includes('A mod 3 = 2') && s2.txt.includes('-40') && s2.txt.includes('Item Gagal') && s2.txt.includes('MN-074') && s2.txt.includes('MN-076') && s2.txt.includes('MN-080') && s2.stokRows === 4 && !s2.hasProgress,
+      JSON.stringify({ stokRows: s2.stokRows, hasProgress: s2.hasProgress }));
     assert('Skenario 2 menampilkan Alt 1 (18 mnt) & Alt 2 (Rp 2.370.000) menuntaskan 100 / 100 porsi', s2.alt.includes('Alternatif 1') && s2.alt.includes('18 mnt') && s2.alt.includes('2.370.000') && s2.alt.includes('100 / 100 porsi'));
     await page.screenshot({ path: join(buktiDir, 'bukti-2-skenario-konflik.png'), format: 'png', fullPage: true });
 
@@ -221,7 +236,7 @@ async function runE2ESuite() {
       const mob = await page.eval(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);
       assert(`Mobile 390px ${mp} bebas overflow horizontal`, mob);
       if (mp === 'index.html' || mp === 'simulasi.html') {
-        await page.screenshot({ path: join(inspectTmpDir, `mobile-distilled-${mp.replace('.html', '')}.png`), format: 'png', fullPage: true });
+        await page.screenshot({ path: join(inspectTmpDir, `mobile-calm-${mp.replace('.html', '')}.png`), format: 'png', fullPage: true });
       }
     }
   } finally {
