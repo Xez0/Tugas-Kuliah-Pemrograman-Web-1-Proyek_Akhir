@@ -46,4 +46,4 @@ Saat konflik / restoran penuh, sistem membangkitkan 2 alternatif:
 
 ## 5. Kompetensi Wajib M1 s.d. M17 & Pengujian
 - **M1–M17 Lengkap:** HTML semantik, 6 foto lokal + poster WebM + audio WAV + iframe (`frame-content.html`), legacy frameset (`frameset-demo.html`), form lengkap + editor resep kustom, CSS eksternal responsif laptop/tablet/mobile (`@container`, `popover="auto"`, `clamp()`), layout DIV 5 bagian, serta JS modular (`dataset.js`, `engine.js`, `app.js`).
-- **Uji Otomatis & Demo Dosen:** Jalankan `node tests/e2e-suite.mjs`, atau buka `evaluasi.html` lalu ubah input di **Uji Cepat Dosen** (Pengunjung, Kapasitas, Anggaran, Waktu, Stok Sapi) untuk melihat respon real-time.
+- **Uji Otomatis & Penyesuaian Parameter:** Jalankan `node tests/e2e-suite.mjs`, atau buka `evaluasi.html` lalu ubah input di **Penyesuaian Parameter Cepat** (Pengunjung, Kapasitas, Anggaran, Waktu, Stok Sapi) untuk melihat respon real-time.

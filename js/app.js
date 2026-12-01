@@ -320,7 +320,7 @@ function initSimulasi() {
   jalankan();
 }
 
-// 4. Evaluasi Ringkas & Panel Uji Dosen
+// 4. Evaluasi Ringkas & Penyesuaian Parameter Cepat
 function initEvaluasi() {
   const wadah = document.getElementById("evaluasi-konten-dinamis");
   if (!wadah) return;
@@ -329,11 +329,11 @@ function initEvaluasi() {
     simpanInputSimulasi(inputData);
     const aktif = document.activeElement;
     const isi = (id, v) => { const el = document.getElementById(id); if (el && aktif !== el) el.value = v; };
-    isi("uji-dosen-pengunjung", inputData.jumlahPengunjung);
-    isi("uji-dosen-kapasitas", inputData.kapasitasKursi ?? IDENTITAS_PROYEK.kapasitasDefault);
-    isi("uji-dosen-anggaran", inputData.batasAnggaran);
-    isi("uji-dosen-waktu", inputData.waktuNormalMenit);
-    isi("uji-dosen-sapi", inputData.stokBahan?.B01 ?? 40);
+    isi("param-pengunjung", inputData.jumlahPengunjung);
+    isi("param-kapasitas", inputData.kapasitasKursi ?? IDENTITAS_PROYEK.kapasitasDefault);
+    isi("param-anggaran", inputData.batasAnggaran);
+    isi("param-waktu", inputData.waktuNormalMenit);
+    isi("param-sapi", inputData.stokBahan?.B01 ?? 40);
 
     const hasil = jalankanSimulasiRestoran(inputData);
     if (!hasil.validasi.valid) {
@@ -440,22 +440,22 @@ function initEvaluasi() {
     if (p) render(JSON.parse(JSON.stringify(p)));
   }));
 
-  const terapkanDosen = () => {
+  const terapkanParameter = () => {
     const cur = ambilInputTersimpan();
     const num = (id, fb) => { const el = document.getElementById(id); return !el ? fb : el.value === "" ? 0 : Number.isFinite(Number(el.value)) ? Number(el.value) : fb; };
-    cur.namaSkenario = "Uji Dosen (Input Diubah)";
-    cur.jumlahPengunjung = num("uji-dosen-pengunjung", cur.jumlahPengunjung);
-    cur.kapasitasKursi = num("uji-dosen-kapasitas", cur.kapasitasKursi ?? IDENTITAS_PROYEK.kapasitasDefault);
-    cur.batasAnggaran = num("uji-dosen-anggaran", cur.batasAnggaran);
-    cur.waktuNormalMenit = num("uji-dosen-waktu", cur.waktuNormalMenit);
-    cur.stokBahan = { ...(cur.stokBahan || {}), B01: num("uji-dosen-sapi", 40) };
+    cur.namaSkenario = "Penyesuaian Parameter Cepat";
+    cur.jumlahPengunjung = num("param-pengunjung", cur.jumlahPengunjung);
+    cur.kapasitasKursi = num("param-kapasitas", cur.kapasitasKursi ?? IDENTITAS_PROYEK.kapasitasDefault);
+    cur.batasAnggaran = num("param-anggaran", cur.batasAnggaran);
+    cur.waktuNormalMenit = num("param-waktu", cur.waktuNormalMenit);
+    cur.stokBahan = { ...(cur.stokBahan || {}), B01: num("param-sapi", 40) };
     render(cur);
   };
 
-  document.getElementById("btn-terapkan-uji-dosen")?.addEventListener("click", terapkanDosen);
+  document.getElementById("btn-terapkan-parameter")?.addEventListener("click", terapkanParameter);
   let td;
-  ["uji-dosen-pengunjung", "uji-dosen-kapasitas", "uji-dosen-anggaran", "uji-dosen-waktu", "uji-dosen-sapi"].forEach((id) => {
-    document.getElementById(id)?.addEventListener("input", () => { clearTimeout(td); td = setTimeout(terapkanDosen, 180); });
+  ["param-pengunjung", "param-kapasitas", "param-anggaran", "param-waktu", "param-sapi"].forEach((id) => {
+    document.getElementById(id)?.addEventListener("input", () => { clearTimeout(td); td = setTimeout(terapkanParameter, 180); });
   });
   document.getElementById("btn-reset-evaluasi")?.addEventListener("click", () => render(JSON.parse(JSON.stringify(PRESET_SKENARIO.konflik))));
 

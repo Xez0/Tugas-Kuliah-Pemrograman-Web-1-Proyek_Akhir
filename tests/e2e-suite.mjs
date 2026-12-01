@@ -223,26 +223,26 @@ async function runE2ESuite() {
     assert('Skenario 3 menolak input & memberi daftar penyebab + rekomendasi', s3.includes('Input Tidak Valid') && s3.includes('Penyebab:') && s3.includes('Rekomendasi Perbaikan'));
     await page.screenshot({ path: join(buktiDir, 'bukti-3-skenario-input-tidak-valid.png'), format: 'png', fullPage: false });
 
-    console.log('\n5. Menguji Panel Uji Dosen & Responsivitas Tablet/Mobile (800px, 390px, 360px)...');
+    console.log('\n5. Menguji Panel Penyesuaian Parameter & Responsivitas Tablet/Mobile (800px, 390px, 360px)...');
     await page.goto(`${baseUrl}/evaluasi.html`, { settleMs: 500 });
     await page.eval(() => document.querySelector('button[data-eval-preset="normal"]')?.click());
     await sleep(250);
-    await typeInput('#uji-dosen-pengunjung', '0');
+    await typeInput('#param-pengunjung', '0');
     await sleep(300);
-    const uji0 = await page.eval(() => document.getElementById('uji-dosen-pengunjung')?.value === '0' && (document.getElementById('evaluasi-konten-dinamis')?.textContent || '').includes('Input Tidak Valid'));
-    assert('Uji Dosen ketik "0" tidak tertimpa & memicu validasi', uji0);
+    const uji0 = await page.eval(() => document.getElementById('param-pengunjung')?.value === '0' && (document.getElementById('evaluasi-konten-dinamis')?.textContent || '').includes('Input Tidak Valid'));
+    assert('Panel Parameter ketik "0" tidak tertimpa & memicu validasi', uji0);
 
-    await typeInput('#uji-dosen-pengunjung', '75');
-    await page.eval(() => document.getElementById('btn-terapkan-uji-dosen')?.click());
+    await typeInput('#param-pengunjung', '75');
+    await page.eval(() => document.getElementById('btn-terapkan-parameter')?.click());
     await sleep(250);
     const uji75 = await page.eval(() => (document.getElementById('evaluasi-konten-dinamis')?.textContent || '').includes('80 / 75 porsi'));
-    assert('Uji Dosen ubah ke 75 pengunjung menghitung ulang real-time', uji75);
+    assert('Panel Parameter ubah ke 75 pengunjung menghitung ulang real-time', uji75);
 
-    await typeInput('#uji-dosen-kapasitas', '60');
-    await page.eval(() => document.getElementById('btn-terapkan-uji-dosen')?.click());
+    await typeInput('#param-kapasitas', '60');
+    await page.eval(() => document.getElementById('btn-terapkan-parameter')?.click());
     await sleep(250);
     const ujiPenuh = await page.eval(() => (document.getElementById('evaluasi-konten-dinamis')?.textContent || '').includes('Penuh (+15'));
-    assert('Uji Dosen turunkan kapasitas ke 60 langsung mendeteksi Restoran Penuh (+15)', ujiPenuh);
+    assert('Panel Parameter turunkan kapasitas ke 60 langsung mendeteksi Restoran Penuh (+15)', ujiPenuh);
 
     for (const lp of [
       { name: 'laptop1366', w: 1366, h: 768 },
