@@ -3,101 +3,44 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
   <title>RestoDecide 72 - Profil &amp; Tentang Proyek (Aturan NIM)</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23a6481d'/><text x='16' y='21' text-anchor='middle' fill='white' font-family='sans-serif' font-size='14' font-weight='bold'>72</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a6481d'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='white' font-family='sans-serif' font-size='14' font-weight='bold'%3E72%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <div id="app-wrapper">
-    <!-- M13: Sidebar Kiri (E mod 2 = 0) -->
     <aside id="sidebar-left">
       <div class="brand-box">
-        <div class="brand-mark">
-          <span class="brand-monogram">RD</span>
-          <span class="brand-seed">72</span>
-        </div>
-        <div class="brand-text">
-          <div class="brand-title">RestoDecide <span class="seed-highlight">72</span></div>
+        <div class="brand-mark">RD72</div>
+        <div>
+          <div class="brand-title">RestoDecide 72</div>
           <div class="brand-sub">Keputusan Dapur &bull; UNPAM</div>
         </div>
       </div>
 
       <div class="nav-group-title">Navigasi Utama</div>
       <ul class="nav-list">
-        <li>
-          <a href="index.html" class="nav-link">
-            <svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-            <span class="nav-label">Beranda</span>
-          </a>
-        </li>
-        <li>
-          <a href="profil.html" class="nav-link" aria-current="page">
-            <svg class="nav-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-            <span class="nav-label">Profil &amp; Aturan NIM</span>
-          </a>
-        </li>
-        <li>
-          <a href="katalog.html" class="nav-link">
-            <svg class="nav-icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-            <span class="nav-label">Data / Katalog Menu</span>
-          </a>
-        </li>
-        <li>
-          <a href="multimedia.html" class="nav-link">
-            <svg class="nav-icon" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="2" y1="7" x2="7" y2="7"></line><line x1="2" y1="17" x2="7" y2="17"></line><line x1="17" y1="17" x2="22" y2="17"></line><line x1="17" y1="7" x2="22" y2="7"></line></svg>
-            <span class="nav-label">Multimedia Lokal</span>
-          </a>
-        </li>
-        <li>
-          <a href="simulasi.html" class="nav-link">
-            <svg class="nav-icon" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
-            <span class="nav-label">Form Simulasi</span>
-          </a>
-        </li>
-        <li>
-          <a href="evaluasi.html" class="nav-link">
-            <svg class="nav-icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-            <span class="nav-label">Hasil &amp; Evaluasi</span>
-          </a>
-        </li>
-        <li>
-          <a href="frameset-demo.html" class="nav-link" target="_blank">
-            <svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
-            <span class="nav-label">Demo Frame (Legacy)</span>
-          </a>
-        </li>
+        <li><a href="index.html" class="nav-link">Beranda</a></li>
+        <li><a href="profil.html" class="nav-link" aria-current="page">Profil &amp; Aturan NIM</a></li>
+        <li><a href="katalog.html" class="nav-link">Data / Katalog Menu</a></li>
+        <li><a href="multimedia.html" class="nav-link">Multimedia Lokal</a></li>
+        <li><a href="simulasi.html" class="nav-link">Form Simulasi</a></li>
+        <li><a href="evaluasi.html" class="nav-link">Hasil &amp; Evaluasi</a></li>
+        <li><a href="frameset-demo.html" class="nav-link" target="_blank">Demo Frame (Legacy)</a></li>
       </ul>
 
       <div class="sidebar-meta">
-        <div class="student-badge-header">
-          <div class="student-avatar">HS</div>
-          <div class="student-info">
-            <div class="student-name">Hadi Sulaiman</div>
-            <div class="student-nim"><code>241011402572</code></div>
-          </div>
-        </div>
-        <div class="student-meta-chips">
-          <span class="meta-chip">05TPLM003</span>
-          <span class="meta-chip seed-chip">Seed +Rp 7.200</span>
-        </div>
+        <strong>Hadi Sulaiman</strong>
+        <div>NIM: <code>241011402572</code></div>
+        <div>Kelas: 05TPLM003 &bull; Seed +Rp 7.200</div>
       </div>
     </aside>
 
     <div id="right-column">
       <header id="header">
-        <div class="header-scope">
-          <div class="scope-badge">
-            <span class="status-dot"></span>
-            <span>Identitas Akademik &bull; NIM 241011402572</span>
-          </div>
-          <span>&bull;</span>
-          <span>Halaman Profil</span>
-        </div>
-        <div class="header-actions">
-          <button type="button" id="btn-toggle-theme" class="btn">Mode Gelap</button>
-          <a href="simulasi.html" class="btn btn-accent">Mulai Simulasi</a>
-        </div>
+        <div>Identitas Mahasiswa &amp; Tentang Proyek &bull; <strong>NIM 241011402572</strong></div>
+        <a href="simulasi.html" class="btn btn-accent">Mulai Simulasi</a>
       </header>
 
       <main id="main-content">
@@ -105,207 +48,95 @@
           <div>
             <h1>Profil Mahasiswa &amp; Tentang Proyek (Aturan NIM)</h1>
             <p class="title-sub">
-              Halaman Tentang Proyek: dokumentasi data diri, penjabaran matematis 5 digit terakhir NIM <code>241011402572</code>, implementasi seed dataset <code>72</code>, dan landasan aturan prioritas keputusan restoran.
+              Penjabaran identitas mahasiswa, perhitungan digit NIM <code>241011402572</code> (<code>02572</code>), seed harga <code>72</code>, serta urutan prioritas aturan restoran.
             </p>
           </div>
-          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
             <a href="#perhitungan-nim" class="btn">Rumus Variasi NIM</a>
             <a href="#aturan-eksplisit" class="btn btn-primary">Aturan Keputusan</a>
           </div>
         </div>
 
-        <!-- Kartu Identitas Mahasiswa -->
         <div class="grid-12">
           <section class="panel col-6">
             <div class="panel-head">
-              <h2>Data Pribadi Mahasiswa</h2>
-              <span class="meta-note">Teknik Informatika S-1</span>
+              <h2>Data Mahasiswa</h2>
+              <span class="meta-note">M6 Description List</span>
             </div>
-            <!-- M6: Description List (dl/dt/dd) -->
             <dl class="dl-grid">
-              <div class="dl-item">
-                <dt>Nama Lengkap</dt>
-                <dd><strong>Hadi Sulaiman</strong></dd>
-              </div>
-              <div class="dl-item">
-                <dt>Nomor Induk Mahasiswa (NIM)</dt>
-                <dd><code>241011402572</code></dd>
-              </div>
-              <div class="dl-item">
-                <dt>Kelas &amp; Program Kuliah</dt>
-                <dd>05TPLM003 &bull; Reguler B</dd>
-              </div>
-              <div class="dl-item">
-                <dt>Mata Kuliah</dt>
-                <dd>Pemrograman Web 1 (Proyek Akhir)</dd>
-              </div>
-              <div class="dl-item">
-                <dt>Perguruan Tinggi</dt>
-                <dd>Universitas Pamulang (UNPAM)</dd>
-              </div>
-              <div class="dl-item">
-                <dt>Alamat Surel Mahasiswa</dt>
-                <dd><a href="mailto:241011402572@mahasiswa.unpam.ac.id" style="color: var(--accent); text-decoration: underline; font-weight: 500;">241011402572@mahasiswa.unpam.ac.id</a></dd>
-              </div>
+              <div class="dl-item"><dt>Nama Lengkap</dt><dd><strong>Hadi Sulaiman</strong></dd></div>
+              <div class="dl-item"><dt>NIM</dt><dd><code>241011402572</code></dd></div>
+              <div class="dl-item"><dt>Kelas / Program</dt><dd>05TPLM003 &bull; Reguler B</dd></div>
+              <div class="dl-item"><dt>Mata Kuliah</dt><dd>Pemrograman Web 1 (Soal Undian 07)</dd></div>
+              <div class="dl-item"><dt>Perguruan Tinggi</dt><dd>Universitas Pamulang (UNPAM)</dd></div>
+              <div class="dl-item"><dt>Email</dt><dd><a href="mailto:241011402572@mahasiswa.unpam.ac.id">241011402572@mahasiswa.unpam.ac.id</a></dd></div>
             </dl>
           </section>
 
           <section class="panel col-6">
             <div class="panel-head">
-              <h2>Spesifikasi Soal Undian 07</h2>
-              <span class="meta-note">Studi Kasus Restoran</span>
+              <h2>Ringkasan Soal Undian 07</h2>
+              <span class="meta-note">M6 Unordered List</span>
             </div>
-            <!-- M6: Unordered List (ul) -->
             <ul class="styled-list">
-              <li><strong>Domain Masalah:</strong> Simulasi keputusan operasional dapur restoran dan katering.</li>
-              <li><strong>Parameter Input:</strong> Bahan tersedia (7 jenis), resep menu (12 varian), batas anggaran, dan jumlah pengunjung.</li>
-              <li><strong>Target Luaran:</strong> Menampilkan evaluasi porsi, daftar item yang tak dapat dipenuhi, alasan keputusan, dan minimal 2 alternatif solusi.</li>
-              <li><strong>Tautan Luar Institusi:</strong> <a href="https://unpam.ac.id" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline; font-weight: 500;">Portal Resmi Universitas Pamulang</a></li>
-              <li><strong>Arsip Lembar Soal:</strong> <a href="soal-undian-07.jpg" target="_blank" style="color: var(--accent); text-decoration: underline; font-weight: 500;">Lihat Lembar Soal Asli</a></li>
+              <li><strong>Domain:</strong> Simulasi keputusan operasional dapur restoran.</li>
+              <li><strong>Masukan:</strong> Stok 7 bahan baku, resep menu (dapat diubah/ditambah), anggaran, dan target pengunjung.</li>
+              <li><strong>Keluaran:</strong> Evaluasi porsi, item gagal, alasan keputusan, dan <mark>2 alternatif solusi</mark>.</li>
+              <li><strong>Tautan Kampus:</strong> <a href="https://unpam.ac.id" target="_blank" rel="noopener noreferrer">Portal Universitas Pamulang</a></li>
+              <li><strong>Arsip Soal:</strong> <a href="soal-undian-07.jpg" target="_blank">Lembar Soal Undian 07</a></li>
             </ul>
+            <blockquote><em>"Jangan hanya menampilkan hasil hitung: tunjukkan alasan keputusan dan alternatif ketika solusi utama tidak dapat dilakukan."</em></blockquote>
           </section>
         </div>
 
-        <!-- Tabel Perhitungan 5 Digit Terakhir NIM -->
         <section class="panel" id="perhitungan-nim">
           <div class="panel-head">
-            <h2>Perhitungan 5 Digit Terakhir NIM</h2>
-            <span class="meta-note">NIM: 241011402572 (5 Digit Terakhir: 02572)</span>
+            <h2>Perhitungan 5 Digit Terakhir NIM (<code>02572</code>)</h2>
+            <span class="meta-note">Dibaca dari kanan ke kiri: A, B, C, D, E</span>
           </div>
-          <p style="font-size: 13.5px; color: var(--muted);">
-            Sesuai instruksi pada lembar soal, 5 digit terakhir NIM diurutkan dari arah kanan: <code>A</code> (digit terakhir), <code>B</code>, <code>C</code>, <code>D</code>, dan <code>E</code>.
-          </p>
-          <div class="table-wrap" style="margin-top: 8px;">
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel perhitungan variasi digit NIM">
             <table>
               <thead>
                 <tr>
                   <th>Simbol</th>
-                  <th>Posisi Digit dari Kanan</th>
-                  <th class="num">Nilai Digit</th>
+                  <th>Posisi dari Kanan</th>
+                  <th class="num">Digit</th>
                   <th>Operasi Modulo</th>
-                  <th class="num">Hasil Hitung</th>
-                  <th>Ketentuan Khusus pada Soal</th>
-                  <th>Implementasi Nyata pada Sistem</th>
+                  <th class="num">Hasil</th>
+                  <th>Aturan pada Soal 07</th>
+                  <th>Penerapan pada Sistem</th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td><strong style="color:var(--accent);">A</strong></td>
-                  <td>Digit ke-1 (terakhir)</td>
-                  <td class="num"><code>2</code></td>
-                  <td><code>2 mod 3</code></td>
-                  <td class="num"><strong style="color:var(--warning);">2</strong></td>
-                  <td><strong>Perubahan mendadak</strong></td>
-                  <td>1 pesanan menu utama dibatalkan mendadak atau dijadwalkan ulang ke slot gelombang kedua; stok bahan direalokasi otomatis.</td>
-                </tr>
-                <tr>
-                  <td><strong style="color:var(--accent);">B</strong></td>
-                  <td>Digit ke-2 dari kanan</td>
-                  <td class="num"><code>7</code></td>
-                  <td><code>7 mod 3</code></td>
-                  <td class="num"><strong style="color:var(--positive);">1</strong></td>
-                  <td><strong>Optimalkan waktu</strong></td>
-                  <td>Sistem memberi prioritas keputusan pada menu dengan waktu masak per batch tercepat serta menjelaskan alasan urutannya.</td>
-                </tr>
-                <tr>
-                  <td><strong style="color:var(--accent);">C</strong></td>
-                  <td>Digit ke-3 dari kanan</td>
-                  <td class="num"><code>5</code></td>
-                  <td><code>5 mod 3</code></td>
-                  <td class="num"><strong style="color:var(--negative);">2</strong></td>
-                  <td><strong>Tenggat lebih pendek</strong></td>
-                  <td>Batas waktu penyelesaian dapur dipotong 25% dari waktu normal (tenggat efektif = 75% waktu normal) dalam logika evaluasi.</td>
-                </tr>
-                <tr>
-                  <td><strong style="color:var(--accent);">D</strong></td>
-                  <td>Digit ke-4 dari kanan</td>
-                  <td class="num"><code>2</code></td>
-                  <td><code>2 mod 2</code></td>
-                  <td class="num"><strong>0</strong></td>
-                  <td><strong>Urutkan menurut Skor Keputusan</strong></td>
-                  <td>Tabel dan kartu rekomendasi menu diurutkan secara menurun (descending) berdasarkan nilai Skor Keputusan.</td>
-                </tr>
-                <tr>
-                  <td><strong style="color:var(--accent);">E</strong></td>
-                  <td>Digit ke-5 dari kanan</td>
-                  <td class="num"><code>0</code></td>
-                  <td><code>0 mod 2</code></td>
-                  <td class="num"><strong>0</strong></td>
-                  <td><strong>Sidebar kiri</strong></td>
-                  <td>Tata letak DIV header, sidebar, konten, dan footer menempatkan bilah navigasi utama di sisi kiri layar.</td>
-                </tr>
-                <tr>
-                  <td><strong style="color:var(--accent);">Seed</strong></td>
-                  <td>2 digit terakhir NIM</td>
-                  <td class="num"><code>72</code></td>
-                  <td><code>72 &times; 100</code></td>
-                  <td class="num"><strong style="color:var(--accent);">+Rp 7.200</strong></td>
-                  <td><strong>Seed dataset harga &amp; ID awal</strong></td>
-                  <td>Setiap entri menu memiliki harga dasar = harga referensi + Rp 7.200, dan ID awal dimulai dari kode <code>MN-072</code>.</td>
-                </tr>
+                <tr><td><strong>A</strong></td><td>Ke-1 (terakhir)</td><td class="num"><code>2</code></td><td><code>2 mod 3</code></td><td class="num"><strong>2</strong></td><td>Perubahan mendadak</td><td>1 pesanan menu dibatalkan (<code>cancel</code>) atau dijadwalkan ulang (<code>reschedule</code>).</td></tr>
+                <tr><td><strong>B</strong></td><td>Ke-2</td><td class="num"><code>7</code></td><td><code>7 mod 3</code></td><td class="num"><strong>1</strong></td><td>Optimalkan waktu</td><td>Bobot skor tertinggi pada waktu masak cepat beserta alasan urutannya.</td></tr>
+                <tr><td><strong>C</strong></td><td>Ke-3</td><td class="num"><code>5</code></td><td><code>5 mod 3</code></td><td class="num"><strong>2</strong></td><td>Tenggat lebih pendek</td><td>Batas waktu dapur dipotong 25% (<code>0.75 &times; waktu normal</code>).</td></tr>
+                <tr><td><strong>D</strong></td><td>Ke-4</td><td class="num"><code>2</code></td><td><code>2 mod 2</code></td><td class="num"><strong>0</strong></td><td>Urut Skor Keputusan</td><td>Hasil menu diurutkan menurun (descending) berdasarkan Skor Keputusan.</td></tr>
+                <tr><td><strong>E</strong></td><td>Ke-5</td><td class="num"><code>0</code></td><td><code>0 mod 2</code></td><td class="num"><strong>0</strong></td><td>Sidebar kiri</td><td>Navigasi utama diletakkan di kolom kiri tata letak DIV.</td></tr>
+                <tr><td><strong>Seed</strong></td><td>2 digit terakhir</td><td class="num"><code>72</code></td><td><code>72 &times; 100</code></td><td class="num"><strong>+Rp 7.200</strong></td><td>Seed harga &amp; ID awal</td><td>ID awal dimulai dari <code>MN-072</code> dan harga dasar = harga referensi + <code>Rp 7.200</code>.</td></tr>
               </tbody>
             </table>
           </div>
         </section>
 
-        <!-- Urutan Prioritas Aturan Eksplisit -->
         <section class="panel" id="aturan-eksplisit">
           <div class="panel-head">
-            <h2>Urutan Prioritas Aturan Keputusan</h2>
-            <span class="meta-note">Mekanisme Resolusi Konflik Bersyarat</span>
+            <h2>Urutan Prioritas Aturan &amp; Rumus Skor</h2>
+            <span class="meta-note">M6 Ordered List</span>
           </div>
-          <!-- M6: Ordered List (ol) -->
           <ol class="styled-list">
-            <li>
-              <strong>Prioritas 1: Aturan Tenggat Lebih Pendek &amp; Optimasi Waktu (B mod 3 = 1 &amp; C mod 3 = 2)</strong>
-              <div style="font-size: 13.5px; color: var(--muted); margin-top: 3px;">
-                Dapur beroperasi di bawah batas waktu ketat sebesar <code>0.75 &times; Waktu Normal</code>. Menu dengan waktu masak singkat per porsi diprioritaskan lebih dulu. Menu dengan durasi melebihi batas efektif akan ditandai gagal atau dialihkan ke menu cepat saji.
-              </div>
-            </li>
-            <li>
-              <strong>Prioritas 2: Aturan Ketersediaan Stok 7 Bahan &amp; Perubahan Mendadak (A mod 3 = 2)</strong>
-              <div style="font-size: 13.5px; color: var(--muted); margin-top: 3px;">
-                Akumulasi pemakaian bahan baku (sapi, ayam, seafood, beras, sayur, bumbu, minyak) tidak boleh melewati stok gudang. Sistem menangani 1 pesanan yang dibatalkan atau dijadwalkan ulang secara otomatis dengan merealokasi bahan ke menu pengganti.
-              </div>
-            </li>
-            <li>
-              <strong>Prioritas 3: Aturan Batas Anggaran Operasional</strong>
-              <div style="font-size: 13.5px; color: var(--muted); margin-top: 3px;">
-                Total belanja bahan baku seluruh porsi menu tidak boleh melampaui batas anggaran yang dimasukkan pengguna. Aturan ini berkonflik dengan Prioritas 1 ketika menu cepat saji memiliki harga dasar yang lebih tinggi daripada menu lambat ekonomis.
-              </div>
-            </li>
-            <li>
-              <strong>Prioritas 4: Aturan Kuota Porsi Pengunjung</strong>
-              <div style="font-size: 13.5px; color: var(--muted); margin-top: 3px;">
-                Total porsi yang disajikan diusahakan mencakup 100% dari target jumlah pengunjung agar tidak ada pengunjung yang tidak memperoleh hidangan.
-              </div>
-            </li>
+            <li><strong>Prioritas 1 &mdash; Waktu &amp; Tenggat Pendek (B mod 3 = 1, C mod 3 = 2):</strong> Durasi dapur tidak boleh melewati <code>0.75 &times; Waktu Normal</code>.</li>
+            <li><strong>Prioritas 2 &mdash; Stok 7 Bahan &amp; Perubahan Mendadak (A mod 3 = 2):</strong> Pemakaian bahan tidak boleh melebihi stok gudang.</li>
+            <li><strong>Prioritas 3 &mdash; Batas Anggaran:</strong> Total biaya seluruh porsi aktif tidak boleh melampaui anggaran pengguna.</li>
+            <li><strong>Prioritas 4 &mdash; Kuota Pengunjung:</strong> Total porsi disajikan ditargetkan mencapai 100% jumlah pengunjung.</li>
           </ol>
-        </section>
-
-        <!-- Formula Matematis Skor Keputusan -->
-        <section class="panel-raised">
-          <div class="panel-head">
-            <h3>Formula Matematis Skor Keputusan (D mod 2 = 0)</h3>
-            <span class="meta-note">Rentang Nilai 0 s.d. 100</span>
-          </div>
-          <p style="font-size: 13.5px;">
-            Setiap menu dievaluasi menggunakan formula kombinatorial berbobot yang mengintegrasikan aspek waktu, ketersediaan bahan, efisiensi biaya, dan kapasitas produksi dapur:
-          </p>
           <pre><code>Skor Keputusan = (0.40 &times; Skor Waktu) + (0.25 &times; Skor Bahan) + (0.20 &times; Skor Biaya) + (0.15 &times; Skor Kapasitas)</code></pre>
-          <p style="font-size: 13.5px; color: var(--muted); margin-top: 6px;">
-            Bobot waktu sebesar <strong>40%</strong> merefleksikan ketentuan variasi <code>B mod 3 = 1 (Optimalkan Waktu)</code>, sehingga menu cepat saji seperti <code>MN-077</code> (Mie Seafood 9 mnt) dan <code>MN-074</code> (Beef Bowl 10 mnt) selalu memperoleh keunggulan peringkat pada saat tenggat waktu memendek.
-          </p>
         </section>
       </main>
 
       <footer id="footer">
-        <div>
-          &copy; 2026 <strong>RestoDecide 72</strong> &bull; Hadi Sulaiman (<code>241011402572</code>) &bull; Teknik Informatika Universitas Pamulang.
-        </div>
-        <div>
-          <a href="mailto:241011402572@mahasiswa.unpam.ac.id">Kontak Mahasiswa</a>
-        </div>
+        <div>&copy; 2026 <strong>RestoDecide 72</strong> &bull; Hadi Sulaiman (<code>241011402572</code>) &bull; Universitas Pamulang</div>
+        <div><a href="mailto:241011402572@mahasiswa.unpam.ac.id">Kontak Mahasiswa</a></div>
       </footer>
     </div>
   </div>
