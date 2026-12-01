@@ -27,9 +27,7 @@ function startServer(rootDir) {
       const rel = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
       const fullPath = normalize(join(rootDir, rel));
       if (!fullPath.startsWith(normalize(rootDir + sep)) || !existsSync(fullPath) || statSync(fullPath).isDirectory()) {
-        res.writeHead(404);
-        res.end('Not found');
-        return;
+        res.writeHead(404); res.end('Not found'); return;
       }
       const data = readFileSync(fullPath);
       const mime = MIME[extname(fullPath).toLowerCase()] || 'application/octet-stream';
@@ -40,8 +38,7 @@ function startServer(rootDir) {
           const s = Number(m[1]);
           const e = m[2] ? Math.min(Number(m[2]), data.length - 1) : data.length - 1;
           res.writeHead(206, { 'Content-Range': `bytes ${s}-${e}/${data.length}`, 'Accept-Ranges': 'bytes', 'Content-Length': e - s + 1, 'Content-Type': mime });
-          res.end(data.subarray(s, e + 1));
-          return;
+          res.end(data.subarray(s, e + 1)); return;
         }
       }
       res.writeHead(200, { 'Content-Type': mime, 'Content-Length': data.length, 'Accept-Ranges': 'bytes' });
@@ -53,7 +50,7 @@ function startServer(rootDir) {
 
 async function runE2ESuite() {
   console.log('==========================================================');
-  console.log('E2E SUITE: RESTODECIDE 72 (VERSI RINGKAS PONYTAIL)');
+  console.log('E2E SUITE: RESTODECIDE 72 (SISTEM SEDERHANA & IMPECCABLE)');
   console.log('NIM: 241011402572 - Hadi Sulaiman');
   console.log('==========================================================\n');
 
@@ -89,7 +86,6 @@ async function runE2ESuite() {
   }
 
   try {
-    // 1. 7 halaman via HTTP + 0 404/console error + gambar valid
     console.log('1. Memeriksa 7 Halaman via HTTP...');
     const pages = [
       { file: 'index.html', title: 'Beranda' },
@@ -122,25 +118,23 @@ async function runE2ESuite() {
       if (p.file !== 'frameset-demo.html') assert(`Desktop 1440px ${p.file} tanpa overflow horizontal`, !info.overflow);
     }
 
-    // 2. Beranda ringkas & Katalog 12 entri
-    console.log('\n2. Memeriksa Beranda Ringkas & Katalog 12 Menu...');
+    console.log('\n2. Memeriksa Beranda & Katalog 10 Menu...');
     await page.goto(`${baseUrl}/index.html`, { settleMs: 400 });
-    await page.screenshot({ path: join(inspectTmpDir, 'desktop-index-lite.png'), format: 'png', fullPage: true });
+    await page.screenshot({ path: join(inspectTmpDir, 'desktop-index-distilled.png'), format: 'png', fullPage: true });
     const rowsBeranda = await page.eval(() => document.querySelectorAll('#beranda-ringkasan-menu tr').length);
-    assert('Beranda menampilkan 5 menu prioritas teratas', rowsBeranda === 5, `Rows=${rowsBeranda}`);
+    assert('Beranda menampilkan 5 menu skor tertinggi', rowsBeranda === 5, `Rows=${rowsBeranda}`);
 
     await page.goto(`${baseUrl}/katalog.html`, { settleMs: 400 });
     const kat = await page.eval(() => ({
       rows: document.querySelectorAll('#tbody-katalog-menu tr').length,
       tfoot: document.getElementById('tfoot-katalog-menu')?.textContent || ''
     }));
-    assert('Katalog merender 12 entri + tfoot rata-rata', kat.rows === 12 && kat.tfoot.includes('12 Menu'), JSON.stringify(kat));
+    assert('Katalog merender 10 entri + tfoot rata-rata', kat.rows === 10 && kat.tfoot.includes('10 Menu'), JSON.stringify(kat));
     await typeInput('#filter-cari-menu', 'Rawon');
     await sleep(150);
     const katSearch = await page.eval(() => document.querySelectorAll('#tbody-katalog-menu tr').length);
-    assert('Pencarian "Rawon" menyaring baris tabel', katSearch >= 1 && katSearch < 12, `Rows=${katSearch}`);
+    assert('Pencarian "Rawon" menyaring tabel katalog', katSearch === 1, `Rows=${katSearch}`);
 
-    // 3. Multimedia Video, Audio, Iframe & Frameset
     console.log('\n3. Menguji Video WebM, Audio WAV, Iframe & Frameset...');
     await page.goto(`${baseUrl}/multimedia.html`, { settleMs: 800 });
     const media = await page.eval(async () => {
@@ -152,58 +146,53 @@ async function runE2ESuite() {
       }
       return { imgs: document.querySelectorAll('#galeri-gambar img').length, playOk, audioDur: a?.duration || 0, iframeSrc: document.querySelector('iframe')?.getAttribute('src') || '' };
     });
-    assert('Multimedia memiliki 6 foto galeri lokal & video WebM playable', media.imgs === 6 && media.playOk, JSON.stringify(media));
-    assert('Audio WAV valid & Iframe menunjuk ke frame-content.html', media.audioDur > 0 && media.iframeSrc.includes('frame-content.html'), JSON.stringify(media));
+    assert('Multimedia 6 foto lokal & video WebM playable', media.imgs === 6 && media.playOk, JSON.stringify(media));
+    assert('Audio WAV valid & Iframe menunjuk ke frame-content.html', media.audioDur > 0 && media.iframeSrc.includes('frame-content.html'));
 
     await page.goto(`${baseUrl}/frameset-demo.html`, { settleMs: 600 });
     const frameCount = await page.eval(() => Array.from(document.querySelectorAll('frame')).filter((f) => f.contentDocument?.body?.innerText.trim()).length);
-    assert('Frameset M9 memuat 3 frame dokumen terisi penuh', frameCount === 3, `Count=${frameCount}`);
+    assert('Frameset M9 memuat 3 frame dokumen', frameCount === 3);
 
-    // 4. Form Simulasi: Edit/Tambah Resep Menu (1 Panel Ringkas), Reset & 3 Skenario
-    console.log('\n4. Menguji Simulasi 3 Skenario & Kelola 1 Panel Resep...');
+    console.log('\n4. Menguji Simulasi 3 Skenario & Kelola Resep...');
     await page.goto(`${baseUrl}/simulasi.html`, { settleMs: 500 });
     await page.eval(() => document.querySelector('button[data-preset="normal"]')?.click());
     await sleep(300);
     const s1Txt = await page.eval(() => document.getElementById('ringkasan-hasil-simulasi')?.textContent || '');
-    assert('Skenario 1 Normal menghasilkan status Optimal', s1Txt.includes('Optimal'), s1Txt);
+    assert('Skenario 1 Normal berstatus Optimal', s1Txt.includes('Optimal'), s1Txt);
 
     await page.goto(`${baseUrl}/evaluasi.html`, { settleMs: 500 });
     await page.screenshot({ path: join(buktiDir, 'bukti-1-skenario-normal.png'), format: 'png', fullPage: true });
     const eval1 = await page.eval(() => document.getElementById('evaluasi-konten-dinamis')?.textContent || '');
     assert('Evaluasi Skenario 1 menampilkan Optimal & 80 / 80 porsi', eval1.includes('Optimal') && eval1.includes('80 / 80 porsi'));
 
-    // Kelola resep (tambah menu baru + edit menu lama) -> Reset
     await page.goto(`${baseUrl}/simulasi.html`, { settleMs: 500 });
     await page.eval(() => {
       document.getElementById('panel-kelola-resep').open = true;
       document.getElementById('resep-pilih-menu').value = '__baru__';
-      document.getElementById('resep-nama').value = 'Sate Taichan Express';
+      document.getElementById('resep-nama').value = 'Sate Taichan';
       document.getElementById('btn-simpan-resep')?.click();
     });
     await sleep(300);
-    const afterAdd = await page.eval(() => !!document.getElementById('chk-MN-084'));
-    assert('Panel ringkas dapat menambah resep kustom (MN-084)', afterAdd);
+    const afterAdd = await page.eval(() => !!document.getElementById('chk-MN-082'));
+    assert('Panel ringkas menambah resep kustom (MN-082)', afterAdd);
 
     await page.eval(() => document.querySelector('#form-simulasi-restoran button[type="reset"]')?.click());
     await sleep(300);
-    const afterReset = await page.eval(() => !document.getElementById('chk-MN-084') && document.getElementById('input-pengunjung')?.value === '80');
-    assert('Reset Form mengembalikan Normal & menghapus menu sementara', afterReset);
+    const afterReset = await page.eval(() => !document.getElementById('chk-MN-082') && document.getElementById('input-pengunjung')?.value === '80');
+    assert('Reset Form mengembalikan Normal & membersihkan resep sementara', afterReset);
 
-    // Skenario 2 Konflik
     await page.eval(() => document.querySelector('button[data-preset="konflik"]')?.click());
     await sleep(300);
     await page.goto(`${baseUrl}/evaluasi.html`, { settleMs: 500 });
-    const s2 = await page.eval(() => {
-      const txt = document.getElementById('evaluasi-konten-dinamis')?.textContent || '';
-      const alt = document.getElementById('evaluasi-alternatif')?.textContent || '';
-      const progressCount = document.querySelectorAll('#evaluasi-konten-dinamis progress').length;
-      return { txt, alt, progressCount };
-    });
-    assert('Skenario 2 menampilkan Konflik, -4.850g Sapi, 25% Tenggat, & 7 <progress> bar', s2.txt.includes('A mod 3 = 2') && s2.txt.includes('-4.850') && s2.progressCount === 7);
-    assert('Skenario 2 menampilkan Alternatif 1 & Alternatif 2 menuntaskan 135 / 135 porsi', s2.alt.includes('Alternatif 1') && s2.alt.includes('Alternatif 2') && s2.alt.includes('135 / 135 porsi'));
+    const s2 = await page.eval(() => ({
+      txt: document.getElementById('evaluasi-konten-dinamis')?.textContent || '',
+      alt: document.getElementById('evaluasi-alternatif')?.textContent || '',
+      progressCount: document.querySelectorAll('#evaluasi-konten-dinamis progress').length
+    }));
+    assert('Skenario 2 menampilkan 4 aturan dilanggar, Defisit -40 porsi, & 4 <progress> bar', s2.txt.includes('A mod 3 = 2') && s2.txt.includes('-40 porsi') && s2.progressCount === 4);
+    assert('Skenario 2 menampilkan Alt 1 (18 mnt) & Alt 2 (Rp 2.370.000) menuntaskan 100 / 100 porsi', s2.alt.includes('Alternatif 1') && s2.alt.includes('18 mnt') && s2.alt.includes('2.370.000') && s2.alt.includes('100 / 100 porsi'));
     await page.screenshot({ path: join(buktiDir, 'bukti-2-skenario-konflik.png'), format: 'png', fullPage: true });
 
-    // Skenario 3 Invalid
     await page.goto(`${baseUrl}/simulasi.html`, { settleMs: 500 });
     await page.eval(() => document.querySelector('button[data-preset="invalid"]')?.click());
     await sleep(300);
@@ -211,7 +200,6 @@ async function runE2ESuite() {
     assert('Skenario 3 menolak input & memberi daftar penyebab + rekomendasi', s3.includes('Input Tidak Valid') && s3.includes('Penyebab:') && s3.includes('Rekomendasi Perbaikan'));
     await page.screenshot({ path: join(buktiDir, 'bukti-3-skenario-input-tidak-valid.png'), format: 'png', fullPage: false });
 
-    // 5. Panel Uji Dosen + Mobile 390px
     console.log('\n5. Menguji Panel Uji Dosen & Responsivitas Mobile (390x844)...');
     await page.goto(`${baseUrl}/evaluasi.html`, { settleMs: 500 });
     await page.eval(() => document.querySelector('button[data-eval-preset="normal"]')?.click());
@@ -233,7 +221,7 @@ async function runE2ESuite() {
       const mob = await page.eval(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);
       assert(`Mobile 390px ${mp} bebas overflow horizontal`, mob);
       if (mp === 'index.html' || mp === 'simulasi.html') {
-        await page.screenshot({ path: join(inspectTmpDir, `mobile-lite-${mp.replace('.html', '')}.png`), format: 'png', fullPage: true });
+        await page.screenshot({ path: join(inspectTmpDir, `mobile-distilled-${mp.replace('.html', '')}.png`), format: 'png', fullPage: true });
       }
     }
   } finally {
