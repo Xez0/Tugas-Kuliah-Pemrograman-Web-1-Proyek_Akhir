@@ -15,11 +15,10 @@
         <div class="brand-mark">RD72</div>
         <div>
           <div class="brand-title">RestoDecide 72</div>
-          <div class="brand-sub">Keputusan Dapur &bull; UNPAM</div>
+          <div class="brand-sub">Soal Undian 07</div>
         </div>
       </div>
 
-      <div class="nav-group-title">Navigasi</div>
       <ul class="nav-list">
         <li><a href="index.html" class="nav-link">Beranda</a></li>
         <li><a href="profil.html" class="nav-link">Profil &amp; Tentang Proyek</a></li>
@@ -32,62 +31,44 @@
 
       <div class="sidebar-meta">
         <strong>Hadi Sulaiman</strong>
-        <div>NIM: <code>241011402572</code></div>
-        <div>05TPLM003 &bull; Seed +Rp 7.200</div>
+        <span><code>241011402572</code> &bull; 05TPLM003</span>
       </div>
     </aside>
 
     <div id="right-column">
       <header id="header">
-        <div>Multimedia Lokal &amp; Iframe &bull; <strong>Modul M4 &amp; M10</strong></div>
-        <a href="simulasi.html" class="btn btn-accent">Mulai Simulasi</a>
+        Multimedia Lokal &amp; Iframe &bull; <strong>Modul M4 &amp; M10</strong>
       </header>
 
       <main id="main-content">
-        <div class="title-row">
-          <div>
-            <h1>Dokumentasi Multimedia Lokal</h1>
-            <p class="title-sub">
-              Aset lokal Modul M4 (6 foto menu JPG, 1 audio WAV, 1 video WebM) serta Modul M10 (<code>&lt;iframe&gt;</code> lokal).
-            </p>
-          </div>
-          <div style="display: flex; gap: 8px;">
-            <a href="#pemutar-media" class="btn">Video &amp; Audio</a>
-            <a href="#galeri-gambar" class="btn btn-primary">Galeri Foto</a>
-          </div>
-        </div>
+        <section class="page-intro">
+          <h1>Multimedia Lokal</h1>
+          <p>Aset lokal Modul M4 (6 foto menu JPG, audio WAV, video WebM) serta Modul M10 (<code>&lt;iframe&gt;</code>).</p>
+        </section>
 
-        <div class="grid-12" id="pemutar-media">
-          <section class="section-block col-6">
-            <div class="section-head">
-              <h2>Video Simulasi Dapur (M4)</h2>
-              <span class="meta-note">simulasi-dapur-72.webm</span>
-            </div>
-            <div class="media-card">
-              <video controls poster="assets/images/hero-dapur.jpg" preload="metadata">
-                <source src="assets/video/simulasi-dapur-72.webm" type="video/webm">
-                Peramban Anda tidak mendukung pemutar video HTML5.
-              </video>
-              <p class="field-hint">Ilustrasi eksekusi antrian cepat untuk memenuhi tenggat 75%.</p>
-            </div>
-          </section>
+        <section class="grid-2 section-block">
+          <div class="media-card">
+            <h2>Video Simulasi (M4)</h2>
+            <video controls poster="assets/images/hero-dapur.jpg" preload="metadata">
+              <source src="assets/video/simulasi-dapur-72.webm" type="video/webm">
+              Peramban tidak mendukung video HTML5.
+            </video>
+            <span class="field-hint"><code>assets/video/simulasi-dapur-72.webm</code></span>
+          </div>
 
-          <section class="section-block col-6">
-            <div class="section-head">
-              <h2>Audio Briefing Dapur (M4)</h2>
-              <span class="meta-note">briefing-dapur-72.wav</span>
-            </div>
-            <p class="field-hint">Rekaman lonceng persiapan sebelum perhitungan stok dimulai:</p>
-            <audio controls preload="metadata" style="width: 100%;">
+          <div class="media-card">
+            <h2>Audio Briefing (M4)</h2>
+            <audio controls preload="metadata" style="width: 100%; margin-top: 8px;">
               <source src="assets/audio/briefing-dapur-72.wav" type="audio/wav">
-              Peramban Anda tidak mendukung elemen audio HTML5.
+              Peramban tidak mendukung audio HTML5.
             </audio>
-          </section>
-        </div>
+            <span class="field-hint"><code>assets/audio/briefing-dapur-72.wav</code></span>
+          </div>
+        </section>
 
         <section class="section-block">
           <div class="section-head">
-            <h2>Sematan Bingkai Lokal (M10 Iframe)</h2>
+            <h2>Sematan Iframe (M10)</h2>
             <span class="meta-note">frame-content.html</span>
           </div>
           <iframe src="frame-content.html" title="Ringkasan Variasi NIM" class="iframe-box"></iframe>
@@ -95,23 +76,23 @@
 
         <section class="section-block" id="galeri-gambar">
           <div class="section-head">
-            <h2>Galeri 6 Foto Menu Restoran (M4 &ge; 5 Gambar)</h2>
+            <h2>Galeri 6 Foto Menu (M4 &ge; 5 Gambar)</h2>
             <span class="meta-note">Aset Lokal JPG</span>
           </div>
-          <div class="grid-12">
-            <div class="media-card col-4"><img src="assets/images/menu-rawon-sapi.jpg" alt="Rawon Sapi Spesial" /><div><strong>1. Rawon Sapi (MN-076)</strong><div class="meta-note">35 mnt &bull; 2 Sapi + 1 Nasi</div></div></div>
-            <div class="media-card col-4"><img src="assets/images/menu-ayam-bakar.jpg" alt="Ayam Bakar Madu" /><div><strong>2. Ayam Bakar Madu (MN-073)</strong><div class="meta-note">20 mnt &bull; 1 Ayam + 1 Nasi</div></div></div>
-            <div class="media-card col-4"><img src="assets/images/menu-beef-bowl.jpg" alt="Beef Blackpepper Bowl" /><div><strong>3. Beef Bowl (MN-074)</strong><div class="meta-note">10 mnt &bull; 1 Sapi + 1 Nasi</div></div></div>
-            <div class="media-card col-4"><img src="assets/images/menu-mie-seafood.jpg" alt="Mie Goreng Seafood" /><div><strong>4. Mie Seafood (MN-077)</strong><div class="meta-note">9 mnt &bull; 1 Seafood + 1 Nasi</div></div></div>
-            <div class="media-card col-4"><img src="assets/images/menu-chicken-katsu.jpg" alt="Chicken Katsu Curry" /><div><strong>5. Chicken Katsu (MN-078)</strong><div class="meta-note">10 mnt &bull; 1 Ayam + 1 Nasi</div></div></div>
-            <div class="media-card col-4"><img src="assets/images/menu-dori-matah.jpg" alt="Dori Sambal Matah" /><div><strong>6. Dori Matah (MN-075)</strong><div class="meta-note">11 mnt &bull; 1 Seafood + 1 Nasi</div></div></div>
+          <div class="grid-3">
+            <div class="media-card"><img src="assets/images/menu-rawon-sapi.jpg" alt="Rawon Sapi Spesial" /><strong>Rawon Sapi (MN-076)</strong></div>
+            <div class="media-card"><img src="assets/images/menu-ayam-bakar.jpg" alt="Ayam Bakar Madu" /><strong>Ayam Bakar Madu (MN-073)</strong></div>
+            <div class="media-card"><img src="assets/images/menu-beef-bowl.jpg" alt="Beef Blackpepper Bowl" /><strong>Beef Bowl (MN-074)</strong></div>
+            <div class="media-card"><img src="assets/images/menu-mie-seafood.jpg" alt="Mie Goreng Seafood" /><strong>Mie Seafood (MN-077)</strong></div>
+            <div class="media-card"><img src="assets/images/menu-chicken-katsu.jpg" alt="Chicken Katsu Curry" /><strong>Chicken Katsu (MN-078)</strong></div>
+            <div class="media-card"><img src="assets/images/menu-dori-matah.jpg" alt="Dori Sambal Matah" /><strong>Dori Matah (MN-075)</strong></div>
           </div>
         </section>
       </main>
 
       <footer id="footer">
-        <div>&copy; 2026 <strong>RestoDecide 72</strong> &bull; Hadi Sulaiman (<code>241011402572</code>) &bull; Universitas Pamulang</div>
-        <div><a href="mailto:241011402572@mahasiswa.unpam.ac.id">Kontak Mahasiswa</a></div>
+        <div>&copy; 2026 RestoDecide 72 &bull; Hadi Sulaiman (<code>241011402572</code>)</div>
+        <div><a href="mailto:241011402572@mahasiswa.unpam.ac.id">241011402572@mahasiswa.unpam.ac.id</a></div>
       </footer>
     </div>
   </div>

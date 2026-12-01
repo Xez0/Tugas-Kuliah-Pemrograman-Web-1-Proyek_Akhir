@@ -15,11 +15,10 @@
         <div class="brand-mark">RD72</div>
         <div>
           <div class="brand-title">RestoDecide 72</div>
-          <div class="brand-sub">Keputusan Dapur &bull; UNPAM</div>
+          <div class="brand-sub">Soal Undian 07</div>
         </div>
       </div>
 
-      <div class="nav-group-title">Navigasi</div>
       <ul class="nav-list">
         <li><a href="index.html" class="nav-link">Beranda</a></li>
         <li><a href="profil.html" class="nav-link">Profil &amp; Tentang Proyek</a></li>
@@ -32,113 +31,47 @@
 
       <div class="sidebar-meta">
         <strong>Hadi Sulaiman</strong>
-        <div>NIM: <code>241011402572</code></div>
-        <div>05TPLM003 &bull; Seed +Rp 7.200</div>
+        <span><code>241011402572</code> &bull; 05TPLM003</span>
       </div>
     </aside>
 
     <div id="right-column">
       <header id="header">
-        <div>Hasil Evaluasi, 2 Alternatif &amp; Uji Dosen &bull; <strong>Modul M16 &amp; M17</strong></div>
-        <a href="simulasi.html" class="btn btn-accent">Ubah di Form Simulasi</a>
+        Hasil &amp; Evaluasi Keputusan &bull; <strong>Modul M16 &amp; M17</strong>
       </header>
 
       <main id="main-content">
-        <div class="title-row">
-          <div>
-            <h1>Hasil &amp; Evaluasi Keputusan</h1>
-            <p class="title-sub">
-              Ringkasan konflik 4 aturan prioritas, item tak terpenuhi, pemakaian 4 bahan, urutan skor, serta 2 alternatif solusi.
-            </p>
+        <section class="page-intro">
+          <h1>Hasil &amp; Evaluasi Keputusan</h1>
+          <p>Diagnosis konflik aturan, daftar item tak terpenuhi, pemakaian 4 bahan, urutan skor keputusan, serta perbandingan 2 alternatif solusi.</p>
+          <div class="btn-row" style="margin-top: 6px;">
+            <button type="button" class="btn btn-accent" data-eval-preset="konflik">2. Konflik</button>
+            <button type="button" class="btn" data-eval-preset="normal">1. Normal</button>
+            <button type="button" class="btn" data-eval-preset="invalid">3. Tidak Valid</button>
+            <button type="button" id="btn-reset-evaluasi" class="btn btn-primary" style="margin-left: auto;">Reset Default</button>
           </div>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button type="button" id="btn-reset-evaluasi" class="btn btn-primary">Reset ke Konflik</button>
-          </div>
-        </div>
-
-        <section style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <button type="button" class="btn btn-accent" data-eval-preset="konflik">Skenario 2: Konflik</button>
-          <button type="button" class="btn" data-eval-preset="normal">Skenario 1: Normal</button>
-          <button type="button" class="btn" data-eval-preset="invalid">Skenario 3: Tidak Valid</button>
         </section>
 
-        <section class="panel-raised">
+        <section class="soft-box">
           <div class="section-head">
-            <h2>Panel Uji Konsistensi Dosen (Ubah 1 Input Langsung)</h2>
-            <span class="meta-note">Hitung Ulang Otomatis</span>
+            <h2>Uji Cepat Dosen (Ubah 1 Input)</h2>
+            <span class="meta-note">Hitung ulang real-time</span>
           </div>
-          <div class="form-grid">
-            <div class="field-group col-3">
-              <label for="uji-dosen-pengunjung">Pengunjung (Porsi):</label>
-              <input type="number" id="uji-dosen-pengunjung" value="80" />
-            </div>
-            <div class="field-group col-3">
-              <label for="uji-dosen-anggaran">Anggaran (Rp):</label>
-              <input type="number" id="uji-dosen-anggaran" value="2500000" step="50000" />
-            </div>
-            <div class="field-group col-3">
-              <label for="uji-dosen-waktu">Waktu Normal (Mnt):</label>
-              <input type="number" id="uji-dosen-waktu" value="60" />
-            </div>
-            <div class="field-group col-3">
-              <label for="uji-dosen-sapi">Stok Daging Sapi:</label>
-              <input type="number" id="uji-dosen-sapi" value="40" step="5" />
-            </div>
+          <div class="grid-4">
+            <div class="field-group"><label for="uji-dosen-pengunjung">Pengunjung:</label><input type="number" id="uji-dosen-pengunjung" value="80" /></div>
+            <div class="field-group"><label for="uji-dosen-anggaran">Anggaran (Rp):</label><input type="number" id="uji-dosen-anggaran" value="2500000" step="50000" /></div>
+            <div class="field-group"><label for="uji-dosen-waktu">Waktu Normal:</label><input type="number" id="uji-dosen-waktu" value="60" /></div>
+            <div class="field-group"><label for="uji-dosen-sapi">Stok Daging Sapi:</label><input type="number" id="uji-dosen-sapi" value="40" step="5" /></div>
           </div>
-          <div>
-            <button type="button" id="btn-terapkan-uji-dosen" class="btn btn-primary">Terapkan Perubahan Input Dosen</button>
-          </div>
+          <div><button type="button" id="btn-terapkan-uji-dosen" class="btn btn-primary">Terapkan Input Dosen</button></div>
         </section>
 
-        <div id="evaluasi-konten-dinamis" style="display: flex; flex-direction: column; gap: 22px;"></div>
-
-        <section class="section-block">
-          <div class="section-head">
-            <h2>Ringkasan Tiga Keadaan Pengujian</h2>
-            <span class="meta-note">Normal, Konflik &amp; Tidak Valid</span>
-          </div>
-          <div class="table-wrap" tabindex="0" role="region" aria-label="Ringkasan tiga keadaan pengujian">
-            <table>
-              <thead>
-                <tr>
-                  <th>Skenario</th>
-                  <th>Input</th>
-                  <th>Hasil Utama</th>
-                  <th>Tindakan &amp; Alternatif</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>1. Normal</strong></td>
-                  <td>80 porsi, Rp 2.500.000, waktu 60 mnt (tenggat 45 mnt), stok cukup.</td>
-                  <td>80 / 80 porsi terpenuhi, waktu 25 &le; 45 mnt, surplus Rp 459.000.</td>
-                  <td>Semua 4 aturan terpenuhi; urut Skor Keputusan descending.</td>
-                  <td><span class="status-pill pill-pos">Lolos</span></td>
-                </tr>
-                <tr>
-                  <td><strong>2. Konflik</strong></td>
-                  <td>100 porsi, Rp 2.450.000, waktu 40 mnt (tenggat 30 mnt), stok sapi 10, Rawon batal.</td>
-                  <td>4 aturan dilanggar: waktu 45 mnt, defisit sapi -40, biaya Rp 2.477.000, 85/100 porsi.</td>
-                  <td>Alt 1 (18 mnt, Rp 2.420.000, 100/100) &amp; Alt 2 (20 mnt, Rp 2.370.000, 100/100).</td>
-                  <td><span class="status-pill pill-warn">Lolos</span></td>
-                </tr>
-                <tr>
-                  <td><strong>3. Tidak Valid</strong></td>
-                  <td>Pengunjung -20, anggaran Rp 10.000, waktu 10 mnt, stok sapi -5.</td>
-                  <td>Kalkulasi ditolak pada tahap validasi input.</td>
-                  <td>Menampilkan 4 penyebab pelanggaran dan rekomendasi perbaikannya.</td>
-                  <td><span class="status-pill pill-neg">Lolos</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
+        <div id="evaluasi-konten-dinamis" style="display: flex; flex-direction: column; gap: 20px;"></div>
       </main>
 
       <footer id="footer">
-        <div>&copy; 2026 <strong>RestoDecide 72</strong> &bull; Hadi Sulaiman (<code>241011402572</code>) &bull; Universitas Pamulang</div>
-        <div><a href="mailto:241011402572@mahasiswa.unpam.ac.id">Kontak Mahasiswa</a></div>
+        <div>&copy; 2026 RestoDecide 72 &bull; Hadi Sulaiman (<code>241011402572</code>)</div>
+        <div><a href="mailto:241011402572@mahasiswa.unpam.ac.id">241011402572@mahasiswa.unpam.ac.id</a></div>
       </footer>
     </div>
   </div>
