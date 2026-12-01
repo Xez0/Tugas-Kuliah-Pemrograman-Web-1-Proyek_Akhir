@@ -282,6 +282,9 @@ blockquote {
 .btn-accent:hover { background-color: var(--accent-hover); border-color: var(--accent-hover); }
 .btn-primary { background-color: var(--text); border-color: var(--text); color: #ffffff; }
 .btn-primary:hover { background-color: #2b303a; border-color: #2b303a; }
+.btn-sm { min-height: 28px; padding: 3px 9px; font-size: 12px; }
+.btn-danger { color: var(--neg); border-color: rgba(181, 34, 45, 0.35); }
+.btn-danger:hover { background-color: var(--neg-soft); }
 
 .status-pill, .cat-pill {
   display: inline-block;

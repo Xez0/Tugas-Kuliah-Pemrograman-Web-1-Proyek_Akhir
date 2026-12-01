@@ -16,10 +16,11 @@ function hitungVariasiNIM(nim) {
   };
 }
 
-// Fungsi 2: Gabungkan katalog bawaan dengan resep yang diubah/ditambahkan pengguna
+// Fungsi 2: Gabungkan katalog bawaan dengan resep yang diubah, ditambah, atau dihapus pengguna
 function getKatalogAktif(input) {
   const kustom = input?.resepKustom || {};
-  const daftarDasar = KATALOG_MENU.map((m) => {
+  const dihapus = new Set(input?.menuDihapus || []);
+  const daftarDasar = KATALOG_MENU.filter((m) => !dihapus.has(m.id)).map((m) => {
     const ubah = kustom[m.id];
     if (!ubah) return m;
     const hargaRef = Number(ubah.hargaReferensi ?? m.hargaReferensi);
@@ -27,6 +28,7 @@ function getKatalogAktif(input) {
     const hargaJual = Number(ubah.hargaJual ?? Math.max(m.hargaJual, hargaDasar + 8000));
     return {
       ...m,
+      nama: ubah.nama ? String(ubah.nama).trim() : m.nama,
       waktuMenit: Number(ubah.waktuMenit ?? m.waktuMenit),
       hargaReferensi: hargaRef,
       hargaDasar,
@@ -36,7 +38,7 @@ function getKatalogAktif(input) {
     };
   });
 
-  const tambahan = (input?.menuTambahan || []).map((t, idx) => {
+  const tambahan = (input?.menuTambahan || []).filter((t) => !dihapus.has(t.id)).map((t, idx) => {
     const hargaRef = Number(t.hargaReferensi || 18000);
     const hargaDasar = hargaRef + IDENTITAS_PROYEK.tambahanHargaSeed;
     const hargaJual = Number(t.hargaJual || (hargaDasar + 8000));
@@ -64,7 +66,7 @@ function validasiInputSimulasi(input) {
   const penyebab = [];
   const rekomendasi = [];
   const katalog = getKatalogAktif(input);
-  const hargaMin = Math.min(...katalog.map((m) => m.hargaDasar));
+  const hargaMin = katalog.length ? Math.min(...katalog.map((m) => m.hargaDasar)) : 22200;
   const targetMin = Math.max(1, Number(input.jumlahPengunjung) || 1);
 
   if (!Number.isFinite(input.kapasitasKursi) || input.kapasitasKursi <= 0) {
@@ -161,7 +163,7 @@ function evaluasiKombinasiMenu(petaPorsi, input, opsi = {}) {
   const terapkanGangguan = opsi.terapkanGangguan !== false;
   const modePenuh = opsi.modePenuh || "dine-in";
   const katalog = getKatalogAktif(input);
-  const hargaMinRef = Math.min(...katalog.map((m) => m.hargaDasar));
+  const hargaMinRef = katalog.length ? Math.min(...katalog.map((m) => m.hargaDasar)) : 22200;
   const promoPersen = Math.max(0, Math.min(50, Number(input.promoPersen ?? 0)));
   const kapasitasKursi = Math.max(1, Number(input.kapasitasKursi || IDENTITAS_PROYEK.kapasitasDefault));
   const tenggatNormalMenit = Number(input.waktuNormalMenit);
