@@ -124,9 +124,11 @@ async function runE2ESuite() {
     const berandaInfo = await page.eval(() => ({
       rows: document.querySelectorAll('#beranda-ringkasan-menu tr').length,
       hasHero: !!document.querySelector('.hero-banner'),
-      hasSidebar: !!document.querySelector('aside#sidebar-left')
+      hasSidebar: !!document.querySelector('aside#sidebar-left'),
+      navBtnHidden: getComputedStyle(document.getElementById('btn-nav-toggle')).display === 'none'
     }));
-    assert('Beranda bersih (tanpa hero foto, sidebar kiri, 5 menu teratas)', berandaInfo.rows === 5 && !berandaInfo.hasHero && berandaInfo.hasSidebar, JSON.stringify(berandaInfo));
+    assert('Beranda bersih (tanpa hero foto, sidebar kiri, tombol Menu tersembunyi di desktop, 5 menu teratas)',
+      berandaInfo.rows === 5 && !berandaInfo.hasHero && berandaInfo.hasSidebar && berandaInfo.navBtnHidden, JSON.stringify(berandaInfo));
 
     await page.goto(`${baseUrl}/katalog.html`, { settleMs: 400 });
     const kat = await page.eval(() => ({
@@ -215,7 +217,7 @@ async function runE2ESuite() {
     assert('Skenario 3 menolak input & memberi daftar penyebab + rekomendasi', s3.includes('Input Tidak Valid') && s3.includes('Penyebab:') && s3.includes('Rekomendasi Perbaikan'));
     await page.screenshot({ path: join(buktiDir, 'bukti-3-skenario-input-tidak-valid.png'), format: 'png', fullPage: false });
 
-    console.log('\n5. Menguji Panel Uji Dosen & Responsivitas Mobile (390x844)...');
+    console.log('\n5. Menguji Panel Uji Dosen & Responsivitas Tablet/Mobile (800px, 390px, 360px)...');
     await page.goto(`${baseUrl}/evaluasi.html`, { settleMs: 500 });
     await page.eval(() => document.querySelector('button[data-eval-preset="normal"]')?.click());
     await sleep(250);
@@ -230,15 +232,58 @@ async function runE2ESuite() {
     const uji75 = await page.eval(() => (document.getElementById('evaluasi-konten-dinamis')?.textContent || '').includes('80 / 75 porsi'));
     assert('Uji Dosen ubah ke 75 pengunjung menghitung ulang real-time', uji75);
 
-    await page.setViewport({ width: 390, height: 844, dsf: 2, mobile: true });
-    for (const mp of ['index.html', 'profil.html', 'katalog.html', 'multimedia.html', 'simulasi.html', 'evaluasi.html']) {
-      await page.goto(`${baseUrl}/${mp}`, { settleMs: 400 });
-      const mob = await page.eval(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);
-      assert(`Mobile 390px ${mp} bebas overflow horizontal`, mob);
-      if (mp === 'index.html' || mp === 'simulasi.html') {
-        await page.screenshot({ path: join(inspectTmpDir, `mobile-calm-${mp.replace('.html', '')}.png`), format: 'png', fullPage: true });
+    await page.setViewport({ width: 800, height: 900, dsf: 1, mobile: false });
+    for (const tp of ['index.html', 'katalog.html', 'simulasi.html', 'evaluasi.html']) {
+      await page.goto(`${baseUrl}/${tp}`, { settleMs: 350 });
+      if (tp === 'evaluasi.html') {
+        await page.eval(() => document.querySelector('button[data-eval-preset="konflik"]')?.click());
+        await sleep(200);
       }
+      const tab = await page.eval(() => {
+        const navH = document.getElementById('sidebar-left')?.getBoundingClientRect().height || 0;
+        const pageOk = document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1;
+        const wrapClip = Array.from(document.querySelectorAll('.table-wrap')).some((w) => w.scrollWidth > w.clientWidth + 2);
+        return { navH: Math.round(navH), pageOk, wrapClip };
+      });
+      assert(`Tablet 800px ${tp} topbar kompak, bebas overflow & tabel muat`, tab.navH <= 90 && tab.pageOk && !tab.wrapClip, JSON.stringify(tab));
+      await page.screenshot({ path: join(inspectTmpDir, `tab800-${tp.replace('.html', '')}.png`), format: 'png', fullPage: true });
     }
+
+    await page.setViewport({ width: 390, height: 844, dsf: 2, mobile: true });
+    await page.goto(`${baseUrl}/index.html`, { settleMs: 350 });
+    await page.eval(() => document.getElementById('btn-nav-toggle')?.click());
+    await sleep(150);
+    const navPop = await page.eval(() => {
+      const btn = document.getElementById('btn-nav-toggle');
+      const menu = document.getElementById('nav-menu');
+      return { expanded: btn?.getAttribute('aria-expanded'), open: !!menu?.matches(':popover-open') };
+    });
+    assert('Mobile 390px tombol Menu membuka navigasi popover', navPop.expanded === 'true' && navPop.open, JSON.stringify(navPop));
+
+    for (const mp of ['index.html', 'profil.html', 'katalog.html', 'multimedia.html', 'simulasi.html', 'evaluasi.html']) {
+      await page.goto(`${baseUrl}/${mp}`, { settleMs: 350 });
+      if (mp === 'evaluasi.html') {
+        await page.eval(() => document.querySelector('button[data-eval-preset="konflik"]')?.click());
+        await sleep(200);
+      }
+      const mob = await page.eval(() => {
+        const navH = document.getElementById('sidebar-left')?.getBoundingClientRect().height || 0;
+        const pageOk = document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1;
+        const stackOk = Array.from(document.querySelectorAll('table.table-stackable, table.table-menu-sim')).every((t) => {
+          const w = t.closest('.table-wrap');
+          return !w || w.scrollWidth <= w.clientWidth + 2;
+        });
+        const preOk = Array.from(document.querySelectorAll('pre')).every((p) => p.scrollWidth <= p.clientWidth + 2);
+        return { navH: Math.round(navH), pageOk, stackOk, preOk };
+      });
+      assert(`Mobile 390px ${mp} bebas overflow & stackable tabel/kode rapi`, mob.navH <= 90 && mob.pageOk && mob.stackOk && mob.preOk, JSON.stringify(mob));
+      await page.screenshot({ path: join(inspectTmpDir, `mob390-${mp.replace('.html', '')}.png`), format: 'png', fullPage: true });
+    }
+
+    await page.setViewport({ width: 360, height: 800, dsf: 2, mobile: true });
+    await page.goto(`${baseUrl}/katalog.html`, { settleMs: 350 });
+    const mob360 = await page.eval(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);
+    assert('Small Mobile 360px katalog.html bebas overflow horizontal', mob360);
   } finally {
     await browser.close();
     server.close();
