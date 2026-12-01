@@ -195,12 +195,44 @@ async function runE2ESuite() {
     });
     await sleep(300);
     const afterAdd = await page.eval(() => !!document.getElementById('chk-MN-082'));
-    assert('Panel ringkas menambah resep kustom (MN-082)', afterAdd);
+    assert('CRUD Create: Tambah menu kustom MN-082 di Simulasi', afterAdd);
+
+    await page.goto(`${baseUrl}/katalog.html`, { settleMs: 400 });
+    const katCrud1 = await page.eval(() => ({
+      rows: document.querySelectorAll('#tbody-katalog-menu tr').length,
+      has82: document.getElementById('tbody-katalog-menu')?.textContent.includes('Sate Taichan') || false
+    }));
+    assert('CRUD Read: Menu baru MN-082 tersinkron ke Katalog (11 menu)', katCrud1.rows === 11 && katCrud1.has82, JSON.stringify(katCrud1));
+
+    await page.eval(() => {
+      document.querySelector('[data-kat-ubah="MN-082"]')?.click();
+      document.getElementById('kat-edit-jual').value = '36000';
+      document.getElementById('btn-kat-simpan')?.click();
+    });
+    await sleep(200);
+    const katCrudUpd = await page.eval(() => document.getElementById('tbody-katalog-menu')?.textContent.includes('36.000') || false);
+    assert('CRUD Update: Ubah harga jual MN-082 menjadi Rp 36.000 di Katalog', katCrudUpd);
+
+    await page.eval(() => document.querySelector('[data-kat-hapus="MN-082"]')?.click());
+    await sleep(200);
+    const katCrudDel = await page.eval(() => document.querySelectorAll('#tbody-katalog-menu tr').length === 10 && !document.getElementById('tbody-katalog-menu')?.textContent.includes('Sate Taichan'));
+    assert('CRUD Delete: Hapus MN-082 langsung memulihkan daftar ke 10 menu', katCrudDel);
+
+    await page.goto(`${baseUrl}/simulasi.html`, { settleMs: 500 });
+    await page.eval(() => document.getElementById('btn-input-manual')?.click());
+    await sleep(250);
+    const manualBlank = await page.eval(() => ({
+      nama: document.getElementById('input-nama-skenario')?.value || '',
+      checked: document.querySelectorAll('#wadah-pilihan-menu input[type="checkbox"]:checked').length,
+      info: document.getElementById('ringkasan-hasil-simulasi')?.textContent || ''
+    }));
+    assert('Mode Input Manual mengosongkan centang untuk isi bebas versi sendiri',
+      manualBlank.nama.includes('Manual') && manualBlank.checked === 0 && manualBlank.info.includes('Belum ada menu'), JSON.stringify(manualBlank));
 
     await page.eval(() => document.querySelector('#form-simulasi-restoran button[type="reset"]')?.click());
     await sleep(300);
     const afterReset = await page.eval(() => !document.getElementById('chk-MN-082') && document.getElementById('input-pengunjung')?.value === '80');
-    assert('Reset Form mengembalikan Normal & membersihkan resep sementara', afterReset);
+    assert('Reset Bawaan mengembalikan Normal & daftar 10 menu awal', afterReset);
 
     await page.eval(() => document.querySelector('button[data-preset="konflik"]')?.click());
     await sleep(300);
