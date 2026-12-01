@@ -11,23 +11,28 @@
 <body>
   <div id="app-wrapper">
     <aside id="sidebar-left">
-      <div class="brand-box">
-        <div class="brand-mark">RD72</div>
-        <div>
-          <div class="brand-title">RestoDecide 72</div>
-          <div class="brand-sub">Soal Undian 07</div>
+      <div class="sidebar-head">
+        <div class="brand-box">
+          <div class="brand-mark">RD72</div>
+          <div>
+            <div class="brand-title">RestoDecide 72</div>
+            <div class="brand-sub">Soal Undian 07</div>
+          </div>
         </div>
+        <button type="button" id="btn-nav-toggle" class="btn nav-toggle" popovertarget="nav-menu" popovertargetaction="toggle" aria-controls="nav-menu" aria-expanded="false">Menu</button>
       </div>
 
-      <ul class="nav-list">
-        <li><a href="index.html" class="nav-link">Beranda</a></li>
-        <li><a href="profil.html" class="nav-link" aria-current="page">Profil &amp; Tentang Proyek</a></li>
-        <li><a href="katalog.html" class="nav-link">Data &amp; Katalog Menu</a></li>
-        <li><a href="multimedia.html" class="nav-link">Multimedia Lokal</a></li>
-        <li><a href="simulasi.html" class="nav-link">Form Simulasi</a></li>
-        <li><a href="evaluasi.html" class="nav-link">Hasil &amp; Evaluasi</a></li>
-        <li><a href="frameset-demo.html" class="nav-link" target="_blank">Demo Frame (Legacy)</a></li>
-      </ul>
+      <nav class="nav-menu-wrap" aria-label="Utama">
+        <ul id="nav-menu" class="nav-list">
+          <li><a href="index.html" class="nav-link">Beranda</a></li>
+          <li><a href="profil.html" class="nav-link" aria-current="page">Profil &amp; Tentang Proyek</a></li>
+          <li><a href="katalog.html" class="nav-link">Data &amp; Katalog Menu</a></li>
+          <li><a href="multimedia.html" class="nav-link">Multimedia Lokal</a></li>
+          <li><a href="simulasi.html" class="nav-link">Form Simulasi</a></li>
+          <li><a href="evaluasi.html" class="nav-link">Hasil &amp; Evaluasi</a></li>
+          <li><a href="frameset-demo.html" class="nav-link" target="_blank">Demo Frame (Legacy)</a></li>
+        </ul>
+      </nav>
 
       <div class="sidebar-meta">
         <strong>Hadi Sulaiman</strong>
@@ -61,7 +66,7 @@
           <div>
             <h2 style="margin-bottom: 10px;">Ketentuan Soal 07</h2>
             <ul class="styled-list">
-              <li>Dataset minimal 10 menu (`MN-072` s.d. `MN-081`) &amp; 4 bahan baku porsi.</li>
+              <li>Dataset minimal 10 menu (<code>MN-072</code> s.d. <code>MN-081</code>) &amp; 4 bahan baku porsi.</li>
               <li>Tenggat efektif dipotong 25% serta penanganan 1 pesanan berubah mendadak.</li>
               <li>Menampilkan item gagal, alasan keputusan, dan <mark>2 alternatif solusi</mark>.</li>
               <li>Arsip asli: <a href="soal-undian-07.jpg" target="_blank">soal-undian-07.jpg</a>.</li>
@@ -76,17 +81,17 @@
             <span class="meta-note">Kanan ke kiri: A, B, C, D, E</span>
           </div>
           <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel perhitungan digit NIM">
-            <table>
+            <table class="table-stackable">
               <thead>
                 <tr><th>Simbol</th><th>Digit</th><th>Modulo</th><th class="num">Hasil</th><th>Aturan Soal 07</th><th>Implementasi Sistem</th></tr>
               </thead>
               <tbody>
-                <tr><td><strong>A</strong></td><td><code>2</code> (kanan)</td><td><code>2 mod 3</code></td><td class="num"><strong>2</strong></td><td>Perubahan mendadak</td><td>1 pesanan dibatalkan atau dijadwalkan ulang (+5 mnt).</td></tr>
-                <tr><td><strong>B</strong></td><td><code>7</code></td><td><code>7 mod 3</code></td><td class="num"><strong>1</strong></td><td>Optimalkan waktu</td><td>Skor memprioritaskan menu cepat + alasan urutannya.</td></tr>
-                <tr><td><strong>C</strong></td><td><code>5</code></td><td><code>5 mod 3</code></td><td class="num"><strong>2</strong></td><td>Tenggat lebih pendek</td><td>Tenggat efektif = <code>0.75 &times; Waktu Normal</code> (-25%).</td></tr>
-                <tr><td><strong>D</strong></td><td><code>2</code></td><td><code>2 mod 2</code></td><td class="num"><strong>0</strong></td><td>Urut Skor Keputusan</td><td>Daftar evaluasi diurutkan descending berdasarkan skor.</td></tr>
-                <tr><td><strong>E</strong></td><td><code>0</code></td><td><code>0 mod 2</code></td><td class="num"><strong>0</strong></td><td>Sidebar kiri</td><td>Navigasi utama berada di sisi kiri layout DIV.</td></tr>
-                <tr><td><strong>Seed</strong></td><td><code>72</code></td><td><code>72 &times; 100</code></td><td class="num"><strong>+Rp 7.200</strong></td><td>Seed dataset</td><td>ID mulai <code>MN-072</code> &amp; Harga Dasar = Ref + <code>Rp 7.200</code>.</td></tr>
+                <tr><td data-label="Simbol"><strong>A</strong></td><td data-label="Digit"><code>2</code> (kanan)</td><td data-label="Modulo"><code>2 mod 3</code></td><td class="num" data-label="Hasil"><strong>2</strong></td><td data-label="Aturan">Perubahan mendadak</td><td data-label="Implementasi">1 pesanan dibatalkan atau dijadwalkan ulang (+5 mnt).</td></tr>
+                <tr><td data-label="Simbol"><strong>B</strong></td><td data-label="Digit"><code>7</code></td><td data-label="Modulo"><code>7 mod 3</code></td><td class="num" data-label="Hasil"><strong>1</strong></td><td data-label="Aturan">Optimalkan waktu</td><td data-label="Implementasi">Skor memprioritaskan menu cepat + alasan urutannya.</td></tr>
+                <tr><td data-label="Simbol"><strong>C</strong></td><td data-label="Digit"><code>5</code></td><td data-label="Modulo"><code>5 mod 3</code></td><td class="num" data-label="Hasil"><strong>2</strong></td><td data-label="Aturan">Tenggat lebih pendek</td><td data-label="Implementasi">Tenggat efektif = <code>0.75 &times; Waktu Normal</code> (-25%).</td></tr>
+                <tr><td data-label="Simbol"><strong>D</strong></td><td data-label="Digit"><code>2</code></td><td data-label="Modulo"><code>2 mod 2</code></td><td class="num" data-label="Hasil"><strong>0</strong></td><td data-label="Aturan">Urut Skor Keputusan</td><td data-label="Implementasi">Daftar evaluasi diurutkan descending berdasarkan skor.</td></tr>
+                <tr><td data-label="Simbol"><strong>E</strong></td><td data-label="Digit"><code>0</code></td><td data-label="Modulo"><code>0 mod 2</code></td><td class="num" data-label="Hasil"><strong>0</strong></td><td data-label="Aturan">Sidebar kiri</td><td data-label="Implementasi">Navigasi utama berada di sisi kiri layout DIV.</td></tr>
+                <tr><td data-label="Simbol"><strong>Seed</strong></td><td data-label="Digit"><code>72</code></td><td data-label="Modulo"><code>72 &times; 100</code></td><td class="num" data-label="Hasil"><strong>+Rp 7.200</strong></td><td data-label="Aturan">Seed dataset</td><td data-label="Implementasi">ID mulai <code>MN-072</code> &amp; Harga Dasar = Ref + <code>Rp 7.200</code>.</td></tr>
               </tbody>
             </table>
           </div>

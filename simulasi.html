@@ -11,23 +11,28 @@
 <body>
   <div id="app-wrapper">
     <aside id="sidebar-left">
-      <div class="brand-box">
-        <div class="brand-mark">RD72</div>
-        <div>
-          <div class="brand-title">RestoDecide 72</div>
-          <div class="brand-sub">Soal Undian 07</div>
+      <div class="sidebar-head">
+        <div class="brand-box">
+          <div class="brand-mark">RD72</div>
+          <div>
+            <div class="brand-title">RestoDecide 72</div>
+            <div class="brand-sub">Soal Undian 07</div>
+          </div>
         </div>
+        <button type="button" id="btn-nav-toggle" class="btn nav-toggle" popovertarget="nav-menu" popovertargetaction="toggle" aria-controls="nav-menu" aria-expanded="false">Menu</button>
       </div>
 
-      <ul class="nav-list">
-        <li><a href="index.html" class="nav-link">Beranda</a></li>
-        <li><a href="profil.html" class="nav-link">Profil &amp; Tentang Proyek</a></li>
-        <li><a href="katalog.html" class="nav-link">Data &amp; Katalog Menu</a></li>
-        <li><a href="multimedia.html" class="nav-link">Multimedia Lokal</a></li>
-        <li><a href="simulasi.html" class="nav-link" aria-current="page">Form Simulasi</a></li>
-        <li><a href="evaluasi.html" class="nav-link">Hasil &amp; Evaluasi</a></li>
-        <li><a href="frameset-demo.html" class="nav-link" target="_blank">Demo Frame (Legacy)</a></li>
-      </ul>
+      <nav class="nav-menu-wrap" aria-label="Utama">
+        <ul id="nav-menu" class="nav-list">
+          <li><a href="index.html" class="nav-link">Beranda</a></li>
+          <li><a href="profil.html" class="nav-link">Profil &amp; Tentang Proyek</a></li>
+          <li><a href="katalog.html" class="nav-link">Data &amp; Katalog Menu</a></li>
+          <li><a href="multimedia.html" class="nav-link">Multimedia Lokal</a></li>
+          <li><a href="simulasi.html" class="nav-link" aria-current="page">Form Simulasi</a></li>
+          <li><a href="evaluasi.html" class="nav-link">Hasil &amp; Evaluasi</a></li>
+          <li><a href="frameset-demo.html" class="nav-link" target="_blank">Demo Frame (Legacy)</a></li>
+        </ul>
+      </nav>
 
       <div class="sidebar-meta">
         <strong>Hadi Sulaiman</strong>
@@ -48,7 +53,7 @@
             <button type="button" class="btn btn-accent" data-preset="normal">1. Keadaan Normal</button>
             <button type="button" class="btn btn-primary" data-preset="konflik">2. Konflik</button>
             <button type="button" class="btn" data-preset="invalid">3. Input Tidak Valid</button>
-            <a href="evaluasi.html" class="btn" style="margin-left: auto;">Buka Evaluasi Lengkap</a>
+            <a href="evaluasi.html" class="btn btn-end">Buka Evaluasi Lengkap</a>
           </div>
         </section>
 
@@ -75,7 +80,7 @@
               <span class="meta-note">Centang menu &amp; isi porsi</span>
             </div>
             <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel pilihan menu dan porsi">
-              <table>
+              <table class="table-menu-sim">
                 <thead>
                   <tr>
                     <th>Pilih</th>
@@ -133,7 +138,7 @@
             <div class="btn-row">
               <button type="submit" class="btn btn-accent">Hitung Simulasi</button>
               <button type="reset" class="btn">Reset ke Normal</button>
-              <a href="evaluasi.html" class="btn btn-primary" style="margin-left: auto;">Buka Evaluasi</a>
+              <a href="evaluasi.html" class="btn btn-primary btn-end">Buka Evaluasi</a>
             </div>
           </section>
         </form>
