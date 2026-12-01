@@ -47,10 +47,10 @@
 
       <main id="main-content">
         <section class="page-intro">
-          <h1>Hasil &amp; Evaluasi Keputusan</h1>
-          <p>Diagnosis konflik aturan, daftar item tak terpenuhi, pemakaian 4 bahan, urutan skor keputusan, serta perbandingan 2 alternatif solusi.</p>
+          <h1>Hasil &amp; Evaluasi Keputusan &mdash; Dapur Nusantara 72</h1>
+          <p>Respon sistem lengkap: kapasitas kursi, pemakaian &amp; sisa 4 bahan baku, anggaran vs untung/rugi bersih, urutan skor keputusan (<code>D mod 2 = 0</code>), serta 2 alternatif solusi.</p>
           <div class="btn-row" style="margin-top: 6px;">
-            <button type="button" class="btn btn-accent" data-eval-preset="konflik">2. Konflik</button>
+            <button type="button" class="btn btn-accent" data-eval-preset="konflik">2. Penuh &amp; Konflik</button>
             <button type="button" class="btn" data-eval-preset="normal">1. Normal</button>
             <button type="button" class="btn" data-eval-preset="invalid">3. Tidak Valid</button>
             <button type="button" id="btn-reset-evaluasi" class="btn btn-primary btn-end">Reset Default</button>
@@ -59,13 +59,14 @@
 
         <section class="soft-box">
           <div class="section-head">
-            <h2>Uji Cepat Dosen (Ubah 1 Input)</h2>
-            <span class="meta-note">Hitung ulang real-time</span>
+            <h2>Uji Cepat Dosen (Ubah Input Real-Time)</h2>
+            <span class="meta-note">Otomatis hitung ulang kapasitas, stok &amp; laba/rugi</span>
           </div>
-          <div class="grid-4">
-            <div class="field-group"><label for="uji-dosen-pengunjung">Pengunjung:</label><input type="number" id="uji-dosen-pengunjung" value="80" /></div>
-            <div class="field-group"><label for="uji-dosen-anggaran">Anggaran (Rp):</label><input type="number" id="uji-dosen-anggaran" value="2500000" step="50000" /></div>
-            <div class="field-group"><label for="uji-dosen-waktu">Waktu Normal:</label><input type="number" id="uji-dosen-waktu" value="60" /></div>
+          <div class="grid-5">
+            <div class="field-group"><label for="uji-dosen-pengunjung">Request Pengunjung:</label><input type="number" id="uji-dosen-pengunjung" value="80" /></div>
+            <div class="field-group"><label for="uji-dosen-kapasitas">Kapasitas (Kursi):</label><input type="number" id="uji-dosen-kapasitas" value="90" step="5" /></div>
+            <div class="field-group"><label for="uji-dosen-anggaran">Anggaran Modal (Rp):</label><input type="number" id="uji-dosen-anggaran" value="2500000" step="50000" /></div>
+            <div class="field-group"><label for="uji-dosen-waktu">Waktu Normal (Mnt):</label><input type="number" id="uji-dosen-waktu" value="60" /></div>
             <div class="field-group"><label for="uji-dosen-sapi">Stok Daging Sapi:</label><input type="number" id="uji-dosen-sapi" value="40" step="5" /></div>
           </div>
           <div><button type="button" id="btn-terapkan-uji-dosen" class="btn btn-primary">Terapkan Input Dosen</button></div>

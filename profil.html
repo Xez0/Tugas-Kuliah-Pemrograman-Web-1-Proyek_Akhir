@@ -48,28 +48,29 @@
       <main id="main-content">
         <section class="page-intro">
           <h1>Profil &amp; Tentang Proyek</h1>
-          <p>Identitas mahasiswa, penjabaran digit NIM <code>241011402572</code> (<code>02572</code>), seed harga <code>72</code>, dan urutan prioritas aturan.</p>
+          <p>Identitas mahasiswa, profil restoran nyata (<strong>Dapur Nusantara 72</strong>), penjabaran 5 digit terakhir NIM <code>241011402572</code> (<code>02572</code>), seed <code>72</code>, dan urutan 5 aturan prioritas.</p>
         </section>
 
         <section class="grid-2 section-block">
           <div>
-            <h2 style="margin-bottom: 10px;">Data Mahasiswa</h2>
+            <h2 style="margin-bottom: 10px;">Data Mahasiswa &amp; Objek Restoran</h2>
             <dl class="dl-grid">
               <div class="dl-item"><dt>Nama</dt><dd><strong>Hadi Sulaiman</strong></dd></div>
               <div class="dl-item"><dt>NIM</dt><dd><code>241011402572</code></dd></div>
               <div class="dl-item"><dt>Kelas</dt><dd>05TPLM003 &bull; Reguler B</dd></div>
-              <div class="dl-item"><dt>Mata Kuliah</dt><dd>Pemrograman Web 1 (Soal 07)</dd></div>
+              <div class="dl-item"><dt>Objek Restoran</dt><dd><strong>Dapur Nusantara 72</strong> (Restoran Keluarga &amp; Katering Harian, Kapasitas 90 kursi/sesi)</dd></div>
               <div class="dl-item"><dt>Kampus</dt><dd><a href="https://unpam.ac.id" target="_blank" rel="noopener noreferrer">Universitas Pamulang</a></dd></div>
               <div class="dl-item"><dt>Email</dt><dd><a href="mailto:241011402572@mahasiswa.unpam.ac.id">241011402572@mahasiswa.unpam.ac.id</a></dd></div>
             </dl>
           </div>
           <div>
-            <h2 style="margin-bottom: 10px;">Ketentuan Soal 07</h2>
+            <h2 style="margin-bottom: 10px;">Ketentuan Soal 07 &amp; Kasus Nyata</h2>
             <ul class="styled-list">
-              <li>Dataset minimal 10 menu (<code>MN-072</code> s.d. <code>MN-081</code>) &amp; 4 bahan baku porsi.</li>
-              <li>Tenggat efektif dipotong 25% serta penanganan 1 pesanan berubah mendadak.</li>
-              <li>Menampilkan item gagal, alasan keputusan, dan <mark>2 alternatif solusi</mark>.</li>
-              <li>Arsip asli: <a href="soal-undian-07.jpg" target="_blank">soal-undian-07.jpg</a>.</li>
+              <li>Dataset 10 menu masakan Nusantara (<code>MN-072</code> s.d. <code>MN-081</code>) &amp; 4 bahan baku gudang.</li>
+              <li><strong>Kapasitas Restoran:</strong> 90 kursi/sesi. Jika pengunjung baru melebihi 90, sistem mendeteksi restoran penuh &amp; memberi solusi <em>Takeaway</em>/Kloter 2.</li>
+              <li><strong>Modal, Omzet &amp; Untung/Rugi:</strong> Modal = Harga Ref + <code>Rp 7.200</code> (Seed 72) dibandingkan dengan Harga Jual.</li>
+              <li>Tenggat efektif -25% (<code>C mod 3 = 2</code>), gangguan mendadak (<code>A mod 3 = 2</code>), serta <mark>2 alternatif solusi</mark>.</li>
+              <li>Arsip soal: <a href="soal-undian-07.jpg" target="_blank">soal-undian-07.jpg</a>.</li>
             </ul>
             <blockquote><em>"Tunjukkan alasan keputusan dan alternatif ketika solusi utama tidak dapat dilakukan."</em></blockquote>
           </div>
@@ -99,16 +100,17 @@
 
         <section class="section-block" id="aturan-eksplisit">
           <div class="section-head">
-            <h2>Urutan Prioritas Aturan &amp; Rumus Skor</h2>
-            <span class="meta-note">Prioritas 1 s.d. 4</span>
+            <h2>Urutan Prioritas 5 Aturan &amp; Rumus Skor</h2>
+            <span class="meta-note">Prioritas 1 s.d. 5</span>
           </div>
           <ol class="styled-list">
-            <li><strong>Prioritas 1 &mdash; Waktu &amp; Tenggat:</strong> Durasi dapur harus &le; <code>0.75 &times; Waktu Normal</code>.</li>
-            <li><strong>Prioritas 2 &mdash; Stok 4 Bahan &amp; Gangguan:</strong> Pemakaian bahan tidak melebihi stok gudang.</li>
-            <li><strong>Prioritas 3 &mdash; Batas Anggaran:</strong> Total biaya tidak melebihi anggaran yang ditetapkan.</li>
-            <li><strong>Prioritas 4 &mdash; Kuota Pengunjung:</strong> Total porsi memenuhi jumlah pengunjung.</li>
+            <li><strong>Prioritas 1 &mdash; Waktu &amp; Tenggat Pendek (C mod 3 = 2):</strong> Durasi dapur harus &le; <code>0.75 &times; Waktu Normal</code>.</li>
+            <li><strong>Prioritas 2 &mdash; Kapasitas Kursi Restoran (90 Kursi):</strong> Pengunjung duduk &le; kapasitas kursi; kelebihan diarahkan ke <em>Takeaway</em>/Kloter 2.</li>
+            <li><strong>Prioritas 3 &mdash; Stok 4 Bahan &amp; Gangguan (A mod 3 = 2):</strong> Pemakaian bahan &le; stok tersedia setelah 1 pesanan batal/dijadwal ulang.</li>
+            <li><strong>Prioritas 4 &mdash; Batas Anggaran Modal &amp; Laba:</strong> Total modal HPP &le; pagu anggaran, dengan Omzet Layak &minus; Modal = Untung/Rugi bersih.</li>
+            <li><strong>Prioritas 5 &mdash; Pemenuhan Request Pesanan:</strong> Porsi aktif memenuhi seluruh request pengunjung datang.</li>
           </ol>
-          <pre><code>Skor = 100 - WaktuMasak - round((HargaDasar - 22200) / 1000) [- 20 jika bahan kurang]</code></pre>
+          <pre><code>Skor = 100 - WaktuMasak - round((Modal - 22200) / 1000) [- 20 jika defisit bahan] [- 15 jika lewat tenggat C] [- 35 jika batal A]</code></pre>
         </section>
       </main>
 

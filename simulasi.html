@@ -47,11 +47,11 @@
 
       <main id="main-content">
         <section class="page-intro">
-          <h1>Form Simulasi Keputusan</h1>
-          <p>Pilih skenario cepat atau atur pengunjung, anggaran (+Rp 7.200 seed), stok bahan, dan porsi menu di bawah.</p>
+          <h1>Form Simulasi Keputusan &mdash; Dapur Nusantara 72</h1>
+          <p>Uji skenario nyata: atur kapasitas kursi (standar 90 kursi), jumlah pengunjung/request, anggaran modal (+Rp 7.200 seed), stok bahan, porsi menu, dan gangguan mendadak.</p>
           <div class="btn-row" style="margin-top: 6px;">
             <button type="button" class="btn btn-accent" data-preset="normal">1. Keadaan Normal</button>
-            <button type="button" class="btn btn-primary" data-preset="konflik">2. Konflik</button>
+            <button type="button" class="btn btn-primary" data-preset="konflik">2. Penuh &amp; Konflik</button>
             <button type="button" class="btn" data-preset="invalid">3. Input Tidak Valid</button>
             <a href="evaluasi.html" class="btn btn-end">Buka Evaluasi Lengkap</a>
           </div>
@@ -62,40 +62,24 @@
         <form id="form-simulasi-restoran" style="display: flex; flex-direction: column; gap: 20px;">
           <section class="section-block">
             <div class="section-head">
-              <h2>Parameter &amp; Stok Bahan</h2>
+              <h2>Parameter Restoran &amp; Stok 4 Bahan</h2>
               <span class="meta-note">C mod 3 = 2 (-25% Tenggat)</span>
             </div>
-            <div class="grid-4">
+            <div class="grid-5">
               <div class="field-group"><label for="input-nama-skenario">Nama Skenario:</label><input type="text" id="input-nama-skenario" value="Simulasi Dapur" required /></div>
-              <div class="field-group"><label for="input-pengunjung">Pengunjung (Porsi):</label><input type="number" id="input-pengunjung" value="80" min="-50" max="500" required /></div>
-              <div class="field-group"><label for="input-anggaran">Anggaran (Rp):</label><input type="number" id="input-anggaran" value="2500000" step="10000" required /></div>
+              <div class="field-group"><label for="input-kapasitas">Kapasitas (Kursi):</label><input type="number" id="input-kapasitas" value="90" min="0" max="500" required /></div>
+              <div class="field-group"><label for="input-pengunjung">Request (Pengunjung):</label><input type="number" id="input-pengunjung" value="80" min="-50" max="500" required /></div>
+              <div class="field-group"><label for="input-anggaran">Anggaran Modal (Rp):</label><input type="number" id="input-anggaran" value="2500000" step="10000" required /></div>
               <div class="field-group"><label for="input-waktu-normal">Waktu Normal (Mnt):</label><input type="number" id="input-waktu-normal" value="60" min="5" max="300" required /></div>
             </div>
             <div class="grid-4" id="wadah-input-stok" style="margin-top: 6px;"></div>
           </section>
 
-          <section class="section-block">
+          <section class="soft-box" id="panel-gangguan">
             <div class="section-head">
-              <h2>Menu &amp; Target Porsi</h2>
-              <span class="meta-note">Centang menu &amp; isi porsi</span>
+              <h2>Perubahan Mendadak Pesanan (Aturan NIM A mod 3 = 2)</h2>
+              <span class="meta-note">1 menu batal atau jadwal ulang</span>
             </div>
-            <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel pilihan menu dan porsi">
-              <table class="table-menu-sim">
-                <thead>
-                  <tr>
-                    <th>Pilih</th>
-                    <th>Menu Restoran &amp; Waktu</th>
-                    <th>Harga (+7.200) &amp; Resep</th>
-                    <th class="num">Porsi</th>
-                  </tr>
-                </thead>
-                <tbody id="wadah-pilihan-menu"></tbody>
-              </table>
-            </div>
-          </section>
-
-          <details class="soft-box" id="panel-gangguan">
-            <summary>Pengaturan Gangguan Mendadak (A mod 3 = 2)</summary>
             <div class="grid-2">
               <div class="field-group">
                 <label>Tindakan Perubahan Mendadak:</label>
@@ -109,7 +93,27 @@
                 <select id="input-menu-terdampak"></select>
               </div>
             </div>
-          </details>
+          </section>
+
+          <section class="section-block">
+            <div class="section-head">
+              <h2>Menu &amp; Target Porsi Request</h2>
+              <span class="meta-note">Centang menu &amp; isi porsi</span>
+            </div>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel pilihan menu dan porsi">
+              <table class="table-menu-sim">
+                <thead>
+                  <tr>
+                    <th>Pilih</th>
+                    <th>Menu Restoran &amp; Waktu</th>
+                    <th>Modal (+7.200) / Jual &amp; Resep</th>
+                    <th class="num">Request Porsi</th>
+                  </tr>
+                </thead>
+                <tbody id="wadah-pilihan-menu"></tbody>
+              </table>
+            </div>
+          </section>
 
           <details class="soft-box" id="panel-kelola-resep">
             <summary>Ubah Resep Menu / Tambah Resep Baru</summary>
