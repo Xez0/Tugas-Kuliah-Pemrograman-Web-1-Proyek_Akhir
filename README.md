@@ -38,12 +38,12 @@ Saat konflik / restoran penuh, sistem membangkitkan 2 alternatif:
 ---
 
 ## 4. Tiga Keadaan Pengujian Wajib
-1. **Skenario 1 - Normal:** `80` pengunjung (`<= 90 kursi`, sisa 10), pagu modal `Rp 2.500.000`, waktu `60 mnt` (tenggat `45 mnt`), total stok `250` (terpakai `175`, sisa `75`) -> `80/80` porsi, modal `Rp 2.041.000`, omzet `Rp 2.695.000`, **Untung `+Rp 654.000`**.
-2. **Skenario 2 - Penuh & Konflik:** `105` pengunjung (`> 90 kursi` = penuh `+15`), pagu `Rp 2.550.000`, waktu `40 mnt` (tenggat `30 mnt`), stok sapi kritis `10`, Rawon (`MN-076`) dibatalkan mendadak -> `5` aturan dilanggar, defisit sapi `-40`, rugi **`-Rp 808.000`** (omzet hilang `Rp 2.315.000`), `3` item gagal; **Alt 1** (`18 mnt`, modal `Rp 2.522.000`, untung `+Rp 819.000`, `90 Dine-In + 15 Takeaway`) dan **Alt 2** (`20 mnt`, modal `Rp 2.484.000`, untung `+Rp 819.000`, `105/105` porsi).
-3. **Skenario 3 - Input Tidak Valid:** Kapasitas `0`, pengunjung `-20`, anggaran `Rp 10.000` (`< Rp 22.200`), waktu `10 mnt`, stok sapi `-5` -> ditolak disertai `5` penyebab dan `5` rekomendasi perbaikan.
+1. **Skenario 1 - Normal:** `80` pengunjung (`<= 90 kursi`, sisa 10), promo `0%`, pagu modal `Rp 2.500.000`, waktu `60 mnt` (tenggat `45 mnt`), total stok `250` (terpakai `175`, sisa `75`) -> `80/80` porsi, **Best Seller `MN-077` (20p)**, modal `Rp 2.041.000`, pendapatan `Rp 2.695.000`, **Profit Bersih `+Rp 654.000`**.
+2. **Skenario 2 - Penuh & Konflik:** `105` pengunjung (`> 90 kursi` = penuh `+15`), promo `10%`, pagu `Rp 2.550.000`, waktu `40 mnt` (tenggat `30 mnt`), stok sapi kritis `10`, Rawon (`MN-076`) dibatalkan mendadak -> `5` aturan prioritas dilanggar, defisit sapi `-40`, pendapatan bersih layak `Rp 1.606.500` (modal layak `Rp 1.356.000`, **Profit Layak `+Rp 250.500`**, namun **Rugi Gagal Jual `Rp 2.083.500`** karena `3` item gagal); **Alt 1** (`18 mnt`, pendapatan `Rp 3.006.900`, profit `+Rp 484.900`, `90 Dine-In + 15 Takeaway`) dan **Alt 2** (`20 mnt`, pendapatan `Rp 2.972.700`, profit `+Rp 488.700`, `105/105` porsi).
+3. **Skenario 3 - Input Tidak Valid:** Kapasitas `0`, pengunjung `-20`, promo `80%` (`> 50%`), anggaran `Rp 10.000` (`< Rp 22.200`), waktu `10 mnt`, stok sapi `-5` -> ditolak disertai `6` penyebab dan `6` rekomendasi perbaikan.
 
 ---
 
 ## 5. Kompetensi Wajib M1 s.d. M17 & Pengujian
 - **M1–M17 Lengkap:** HTML semantik, 6 foto lokal + poster WebM + audio WAV + iframe (`frame-content.html`), legacy frameset (`frameset-demo.html`), form lengkap + editor resep kustom, CSS eksternal responsif laptop/tablet/mobile (`@container`, `popover="auto"`, `clamp()`), layout DIV 5 bagian, serta JS modular (`dataset.js`, `engine.js`, `app.js`).
-- **Uji Otomatis & Penyesuaian Parameter:** Jalankan `node tests/e2e-suite.mjs`, atau buka `evaluasi.html` lalu ubah input di **Penyesuaian Parameter Cepat** (Pengunjung, Kapasitas, Anggaran, Waktu, Stok Sapi) untuk melihat respon real-time.
+- **Uji Otomatis & Penyesuaian Parameter:** Jalankan `node tests/e2e-suite.mjs`, atau buka `evaluasi.html` lalu ubah input di **Penyesuaian Parameter Cepat** (Pengunjung, Kapasitas, Promo %, Anggaran, Waktu, Stok Sapi) untuk melihat respon real-time.

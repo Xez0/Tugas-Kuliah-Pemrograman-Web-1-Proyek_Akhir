@@ -168,21 +168,23 @@ async function runE2ESuite() {
       hasGangguanPanel: document.getElementById('panel-gangguan')?.tagName === 'SECTION',
       hasResepDetails: document.getElementById('panel-kelola-resep')?.tagName === 'DETAILS',
       hasKapasitasInput: !!document.getElementById('input-kapasitas'),
+      hasPromoInput: !!document.getElementById('input-promo'),
       menuCols: document.getElementById('wadah-pilihan-menu')?.closest('table')?.querySelectorAll('thead th').length || 0,
       hasPresetSelect: !!document.getElementById('select-preset-skenario')
     }));
-    assert('Simulasi lengkap (panel A mod 3 terbuka, input kapasitas, <details> resep, 4 kolom menu, tanpa dropdown preset ganda)',
-      simUi.hasGangguanPanel && simUi.hasResepDetails && simUi.hasKapasitasInput && simUi.menuCols === 4 && !simUi.hasPresetSelect, JSON.stringify(simUi));
+    assert('Simulasi lengkap (panel A mod 3 terbuka, kapasitas, promo %, <details> resep, 4 kolom menu, tanpa dropdown preset ganda)',
+      simUi.hasGangguanPanel && simUi.hasResepDetails && simUi.hasKapasitasInput && simUi.hasPromoInput && simUi.menuCols === 4 && !simUi.hasPresetSelect, JSON.stringify(simUi));
     await page.eval(() => document.querySelector('button[data-preset="normal"]')?.click());
     await sleep(300);
     const s1Txt = await page.eval(() => document.getElementById('ringkasan-hasil-simulasi')?.textContent || '');
-    assert('Skenario 1 Normal berstatus Optimal + Untung +Rp 654.000', s1Txt.includes('Optimal') && s1Txt.includes('654.000'), s1Txt);
+    assert('Skenario 1 Normal berstatus Optimal + Pendapatan Rp 2.695.000 + Profit +Rp 654.000',
+      s1Txt.includes('Optimal') && s1Txt.includes('2.695.000') && s1Txt.includes('654.000'), s1Txt);
 
     await page.goto(`${baseUrl}/evaluasi.html`, { settleMs: 500 });
     await page.screenshot({ path: join(buktiDir, 'bukti-1-skenario-normal.png'), format: 'png', fullPage: true });
     const eval1 = await page.eval(() => document.getElementById('evaluasi-konten-dinamis')?.textContent || '');
-    assert('Evaluasi Skenario 1 menampilkan Optimal, 80/90 kursi, Untung +Rp 654.000 & total stok 250/175/Sisa 75',
-      eval1.includes('Optimal') && eval1.includes('80/90') && eval1.includes('654.000') && eval1.includes('250 porsi') && eval1.includes('175 porsi') && eval1.includes('Sisa 75 porsi'));
+    assert('Evaluasi Skenario 1 menampilkan Optimal, 80/90 kursi, Best Seller MN-077, Profit +Rp 654.000 & total stok 250/175/Sisa 75',
+      eval1.includes('Optimal') && eval1.includes('80/90') && eval1.includes('MN-077') && eval1.includes('654.000') && eval1.includes('250 porsi') && eval1.includes('175 porsi') && eval1.includes('Sisa 75 porsi'));
 
     await page.goto(`${baseUrl}/simulasi.html`, { settleMs: 500 });
     await page.eval(() => {
@@ -209,11 +211,11 @@ async function runE2ESuite() {
       stokRows: document.querySelectorAll('#evaluasi-konten-dinamis table')[0]?.querySelectorAll('tbody tr').length || 0,
       hasProgress: document.querySelectorAll('#evaluasi-konten-dinamis progress').length > 0
     }));
-    assert('Skenario 2 menampilkan Penuh (+15), Mod A/C, Defisit -40, Rugi -Rp 808.000, & Item Gagal MN-074/076/080',
-      s2.txt.includes('A mod 3 = 2') && s2.txt.includes('C mod 3 = 2') && s2.txt.includes('Penuh (+15') && s2.txt.includes('-40') && s2.txt.includes('808.000') && s2.txt.includes('MN-074') && s2.txt.includes('MN-076') && s2.txt.includes('MN-080') && s2.stokRows === 4 && !s2.hasProgress,
+    assert('Skenario 2 menampilkan Penuh (+15), Promo 10%, Mod A/C, Defisit -40, Pendapatan 1.606.500, Profit +250.500, Rugi Gagal 2.083.500 & Item Gagal MN-074/076/080',
+      s2.txt.includes('A mod 3 = 2') && s2.txt.includes('C mod 3 = 2') && s2.txt.includes('Penuh (+15') && s2.txt.includes('promo 10%') && s2.txt.includes('-40') && s2.txt.includes('1.606.500') && s2.txt.includes('250.500') && s2.txt.includes('2.083.500') && s2.txt.includes('MN-074') && s2.txt.includes('MN-076') && s2.txt.includes('MN-080') && s2.stokRows === 4 && !s2.hasProgress,
       JSON.stringify({ stokRows: s2.stokRows, hasProgress: s2.hasProgress }));
-    assert('Skenario 2 menampilkan Alt 1 (18 mnt, Takeaway 15p) & Alt 2 (Rp 2.484.000, +Rp 819.000) menuntaskan 105 / 105 porsi',
-      s2.alt.includes('Alternatif 1') && s2.alt.includes('18 mnt') && s2.alt.includes('Takeaway 15p') && s2.alt.includes('2.484.000') && s2.alt.includes('819.000') && s2.alt.includes('105 / 105 porsi'));
+    assert('Skenario 2 menampilkan Alt 1 (18 mnt, Takeaway 15p, +484.900) & Alt 2 (Omzet 2.972.700, +488.700) menuntaskan 105 / 105 porsi',
+      s2.alt.includes('Alternatif 1') && s2.alt.includes('18 mnt') && s2.alt.includes('Takeaway 15p') && s2.alt.includes('484.900') && s2.alt.includes('2.972.700') && s2.alt.includes('488.700') && s2.alt.includes('105 / 105 porsi'));
     await page.screenshot({ path: join(buktiDir, 'bukti-2-skenario-konflik.png'), format: 'png', fullPage: true });
 
     await page.goto(`${baseUrl}/simulasi.html`, { settleMs: 500 });
@@ -243,6 +245,16 @@ async function runE2ESuite() {
     await sleep(250);
     const ujiPenuh = await page.eval(() => (document.getElementById('evaluasi-konten-dinamis')?.textContent || '').includes('Penuh (+15'));
     assert('Panel Parameter turunkan kapasitas ke 60 langsung mendeteksi Restoran Penuh (+15)', ujiPenuh);
+
+    await typeInput('#param-kapasitas', '90');
+    await typeInput('#param-promo', '40');
+    await page.eval(() => document.getElementById('btn-terapkan-parameter')?.click());
+    await sleep(250);
+    const ujiPromo = await page.eval(() => {
+      const t = document.getElementById('evaluasi-konten-dinamis')?.textContent || '';
+      return t.includes('Promo Menggerus Modal') && t.includes('Rugi Jual');
+    });
+    assert('Panel Parameter atur promo 40% langsung memicu deteksi Rugi Jual promo menggerus modal', ujiPromo);
 
     for (const lp of [
       { name: 'laptop1366', w: 1366, h: 768 },
