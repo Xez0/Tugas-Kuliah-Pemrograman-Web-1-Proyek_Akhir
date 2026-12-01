@@ -19,11 +19,11 @@
         </div>
       </div>
 
-      <div class="nav-group-title">Navigasi Utama</div>
+      <div class="nav-group-title">Navigasi</div>
       <ul class="nav-list">
         <li><a href="index.html" class="nav-link">Beranda</a></li>
-        <li><a href="profil.html" class="nav-link">Profil &amp; Aturan NIM</a></li>
-        <li><a href="katalog.html" class="nav-link">Data / Katalog Menu</a></li>
+        <li><a href="profil.html" class="nav-link">Profil &amp; Tentang Proyek</a></li>
+        <li><a href="katalog.html" class="nav-link">Data &amp; Katalog Menu</a></li>
         <li><a href="multimedia.html" class="nav-link">Multimedia Lokal</a></li>
         <li><a href="simulasi.html" class="nav-link">Form Simulasi</a></li>
         <li><a href="evaluasi.html" class="nav-link" aria-current="page">Hasil &amp; Evaluasi</a></li>
@@ -33,63 +33,56 @@
       <div class="sidebar-meta">
         <strong>Hadi Sulaiman</strong>
         <div>NIM: <code>241011402572</code></div>
-        <div>Kelas: 05TPLM003 &bull; Seed +Rp 7.200</div>
+        <div>05TPLM003 &bull; Seed +Rp 7.200</div>
       </div>
     </aside>
 
     <div id="right-column">
       <header id="header">
         <div>Hasil Evaluasi, 2 Alternatif &amp; Uji Dosen &bull; <strong>Modul M16 &amp; M17</strong></div>
-        <a href="simulasi.html" class="btn btn-accent">Ubah Parameter Form</a>
+        <a href="simulasi.html" class="btn btn-accent">Ubah di Form Simulasi</a>
       </header>
 
       <main id="main-content">
         <div class="title-row">
           <div>
-            <h1>Hasil &amp; Evaluasi Keputusan Restoran</h1>
+            <h1>Hasil &amp; Evaluasi Keputusan</h1>
             <p class="title-sub">
-              Evaluasi kombinasi menu, item tak terpenuhi, urutan prioritas aturan, pemakaian 7 bahan, serta perbandingan 2 alternatif solusi.
+              Ringkasan konflik 4 aturan prioritas, item tak terpenuhi, pemakaian 4 bahan, urutan skor, serta 2 alternatif solusi.
             </p>
           </div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <a href="simulasi.html" class="btn">Kembali ke Form</a>
-            <button type="button" id="btn-reset-evaluasi" class="btn btn-primary">Reset ke Konflik Default</button>
+            <button type="button" id="btn-reset-evaluasi" class="btn btn-primary">Reset ke Konflik</button>
           </div>
         </div>
 
-        <section class="panel">
-          <div class="panel-head">
-            <h2>Pilih Skenario Pengujian</h2>
-            <span class="meta-note">Tiga Keadaan Wajib</span>
-          </div>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button type="button" class="btn btn-accent" data-eval-preset="konflik">Skenario 2: Konflik Stok &amp; Waktu</button>
-            <button type="button" class="btn" data-eval-preset="normal">Skenario 1: Normal (Optimal)</button>
-            <button type="button" class="btn" data-eval-preset="invalid">Skenario 3: Input Tidak Valid</button>
-          </div>
+        <section style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-accent" data-eval-preset="konflik">Skenario 2: Konflik</button>
+          <button type="button" class="btn" data-eval-preset="normal">Skenario 1: Normal</button>
+          <button type="button" class="btn" data-eval-preset="invalid">Skenario 3: Tidak Valid</button>
         </section>
 
         <section class="panel-raised">
-          <div class="panel-head">
+          <div class="section-head">
             <h2>Panel Uji Konsistensi Dosen (Ubah 1 Input Langsung)</h2>
-            <span class="meta-note">Presentasi Demo Langsung</span>
+            <span class="meta-note">Hitung Ulang Otomatis</span>
           </div>
           <div class="form-grid">
             <div class="field-group col-3">
-              <label for="uji-dosen-pengunjung">Target Pengunjung:</label>
-              <input type="number" id="uji-dosen-pengunjung" value="135" />
+              <label for="uji-dosen-pengunjung">Pengunjung (Porsi):</label>
+              <input type="number" id="uji-dosen-pengunjung" value="80" />
             </div>
             <div class="field-group col-3">
-              <label for="uji-dosen-anggaran">Batas Anggaran (Rp):</label>
-              <input type="number" id="uji-dosen-anggaran" value="3450000" step="50000" />
+              <label for="uji-dosen-anggaran">Anggaran (Rp):</label>
+              <input type="number" id="uji-dosen-anggaran" value="2500000" step="50000" />
             </div>
             <div class="field-group col-3">
               <label for="uji-dosen-waktu">Waktu Normal (Mnt):</label>
               <input type="number" id="uji-dosen-waktu" value="60" />
             </div>
             <div class="field-group col-3">
-              <label for="uji-dosen-sapi">Stok Daging Sapi (g):</label>
-              <input type="number" id="uji-dosen-sapi" value="2800" step="100" />
+              <label for="uji-dosen-sapi">Stok Daging Sapi:</label>
+              <input type="number" id="uji-dosen-sapi" value="40" step="5" />
             </div>
           </div>
           <div>
@@ -97,20 +90,20 @@
           </div>
         </section>
 
-        <div id="evaluasi-konten-dinamis" style="display: flex; flex-direction: column; gap: var(--gap);"></div>
+        <div id="evaluasi-konten-dinamis" style="display: flex; flex-direction: column; gap: 22px;"></div>
 
-        <section class="panel">
-          <div class="panel-head">
-            <h2>Ringkasan Tiga Bukti Pengujian</h2>
+        <section class="section-block">
+          <div class="section-head">
+            <h2>Ringkasan Tiga Keadaan Pengujian</h2>
             <span class="meta-note">Normal, Konflik &amp; Tidak Valid</span>
           </div>
-          <div class="table-wrap" tabindex="0" role="region" aria-label="Dokumentasi tiga bukti skenario pengujian">
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Ringkasan tiga keadaan pengujian">
             <table>
               <thead>
                 <tr>
                   <th>Skenario</th>
-                  <th>Kondisi Masukan</th>
-                  <th>Hasil Solusi Utama</th>
+                  <th>Input</th>
+                  <th>Hasil Utama</th>
                   <th>Tindakan &amp; Alternatif</th>
                   <th>Status</th>
                 </tr>
@@ -118,23 +111,23 @@
               <tbody>
                 <tr>
                   <td><strong>1. Normal</strong></td>
-                  <td>80 pengunjung, anggaran Rp 2.800.000, waktu normal 95 mnt (tenggat 71.3 mnt), Ayam Bakar dijadwal ulang.</td>
-                  <td>100% porsi terpenuhi (80/80), waktu 34.6 mnt &le; 71.3 mnt, surplus Rp 674.000.</td>
-                  <td>Semua 4 aturan terpenuhi; urutan menu sesuai Skor Keputusan tertinggi.</td>
+                  <td>80 porsi, Rp 2.500.000, waktu 60 mnt (tenggat 45 mnt), stok cukup.</td>
+                  <td>80 / 80 porsi terpenuhi, waktu 25 &le; 45 mnt, surplus Rp 459.000.</td>
+                  <td>Semua 4 aturan terpenuhi; urut Skor Keputusan descending.</td>
                   <td><span class="status-pill pill-pos">Lolos</span></td>
                 </tr>
                 <tr>
                   <td><strong>2. Konflik</strong></td>
-                  <td>135 pengunjung, anggaran Rp 3.450.000, waktu normal 60 mnt (tenggat 45 mnt), stok sapi 2.800g, Rawon dibatalkan.</td>
-                  <td>Konflik: defisit sapi -4.850g, waktu 90 mnt (&gt;45 mnt), biaya Rp 3.463.000, 115/135 porsi.</td>
-                  <td>4 item terkendala; Alt 1 (39.2 mnt, 135/135 porsi, 0 defisit) &amp; Alt 2 (Rp 3.357.000, 135/135 porsi).</td>
+                  <td>100 porsi, Rp 2.450.000, waktu 40 mnt (tenggat 30 mnt), stok sapi 10, Rawon batal.</td>
+                  <td>4 aturan dilanggar: waktu 45 mnt, defisit sapi -40, biaya Rp 2.477.000, 85/100 porsi.</td>
+                  <td>Alt 1 (18 mnt, Rp 2.420.000, 100/100) &amp; Alt 2 (20 mnt, Rp 2.370.000, 100/100).</td>
                   <td><span class="status-pill pill-warn">Lolos</span></td>
                 </tr>
                 <tr>
                   <td><strong>3. Tidak Valid</strong></td>
-                  <td>Pengunjung -20, anggaran Rp 12.000 (&lt; Rp 22.200), stok sapi -500g.</td>
-                  <td>Kalkulasi dihentikan demi integritas validasi data.</td>
-                  <td>Menampilkan daftar penyebab per field &amp; rekomendasi perbaikan.</td>
+                  <td>Pengunjung -20, anggaran Rp 10.000, waktu 10 mnt, stok sapi -5.</td>
+                  <td>Kalkulasi ditolak pada tahap validasi input.</td>
+                  <td>Menampilkan 4 penyebab pelanggaran dan rekomendasi perbaikannya.</td>
                   <td><span class="status-pill pill-neg">Lolos</span></td>
                 </tr>
               </tbody>
