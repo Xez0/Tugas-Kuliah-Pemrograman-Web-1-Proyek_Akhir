@@ -44,6 +44,7 @@ function getKatalogAktif(input) {
       id: t.id || ("MN-0" + (82 + idx)),
       nama: String(t.nama || "Menu Kustom").trim(),
       kategori: "Kustom",
+      bestSeller: false,
       hargaReferensi: hargaRef,
       seedTambahan: IDENTITAS_PROYEK.tambahanHargaSeed,
       hargaDasar,
@@ -64,6 +65,7 @@ function validasiInputSimulasi(input) {
   const rekomendasi = [];
   const katalog = getKatalogAktif(input);
   const hargaMin = Math.min(...katalog.map((m) => m.hargaDasar));
+  const targetMin = Math.max(1, Number(input.jumlahPengunjung) || 1);
 
   if (!Number.isFinite(input.kapasitasKursi) || input.kapasitasKursi <= 0) {
     penyebab.push(`Kapasitas kursi restoran bernilai ${input.kapasitasKursi ?? 0} (harus > 0 kursi).`);
@@ -73,9 +75,14 @@ function validasiInputSimulasi(input) {
     penyebab.push(`Jumlah pengunjung/request bernilai ${input.jumlahPengunjung} (harus > 0).`);
     rekomendasi.push("Isi jumlah pengunjung minimal 1 orang (contoh: 80).");
   }
+  const promo = Number(input.promoPersen ?? 0);
+  if (!Number.isFinite(promo) || promo < 0 || promo > 50) {
+    penyebab.push(`Promo diskon bernilai ${promo}% (harus antara 0% s.d. 50%).`);
+    rekomendasi.push("Atur promo diskon antara 0% sampai maksimal 50% agar tidak merusak harga.");
+  }
   if (!Number.isFinite(input.batasAnggaran) || input.batasAnggaran < hargaMin) {
     penyebab.push(`Anggaran modal Rp ${Number(input.batasAnggaran || 0).toLocaleString("id-ID")} di bawah modal 1 porsi termurah (Rp ${hargaMin.toLocaleString("id-ID")}).`);
-    rekomendasi.push(`Naikkan anggaran modal minimal Rp ${(hargaMin * Math.max(1, input.jumlahPengunjung || 20)).toLocaleString("id-ID")}.`);
+    rekomendasi.push(`Naikkan anggaran modal minimal Rp ${(hargaMin * targetMin).toLocaleString("id-ID")}.`);
   }
   if (!Number.isFinite(input.waktuNormalMenit) || input.waktuNormalMenit < 20) {
     penyebab.push(`Waktu layanan normal (${input.waktuNormalMenit} menit) terlalu singkat (minimal 20 menit).`);
@@ -118,8 +125,10 @@ function hitungSkorKeputusanMenu(menu, bahanCukup = true, infoTambahan = {}) {
   const dibatalkan = !!infoTambahan.dibatalkan;
   const tenggatEfektif = infoTambahan.tenggatEfektifMenit;
   const lewatTenggat = Number.isFinite(tenggatEfektif) && menu.durasiMenuMenit > tenggatEfektif;
+  const hargaMinRef = Number(infoTambahan.hargaMinRef ?? Math.min(...KATALOG_MENU.map((m) => m.hargaDasar)));
+  const marginAktual = Number(infoTambahan.marginPorsiAktual ?? menu.marginPorsi);
 
-  let skor = 100 - menu.waktuMenit - Math.round((menu.hargaDasar - 22200) / 1000);
+  let skor = 100 - menu.waktuMenit - Math.round((menu.hargaDasar - hargaMinRef) / 1000);
   if (!bahanCukup) skor -= 20;
   if (lewatTenggat) skor -= 15;
   if (dibatalkan) skor -= 35;
@@ -131,30 +140,35 @@ function hitungSkorKeputusanMenu(menu, bahanCukup = true, infoTambahan = {}) {
   if (lewatTenggat) bagianAlasan.push(`Durasi ${menu.durasiMenuMenit} mnt lewat tenggat C mod 3 = 2 (${tenggatEfektif} mnt), skor dipotong -15.`);
 
   if (bagianAlasan.length === 0) {
+    const ketBest = menu.bestSeller ? " & Best Seller" : "";
+    const ketMargin = marginAktual >= 0
+      ? `profit +Rp ${marginAktual.toLocaleString("id-ID")}/porsi`
+      : `RUGI -Rp ${Math.abs(marginAktual).toLocaleString("id-ID")}/porsi akibat promo`;
     bagianAlasan.push(
       menu.waktuMenit <= 15
-        ? `Prioritas utama B mod 3 = 1: masak cepat (${menu.waktuMenit} mnt) & margin Rp ${menu.marginPorsi.toLocaleString("id-ID")}/porsi.`
+        ? `Prioritas B mod 3 = 1: cepat (${menu.waktuMenit} mnt)${ketBest}, ${ketMargin}.`
         : menu.waktuMenit <= 25
-        ? `Durasi sedang (${menu.waktuMenit} mnt), penyeimbang variasi menu.`
-        : `Durasi lambat (${menu.waktuMenit} mnt), rawan melewati tenggat pendek.`
+        ? `Durasi sedang (${menu.waktuMenit} mnt)${ketBest}, ${ketMargin}.`
+        : `Durasi lambat (${menu.waktuMenit} mnt)${ketBest}, rawan melewati tenggat.`
     );
   }
 
   return { skorKeputusan: skor, alasanUrutan: bagianAlasan.join(" ") };
 }
 
-// Fungsi 5: Evaluasi lengkap kombinasi menu, kapasitas kursi, stok 4 bahan, untung/rugi & 5 aturan
+// Fungsi 5: Evaluasi lengkap kombinasi menu, promo, best seller, kapasitas, stok, & profit/rugi
 function evaluasiKombinasiMenu(petaPorsi, input, opsi = {}) {
   const terapkanGangguan = opsi.terapkanGangguan !== false;
   const modePenuh = opsi.modePenuh || "dine-in";
   const katalog = getKatalogAktif(input);
+  const hargaMinRef = Math.min(...katalog.map((m) => m.hargaDasar));
+  const promoPersen = Math.max(0, Math.min(50, Number(input.promoPersen ?? 0)));
   const kapasitasKursi = Math.max(1, Number(input.kapasitasKursi || IDENTITAS_PROYEK.kapasitasDefault));
   const tenggatNormalMenit = Number(input.waktuNormalMenit);
   const tenggatEfektifMenit = Number((tenggatNormalMenit * 0.75).toFixed(1));
   const pemakaian = { B01: 0, B02: 0, B03: 0, B04: 0 };
 
-  let totalBiaya = 0;
-  let totalOmzetPotensial = 0;
+  let totalBiayaRencana = 0;
   let totalPorsiDiminta = 0;
   let totalPorsiTerpenuhi = 0;
   let infoPerubahanMendadak = null;
@@ -168,6 +182,7 @@ function evaluasiKombinasiMenu(petaPorsi, input, opsi = {}) {
 
     let porsiAktif = porsiAwal;
     let statusGangguan = "Normal";
+    const hargaJualEfektif = Math.round(menu.hargaJual * (1 - promoPersen / 100));
 
     // Aturan A mod 3 = 2: 1 pesanan dibatalkan atau dijadwalkan ulang
     if (terapkanGangguan && input.menuTerdampakId === menu.id) {
@@ -175,7 +190,7 @@ function evaluasiKombinasiMenu(petaPorsi, input, opsi = {}) {
         case "cancel":
           porsiAktif = 0;
           statusGangguan = "Dibatalkan (A mod 3 = 2)";
-          infoPerubahanMendadak = `${porsiAwal} porsi ${menu.nama} (${menu.id}) dibatalkan mendadak (hilang potensi omzet Rp ${(porsiAwal * menu.hargaJual).toLocaleString("id-ID")}).`;
+          infoPerubahanMendadak = `${porsiAwal} porsi ${menu.nama} (${menu.id}) dibatalkan mendadak (hilang pendapatan Rp ${(porsiAwal * hargaJualEfektif).toLocaleString("id-ID")}).`;
           break;
         case "reschedule":
           statusGangguan = "Jadwal Ulang (+5 mnt)";
@@ -187,18 +202,35 @@ function evaluasiKombinasiMenu(petaPorsi, input, opsi = {}) {
     const tambahan = statusGangguan.includes("Jadwal Ulang") ? 5 : 0;
     const durasiMenuMenit = porsiAktif > 0 ? menu.waktuMenit + tambahan : 0;
     const biayaMenu = porsiAktif * menu.hargaDasar;
-    const omzetMenu = porsiAktif * menu.hargaJual;
+    const pendapatanBrutoMenu = porsiAktif * menu.hargaJual;
+    const pendapatanEfektifMenu = porsiAktif * hargaJualEfektif;
+    const marginPorsiAktual = hargaJualEfektif - menu.hargaDasar;
 
     for (const b of BAHAN_BAKU) {
       pemakaian[b.id] += porsiAktif * (menu.resep[b.id] || 0);
     }
 
-    totalBiaya += biayaMenu;
-    totalOmzetPotensial += omzetMenu;
+    totalBiayaRencana += biayaMenu;
     totalPorsiDiminta += porsiAwal;
     totalPorsiTerpenuhi += porsiAktif;
 
-    rincian.push({ ...menu, porsiAwal, porsiAktif, durasiMenuMenit, biayaMenu, omzetMenu, statusGangguan });
+    rincian.push({
+      ...menu,
+      porsiAwal,
+      porsiAktif,
+      durasiMenuMenit,
+      biayaMenu,
+      hargaJualEfektif,
+      marginPorsiAktual,
+      pendapatanBrutoMenu,
+      pendapatanEfektifMenu,
+      omzetMenu: pendapatanEfektifMenu,
+      statusGangguan
+    });
+  }
+
+  if (terapkanGangguan && !infoPerubahanMendadak && input.menuTerdampakId) {
+    infoPerubahanMendadak = `Menu target gangguan (${input.menuTerdampakId}) tidak dipesan pada sesi ini.`;
   }
 
   // Evaluasi kecukupan 4 bahan baku + total tersedia / terpakai / sisa
@@ -220,9 +252,13 @@ function evaluasiKombinasiMenu(petaPorsi, input, opsi = {}) {
   const totalStokSelisih = totalStokTersedia - totalStokTerpakai;
   const bahanDefisit = evaluasiBahan.filter((b) => !b.cukup);
 
-  // Hitung skor, deteksi kendala per menu (termasuk C mod 3 = 2 & defisit), hitung omzet layak
+  // Hitung skor, kendala per item, serta keuangan riil (Modal Layak vs Pendapatan vs Profit vs Kerugian)
   const itemTakTerpenuhi = [];
-  let totalOmzetLayak = 0;
+  let totalPendapatanBrutoLayak = 0;
+  let totalPendapatanLayak = 0;
+  let totalModalLayak = 0;
+  let porsiLayakTerjual = 0;
+  let menuRugiPromo = [];
 
   for (const item of rincian) {
     const alasan = [];
@@ -237,16 +273,37 @@ function evaluasiKombinasiMenu(petaPorsi, input, opsi = {}) {
         : `melampaui tenggat pendek ${tenggatEfektifMenit} mnt`;
       alasan.push(`Durasi ${item.durasiMenuMenit} mnt ${efekTenggatPendek}`);
     }
+    if (item.marginPorsiAktual < 0 && item.porsiAktif > 0) {
+      menuRugiPromo.push(item.nama);
+    }
 
     const cukupBahanItem = !bahanDefisit.some((d) => (item.resep[d.id] || 0) > 0);
-    Object.assign(item, hitungSkorKeputusanMenu(item, cukupBahanItem, { dibatalkan, tenggatEfektifMenit }));
+    Object.assign(item, hitungSkorKeputusanMenu(item, cukupBahanItem, {
+      dibatalkan,
+      tenggatEfektifMenit,
+      hargaMinRef,
+      marginPorsiAktual: item.marginPorsiAktual
+    }));
     item.terpenuhi = alasan.length === 0;
-    if (item.terpenuhi) totalOmzetLayak += item.omzetMenu;
-    else itemTakTerpenuhi.push({ id: item.id, nama: item.nama, porsiAwal: item.porsiAwal, porsiAktif: item.porsiAktif, alasan: alasan.join("; ") });
+
+    if (item.terpenuhi) {
+      totalPendapatanBrutoLayak += item.pendapatanBrutoMenu;
+      totalPendapatanLayak += item.pendapatanEfektifMenu;
+      totalModalLayak += item.biayaMenu;
+      porsiLayakTerjual += item.porsiAktif;
+    } else {
+      itemTakTerpenuhi.push({ id: item.id, nama: item.nama, porsiAwal: item.porsiAwal, porsiAktif: item.porsiAktif, alasan: alasan.join("; ") });
+    }
   }
 
   // D mod 2 = 0: Urutkan descending berdasarkan Skor Keputusan
   rincian.sort((a, b) => b.skorKeputusan - a.skorKeputusan || a.waktuMenit - b.waktuMenit);
+
+  // Tentukan Best Seller sesi (utamakan item layak terjual, porsi terbanyak & pendapatan tertinggi)
+  const kandidatTerlaris = [...rincian]
+    .filter((m) => m.porsiAktif > 0)
+    .sort((a, b) => (b.terpenuhi ? 1 : 0) - (a.terpenuhi ? 1 : 0) || b.porsiAktif - a.porsiAktif || b.pendapatanEfektifMenu - a.pendapatanEfektifMenu || (b.bestSeller ? 1 : 0) - (a.bestSeller ? 1 : 0));
+  const bestSellerSesi = kandidatTerlaris[0] || rincian[0] || null;
 
   const totalWaktuDapur = rincian.reduce((maks, m) => Math.max(maks, m.durasiMenuMenit), 0);
   const kelebihanPengunjung = Math.max(0, input.jumlahPengunjung - kapasitasKursi);
@@ -254,37 +311,51 @@ function evaluasiKombinasiMenu(petaPorsi, input, opsi = {}) {
   const porsiDineIn = Math.min(totalPorsiTerpenuhi, kapasitasKursi);
   const porsiTakeaway = modePenuh === "takeaway" ? Math.max(0, totalPorsiTerpenuhi - kapasitasKursi) : 0;
 
+  const totalDiskonPromo = Math.max(0, totalPendapatanBrutoLayak - totalPendapatanLayak);
+  const profitBersihLayak = totalPendapatanLayak - totalModalLayak;
+  const targetPendapatanSemestinya = rincian.reduce((s, m) => s + m.porsiAwal * m.hargaJualEfektif, 0);
+  const rugiGagalJual = Math.max(0, targetPendapatanSemestinya - totalPendapatanLayak);
+  const kerugianJualPromo = profitBersihLayak < 0 ? Math.abs(profitBersihLayak) : 0;
+
   const patuhWaktu = totalWaktuDapur <= tenggatEfektifMenit;
   const patuhKapasitas = modePenuh === "takeaway" || kelebihanPengunjung === 0;
   const patuhBahan = bahanDefisit.length === 0;
-  const patuhAnggaran = totalBiaya <= input.batasAnggaran;
+  const patuhAnggaran = totalBiayaRencana <= input.batasAnggaran;
   const patuhKuota = totalPorsiTerpenuhi >= input.jumlahPengunjung;
-
-  const untungRugiBersih = totalOmzetLayak - totalBiaya;
-  const omzetHilang = Math.max(0, (rincian.reduce((s, m) => s + m.porsiAwal * m.hargaJual, 0)) - totalOmzetLayak);
+  const patuhProfitPromo = profitBersihLayak >= 0 && menuRugiPromo.length === 0;
 
   const daftarKonflik = [];
   if (!patuhWaktu) daftarKonflik.push({ aturan: "Prioritas 1 — Tenggat Pendek (C mod 3 = 2)", detail: `Durasi dapur ${totalWaktuDapur} mnt melampaui tenggat ${tenggatEfektifMenit} mnt (potongan 25% dari ${tenggatNormalMenit} mnt).` });
   if (!patuhKapasitas) daftarKonflik.push({ aturan: "Prioritas 2 — Kapasitas Restoran Penuh", detail: `${input.jumlahPengunjung} pengunjung datang melebihi kapasitas ${kapasitasKursi} kursi (+${kelebihanPengunjung} tamu tak tertampung makan di tempat).` });
   if (!patuhBahan) daftarKonflik.push({ aturan: "Prioritas 3 — Stok 4 Bahan & Gangguan (A mod 3 = 2)", detail: bahanDefisit.map((d) => `${d.nama} kurang ${Math.abs(d.selisih)} porsi`).join(", ") + "." });
-  if (!patuhAnggaran) daftarKonflik.push({ aturan: "Prioritas 4 — Batas Anggaran Modal", detail: `Modal Rp ${totalBiaya.toLocaleString("id-ID")} melampaui pagu Rp ${input.batasAnggaran.toLocaleString("id-ID")} (kurang Rp ${Math.abs(input.batasAnggaran - totalBiaya).toLocaleString("id-ID")}).` });
+  if (!patuhAnggaran) daftarKonflik.push({ aturan: "Prioritas 4 — Batas Anggaran Modal", detail: `Rencana modal Rp ${totalBiayaRencana.toLocaleString("id-ID")} melampaui pagu Rp ${input.batasAnggaran.toLocaleString("id-ID")} (kurang Rp ${Math.abs(input.batasAnggaran - totalBiayaRencana).toLocaleString("id-ID")}).` });
   if (!patuhKuota) daftarKonflik.push({ aturan: "Prioritas 5 — Pemenuhan Request Pesanan", detail: `Hanya ${totalPorsiTerpenuhi} dari ${input.jumlahPengunjung} porsi request terpenuhi.` });
+  if (!patuhProfitPromo) daftarKonflik.push({ aturan: "Aturan Ekonomi — Promo Menggerus Modal", detail: `Promo ${promoPersen}% membuat ${menuRugiPromo.join(", ")} dijual di bawah modal HPP (${profitBersihLayak < 0 ? "Rugi Rp " + Math.abs(profitBersihLayak).toLocaleString("id-ID") : "margin negatif"}).` });
 
   return {
+    promoPersen,
     kapasitasKursi,
     kelebihanPengunjung,
     sisaKursi,
     porsiDineIn,
     porsiTakeaway,
     jumlahMenuDipesan,
+    porsiLayakTerjual,
+    bestSellerSesi,
     tenggatNormalMenit,
     tenggatEfektifMenit,
     totalWaktuDapur,
-    totalBiaya,
-    totalOmzetLayak,
-    untungRugiBersih,
-    omzetHilang,
-    selisihAnggaran: input.batasAnggaran - totalBiaya,
+    totalBiaya: totalBiayaRencana,
+    totalModalLayak,
+    totalPendapatanBrutoLayak,
+    totalDiskonPromo,
+    totalOmzetLayak: totalPendapatanLayak,
+    profitBersihLayak,
+    untungRugiBersih: profitBersihLayak,
+    rugiGagalJual,
+    kerugianJualPromo,
+    omzetHilang: rugiGagalJual,
+    selisihAnggaran: input.batasAnggaran - totalBiayaRencana,
     totalPorsiDiminta,
     totalPorsiTerpenuhi,
     infoPerubahanMendadak,
@@ -295,13 +366,13 @@ function evaluasiKombinasiMenu(petaPorsi, input, opsi = {}) {
     totalStokSelisih,
     bahanDefisit,
     itemTakTerpenuhi,
-    statusAturan: { patuhWaktu, patuhKapasitas, patuhBahan, patuhAnggaran, patuhKuotaPengunjung: patuhKuota },
+    statusAturan: { patuhWaktu, patuhKapasitas, patuhBahan, patuhAnggaran, patuhKuotaPengunjung: patuhKuota, patuhProfitPromo },
     daftarKonflik,
-    semuaTerpenuhi: patuhWaktu && patuhKapasitas && patuhBahan && patuhAnggaran && patuhKuota && itemTakTerpenuhi.length === 0
+    semuaTerpenuhi: patuhWaktu && patuhKapasitas && patuhBahan && patuhAnggaran && patuhKuota && patuhProfitPromo && itemTakTerpenuhi.length === 0
   };
 }
 
-// Helper: alokasikan porsi ke kandidat (maks ~25% target per menu dulu agar variasi menu terjaga)
+// Helper: alokasikan porsi ke kandidat (maks ~25% target per menu dulu agar variasi terjaga)
 function alokasiMenuSederhana(kandidat, targetPorsi, stokAwal, maksAnggaran) {
   const peta = {};
   const sisa = { ...stokAwal };
@@ -331,17 +402,20 @@ function alokasiMenuSederhana(kandidat, targetPorsi, stokAwal, maksAnggaran) {
   return peta;
 }
 
-// Fungsi 6: Bangkitkan 2 Alternatif Solusi nyata (mengatasi tenggat, penuh, stok & tetap untung)
+// Fungsi 6: Bangkitkan 2 Alternatif Solusi nyata (mengatasi tenggat, penuh, stok, promo & profit)
 function bangunAlternatifSolusi(input) {
   const katalog = getKatalogAktif(input);
   const target = Math.max(1, Math.floor(Number(input.jumlahPengunjung || 80)));
   const tenggat = input.waktuNormalMenit * 0.75;
   const stok = input.stokBahan || {};
 
-  const bahanKritis = new Set(BAHAN_BAKU.filter((b) => (stok[b.id] || 0) < 20).map((b) => b.id));
+  // Ambang stok kritis proporsional (<= 25% target, maks 20 porsi) agar aman untuk target kecil maupun besar
+  const ambangKritis = Math.min(20, Math.max(5, Math.ceil(target * 0.25)));
+  const bahanKritis = new Set(BAHAN_BAKU.filter((b) => (stok[b.id] || 0) < ambangKritis).map((b) => b.id));
+
   const kandidatCepat = katalog
     .filter((m) => m.waktuMenit <= tenggat && m.id !== input.menuTerdampakId && !BAHAN_BAKU.some((b) => bahanKritis.has(b.id) && m.resep[b.id] > 0))
-    .sort((a, b) => a.waktuMenit - b.waktuMenit);
+    .sort((a, b) => a.waktuMenit - b.waktuMenit || (b.bestSeller ? 1 : 0) - (a.bestSeller ? 1 : 0));
 
   const kandidatHemat = katalog
     .filter((m) => m.id !== input.menuTerdampakId && m.waktuMenit <= tenggat)
@@ -352,20 +426,25 @@ function bangunAlternatifSolusi(input) {
   const petaAlt2 = alokasiMenuSederhana(fallback, target, stok, Number(input.batasAnggaran || Infinity));
 
   const kelebihan = Math.max(0, target - Number(input.kapasitasKursi || IDENTITAS_PROYEK.kapasitasDefault));
-  const catatanPenuh = kelebihan > 0 ? ` Saat restoran penuh, ${kelebihan} porsi dialihkan ke Takeaway / Bungkus.` : "";
+  const promoSekarang = Number(input.promoPersen ?? 0);
+  const inputAlt = {
+    ...input,
+    promoPersen: promoSekarang > 20 ? 15 : promoSekarang // Jika promo awal bikin rugi (>20%), alternatif membatasi promo max 15%
+  };
+  const catatanPenuh = kelebihan > 0 ? ` Kelebihan ${kelebihan} tamu dialihkan ke Takeaway / Bungkus.` : "";
 
   return [
     {
       kode: "ALT-1",
-      judul: "Alternatif 1: Cepat, Aman Stok & Takeaway",
-      strategi: "Mengalihkan ke menu masak cepat (B mod 3 = 1) tanpa bahan stok kritis agar tepat waktu dan bebas defisit." + catatanPenuh,
-      evaluasi: evaluasiKombinasiMenu(petaAlt1, input, { terapkanGangguan: false, modePenuh: "takeaway" })
+      judul: "Alternatif 1: Cepat, Best Seller & Takeaway",
+      strategi: "Mengalihkan ke menu cepat masak (B mod 3 = 1) & Best Seller tanpa bahan kritis agar bebas defisit." + catatanPenuh,
+      evaluasi: evaluasiKombinasiMenu(petaAlt1, inputAlt, { terapkanGangguan: false, modePenuh: "takeaway" })
     },
     {
       kode: "ALT-2",
-      judul: "Alternatif 2: Hemat Modal, Penuh & Tetap Untung",
-      strategi: "Memprioritaskan menu dengan Harga Modal terendah agar seluruh request terlayani di bawah pagu anggaran." + catatanPenuh,
-      evaluasi: evaluasiKombinasiMenu(petaAlt2, input, { terapkanGangguan: false, modePenuh: "takeaway" })
+      judul: "Alternatif 2: Hemat Modal & Jaga Profit",
+      strategi: "Memprioritaskan menu bermodal terendah agar seluruh request terlayani di bawah pagu anggaran dengan profit terjaga." + catatanPenuh,
+      evaluasi: evaluasiKombinasiMenu(petaAlt2, inputAlt, { terapkanGangguan: false, modePenuh: "takeaway" })
     }
   ];
 }
