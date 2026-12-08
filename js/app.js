@@ -550,7 +550,7 @@ function initSimulasi() {
     if (elTake) elTake.checked = e.target.value === "takeaway";
   });
 
-  form.addEventListener("submit", (e) => { e.preventDefault(); jalankan(); ringkasan?.scrollIntoView({ behavior: "smooth" }); });
+  form.addEventListener("submit", (e) => { e.preventDefault(); jalankan(); });
   let tDebounce;
   form.addEventListener("input", () => { kodeAktif = "kustom"; clearTimeout(tDebounce); tDebounce = setTimeout(jalankan, 150); });
   form.addEventListener("change", () => { kodeAktif = "kustom"; jalankan(); });
