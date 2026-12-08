@@ -383,8 +383,11 @@ function initSimulasi() {
     document.getElementById("input-kapasitas").value = preset.kapasitasKursi ?? IDENTITAS_PROYEK.kapasitasDefault;
     document.getElementById("input-pengunjung").value = preset.jumlahPengunjung;
     document.getElementById("input-promo").value = preset.promoPersen ?? 0;
+    const mode = preset.izinTakeaway ? "takeaway" : (preset.modePenuh || "dine-in");
+    const elMode = document.getElementById("input-mode-penuh");
+    if (elMode) elMode.value = mode;
     const elTake = document.getElementById("input-takeaway");
-    if (elTake) elTake.checked = !!preset.izinTakeaway;
+    if (elTake) elTake.checked = mode === "takeaway";
     document.getElementById("input-anggaran").value = preset.batasAnggaran;
     document.getElementById("input-waktu-normal").value = preset.waktuNormalMenit;
     document.getElementById("input-catatan").value = preset.catatanOperasional || "";
@@ -421,6 +424,7 @@ function initSimulasi() {
       jumlahPengunjung: rp === "" ? 0 : Number(rp),
       promoPersen: rpr === "" ? 0 : Number(rpr),
       izinTakeaway: !!document.getElementById("input-takeaway")?.checked,
+      modePenuh: document.getElementById("input-mode-penuh")?.value || (document.getElementById("input-takeaway")?.checked ? "takeaway" : "dine-in"),
       batasAnggaran: ra === "" ? 0 : Number(ra),
       waktuNormalMenit: rw === "" ? 0 : Number(rw),
       modePerubahanMendadak: form.querySelector('input[name="modePerubahanMendadak"]:checked')?.value || "cancel",
@@ -451,10 +455,14 @@ function initSimulasi() {
       return;
     }
     const u = hasil.solusiUtama;
+    const labelPenuh = {
+      takeaway: `dialihkan Takeaway`,
+      "waiting-list": u.antreanPenuh ? `Waiting List (${u.antreanPenuh.kodeAwal} s.d. ${u.antreanPenuh.kodeAkhir})` : `Waiting List`,
+      "kloter-2": u.antreanPenuh ? `Kloter 2 (${u.antreanPenuh.kodeAwal} s.d. ${u.antreanPenuh.kodeAkhir})` : `Kloter 2`,
+      "dine-in": `melebihi ${u.kapasitasKursi} kursi, belum tertampung`
+    };
     const infoPenuh = u.kelebihanPengunjung > 0
-      ? (u.statusAturan.patuhKapasitas
-        ? `Penuh (+${u.kelebihanPengunjung} tamu dialihkan Takeaway, kursi ${u.kapasitasKursi})`
-        : `Penuh (+${u.kelebihanPengunjung} tamu melebihi ${u.kapasitasKursi} kursi, belum tertampung)`)
+      ? `Penuh (+${u.kelebihanPengunjung} tamu ${labelPenuh[u.modePenuh] || labelPenuh["dine-in"]}, kursi ${u.kapasitasKursi})`
       : `Kursi ${hasil.input.jumlahPengunjung}/${u.kapasitasKursi}`;
     const infoBest = u.bestSellerSesi ? ` &bull; Best Seller <strong>${u.bestSellerSesi.id} (${u.bestSellerSesi.porsiAktif}p)</strong>` : "";
     const infoRugi = u.rugiGagalJual > 0 ? ` &bull; Rugi Gagal Jual <strong>${formatRupiah(u.rugiGagalJual)}</strong>` : "";
@@ -529,6 +537,15 @@ function initSimulasi() {
     document.getElementById("input-nama-skenario")?.focus();
   });
 
+  document.getElementById("input-takeaway")?.addEventListener("change", (e) => {
+    const elMode = document.getElementById("input-mode-penuh");
+    if (elMode) elMode.value = e.target.checked ? "takeaway" : "dine-in";
+  });
+  document.getElementById("input-mode-penuh")?.addEventListener("change", (e) => {
+    const elTake = document.getElementById("input-takeaway");
+    if (elTake) elTake.checked = e.target.value === "takeaway";
+  });
+
   form.addEventListener("submit", (e) => { e.preventDefault(); jalankan(); ringkasan?.scrollIntoView({ behavior: "smooth" }); });
   let tDebounce;
   form.addEventListener("input", () => { kodeAktif = "kustom"; clearTimeout(tDebounce); tDebounce = setTimeout(jalankan, 150); });
@@ -560,6 +577,7 @@ function initEvaluasi() {
     isi("param-anggaran", inputData.batasAnggaran);
     isi("param-waktu", inputData.waktuNormalMenit);
     isi("param-sapi", inputData.stokBahan?.B01 ?? 40);
+    isi("param-mode-penuh", inputData.izinTakeaway ? "takeaway" : (inputData.modePenuh || "dine-in"));
 
     const hasil = jalankanSimulasiRestoran(inputData);
     if (!hasil.validasi.valid) {
@@ -583,11 +601,24 @@ function initEvaluasi() {
       ...u.itemTakTerpenuhi.map((it) => `<li><strong>Item Gagal <code>${it.id}</code> (${it.nama}):</strong> ${it.alasan}</li>`)
     ].filter(Boolean).join("");
 
+    const labelPenuhEval = {
+      takeaway: `Penuh (+${u.kelebihanPengunjung} dialihkan Takeaway)`,
+      "waiting-list": u.antreanPenuh ? `Penuh (+${u.kelebihanPengunjung} Waiting List: ${u.antreanPenuh.kodeAwal}..${u.antreanPenuh.kodeAkhir})` : `Penuh (Waiting List)`,
+      "kloter-2": u.antreanPenuh ? `Penuh (+${u.kelebihanPengunjung} Kloter 2: ${u.antreanPenuh.kodeAwal}..${u.antreanPenuh.kodeAkhir})` : `Penuh (Kloter 2)`,
+      "dine-in": `Penuh (+${u.kelebihanPengunjung} belum tertampung)`
+    };
     const labelKursi = u.kelebihanPengunjung > 0
-      ? (u.statusAturan.patuhKapasitas
-        ? `Penuh (+${u.kelebihanPengunjung} dialihkan Takeaway)`
-        : `Penuh (+${u.kelebihanPengunjung} belum tertampung)`)
+      ? (labelPenuhEval[u.modePenuh] || labelPenuhEval["dine-in"])
       : `Tersedia (sisa ${u.sisaKursi} kursi)`;
+    try {
+      if (u.antreanPenuh) localStorage.setItem("restodecide72_antrean_penuh", JSON.stringify(u.antreanPenuh));
+      else localStorage.removeItem("restodecide72_antrean_penuh");
+    } catch (_) {}
+    const bannerAntrean = u.antreanPenuh ? `
+      <div class="state-banner state-success" id="banner-antrean-penuh">
+        <strong>Tiket ${u.antreanPenuh.label} Dibuat Otomatis (${u.antreanPenuh.jumlah} Tamu)</strong>
+        <span>Kode Antrean: <code>${u.antreanPenuh.kodeAwal}</code> s.d. <code>${u.antreanPenuh.kodeAkhir}</code> &bull; Estimasi: ${u.antreanPenuh.estimasi}${u.antreanPenuh.sisaKuotaKloter2 !== null ? ` &bull; Sisa kursi Kloter 2: <strong>${u.antreanPenuh.sisaKuotaKloter2}/${u.kapasitasKursi} kursi</strong>` : ""}.</span>
+      </div>` : "";
     const labelProfit = u.profitBersihLayak >= 0 ? "Profit Bersih (Layak)" : "Rugi Jual (Promo)";
     const best = u.bestSellerSesi;
 
@@ -604,6 +635,7 @@ function initEvaluasi() {
         <strong>${u.semuaTerpenuhi ? "Semua aturan prioritas terpenuhi (Optimal)." : "Respon Sistem — Diagnosis Masalah Nyata & Item Gagal:"}</strong>
         <ul class="styled-list">${masalahHtml}</ul>
       </div>
+      ${bannerAntrean}
 
       <section class="section-block">
         <div class="section-head"><h2>Stok 4 Bahan Baku: Tersedia, Terpakai &amp; Sisa</h2><span class="meta-note">Total Gudang: ${u.totalStokTersedia} porsi</span></div>
@@ -683,10 +715,14 @@ function initEvaluasi() {
     cur.batasAnggaran = num("param-anggaran", cur.batasAnggaran);
     cur.waktuNormalMenit = num("param-waktu", cur.waktuNormalMenit);
     cur.stokBahan = { ...(cur.stokBahan || {}), B01: num("param-sapi", 40) };
+    const modePenuh = document.getElementById("param-mode-penuh")?.value || "dine-in";
+    cur.modePenuh = modePenuh;
+    cur.izinTakeaway = modePenuh === "takeaway";
     render(cur);
   };
 
   document.getElementById("btn-terapkan-parameter")?.addEventListener("click", terapkanParameter);
+  document.getElementById("param-mode-penuh")?.addEventListener("change", terapkanParameter);
   let td;
   ["param-pengunjung", "param-kapasitas", "param-promo", "param-anggaran", "param-waktu", "param-sapi"].forEach((id) => {
     document.getElementById(id)?.addEventListener("input", () => { clearTimeout(td); td = setTimeout(terapkanParameter, 180); });

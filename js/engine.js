@@ -312,6 +312,7 @@ function evaluasiKombinasiMenu(petaPorsi, input, opsi = {}) {
   const sisaKursi = Math.max(0, kapasitasKursi - input.jumlahPengunjung);
   const porsiDineIn = Math.min(totalPorsiTerpenuhi, kapasitasKursi);
   const porsiTakeaway = modePenuh === "takeaway" ? Math.max(0, totalPorsiTerpenuhi - kapasitasKursi) : 0;
+  const antreanPenuh = bangunAntreanPenuh(modePenuh, kelebihanPengunjung, kapasitasKursi);
 
   const totalDiskonPromo = Math.max(0, totalPendapatanBrutoLayak - totalPendapatanLayak);
   const profitBersihLayak = totalPendapatanLayak - totalModalLayak;
@@ -320,7 +321,7 @@ function evaluasiKombinasiMenu(petaPorsi, input, opsi = {}) {
   const kerugianJualPromo = profitBersihLayak < 0 ? Math.abs(profitBersihLayak) : 0;
 
   const patuhWaktu = totalWaktuDapur <= tenggatEfektifMenit;
-  const patuhKapasitas = modePenuh === "takeaway" || kelebihanPengunjung === 0;
+  const patuhKapasitas = modePenuh !== "dine-in" || kelebihanPengunjung === 0;
   const patuhBahan = bahanDefisit.length === 0;
   const patuhAnggaran = totalBiayaRencana <= input.batasAnggaran;
   const patuhKuota = totalPorsiTerpenuhi >= input.jumlahPengunjung;
@@ -341,6 +342,8 @@ function evaluasiKombinasiMenu(petaPorsi, input, opsi = {}) {
     sisaKursi,
     porsiDineIn,
     porsiTakeaway,
+    modePenuh,
+    antreanPenuh,
     jumlahMenuDipesan,
     porsiLayakTerjual,
     bestSellerSesi,
@@ -465,17 +468,36 @@ function bangunAlternatifSolusi(input) {
   ];
 }
 
+// Fungsi 6b: Generate tiket antrean Waiting List / Kloter 2 otomatis by system
+function bangunAntreanPenuh(modePenuh, kelebihan, kapasitasKursi) {
+  if (kelebihan <= 0 || (modePenuh !== "waiting-list" && modePenuh !== "kloter-2")) return null;
+  const awalan = modePenuh === "waiting-list" ? "WL" : "KL2";
+  const pad = (n) => String(n).padStart(2, "0");
+  const daftarKode = Array.from({ length: kelebihan }, (_, i) => `${awalan}-${pad(i + 1)}`);
+  return {
+    mode: modePenuh,
+    label: modePenuh === "waiting-list" ? "Waiting List (Daftar Tunggu)" : "Kloter 2 (Sesi Berikutnya)",
+    jumlah: kelebihan,
+    kodeAwal: daftarKode[0],
+    kodeAkhir: daftarKode[daftarKode.length - 1],
+    daftarKode,
+    estimasi: modePenuh === "waiting-list" ? "15-25 mnt (menunggu meja kosong sesi berjalan)" : "+60 mnt (sesi gelombang ke-2, kursi pasti)",
+    sisaKuotaKloter2: modePenuh === "kloter-2" ? Math.max(0, kapasitasKursi - kelebihan) : null
+  };
+}
+
 // Fungsi 7: Titik masuk simulasi penuh
 function jalankanSimulasiRestoran(input) {
   const validasi = validasiInputSimulasi(input);
   if (!validasi.valid) {
     return { variasiNIM: hitungVariasiNIM(IDENTITAS_PROYEK.nim), input, validasi, solusiUtama: null, alternatif: [] };
   }
+  const modePenuh = input.izinTakeaway ? "takeaway" : (input.modePenuh || "dine-in");
   return {
     variasiNIM: hitungVariasiNIM(IDENTITAS_PROYEK.nim),
     input,
     validasi,
-    solusiUtama: evaluasiKombinasiMenu(input.menuDipilih, input, { terapkanGangguan: true, modePenuh: input.izinTakeaway ? "takeaway" : "dine-in" }),
+    solusiUtama: evaluasiKombinasiMenu(input.menuDipilih, input, { terapkanGangguan: true, modePenuh }),
     alternatif: bangunAlternatifSolusi(input)
   };
 }

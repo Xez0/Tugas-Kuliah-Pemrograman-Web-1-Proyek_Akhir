@@ -69,6 +69,15 @@
             <div class="field-group"><label for="param-anggaran">Anggaran Modal (Rp):</label><input type="number" id="param-anggaran" value="2500000" step="50000" /></div>
             <div class="field-group"><label for="param-waktu">Waktu Normal (Mnt):</label><input type="number" id="param-waktu" value="60" /></div>
             <div class="field-group"><label for="param-sapi">Stok Daging Sapi:</label><input type="number" id="param-sapi" value="40" step="5" /></div>
+            <div class="field-group">
+              <label for="param-mode-penuh">Saat Kursi Penuh:</label>
+              <select id="param-mode-penuh">
+                <option value="dine-in">Belum Tertampung (Konflik)</option>
+                <option value="takeaway">Takeaway / Bungkus</option>
+                <option value="waiting-list">Waiting List (Antrean WL)</option>
+                <option value="kloter-2">Kloter 2 (Tiket Sesi 2)</option>
+              </select>
+            </div>
           </div>
           <div><button type="button" id="btn-terapkan-parameter" class="btn btn-primary">Terapkan Parameter</button></div>
         </section>

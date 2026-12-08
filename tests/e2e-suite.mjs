@@ -300,6 +300,34 @@ async function runE2ESuite() {
     const ujiPenuh = await page.eval(() => (document.getElementById('evaluasi-konten-dinamis')?.textContent || '').includes('Penuh (+15'));
     assert('Panel Parameter turunkan kapasitas ke 60 langsung mendeteksi Restoran Penuh (+15)', ujiPenuh);
 
+    await page.eval(() => {
+      const sel = document.getElementById('param-mode-penuh');
+      if (sel) { sel.value = 'waiting-list'; sel.dispatchEvent(new Event('change')); }
+    });
+    await sleep(250);
+    const ujiWL = await page.eval(() => {
+      const t = document.getElementById('banner-antrean-penuh')?.textContent || '';
+      const ls = localStorage.getItem('restodecide72_antrean_penuh') || '';
+      return t.includes('WL-01') && t.includes('WL-15') && ls.includes('WL-15');
+    });
+    assert('Mode Waiting List otomatis menerbitkan antrean WL-01 s.d. WL-15 ke localStorage', ujiWL);
+
+    await page.eval(() => {
+      const sel = document.getElementById('param-mode-penuh');
+      if (sel) { sel.value = 'kloter-2'; sel.dispatchEvent(new Event('change')); }
+    });
+    await sleep(250);
+    const ujiKL2 = await page.eval(() => {
+      const t = document.getElementById('banner-antrean-penuh')?.textContent || '';
+      return t.includes('KL2-01') && t.includes('KL2-15') && t.includes('45/60 kursi');
+    });
+    assert('Mode Kloter 2 otomatis menerbitkan tiket KL2-01 s.d. KL2-15 & sisa kursi kloter 2', ujiKL2);
+
+    await page.eval(() => {
+      const sel = document.getElementById('param-mode-penuh');
+      if (sel) { sel.value = 'dine-in'; sel.dispatchEvent(new Event('change')); }
+    });
+
     await typeInput('#param-kapasitas', '90');
     await typeInput('#param-promo', '40');
     await page.eval(() => document.getElementById('btn-terapkan-parameter')?.click());
