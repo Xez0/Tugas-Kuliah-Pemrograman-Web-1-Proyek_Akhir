@@ -442,35 +442,39 @@ function initSimulasi() {
     const data = bacaForm();
     simpanInputSimulasi(data);
     const hasil = jalankanSimulasiRestoran(data);
+    const ringkasanBawah = document.getElementById("ringkasan-hasil-bawah");
     if (!ringkasan) return;
 
+    let html = "";
     if (!hasil.validasi.valid) {
-      ringkasan.innerHTML = `
+      html = `
         <div class="state-banner state-error" role="alert">
           <strong>Keadaan 3: Input Tidak Valid (${hasil.input.namaSkenario})</strong>
           <ul class="styled-list">${hasil.validasi.penyebab.map((p) => `<li><strong>Penyebab:</strong> ${p}</li>`).join("")}</ul>
           <strong>Rekomendasi Perbaikan:</strong>
           <ol class="styled-list">${hasil.validasi.rekomendasi.map((r) => `<li>${r}</li>`).join("")}</ol>
         </div>`;
-      return;
+    } else {
+      const u = hasil.solusiUtama;
+      const labelPenuh = {
+        takeaway: `dialihkan Takeaway`,
+        "waiting-list": u.antreanPenuh ? `Waiting List (${u.antreanPenuh.kodeAwal} s.d. ${u.antreanPenuh.kodeAkhir})` : `Waiting List`,
+        "kloter-2": u.antreanPenuh ? `Kloter 2 (${u.antreanPenuh.kodeAwal} s.d. ${u.antreanPenuh.kodeAkhir})` : `Kloter 2`,
+        "dine-in": `melebihi ${u.kapasitasKursi} kursi, belum tertampung`
+      };
+      const infoPenuh = u.kelebihanPengunjung > 0
+        ? `Penuh (+${u.kelebihanPengunjung} tamu ${labelPenuh[u.modePenuh] || labelPenuh["dine-in"]}, kursi ${u.kapasitasKursi})`
+        : `Kursi ${hasil.input.jumlahPengunjung}/${u.kapasitasKursi}`;
+      const infoBest = u.bestSellerSesi ? ` &bull; Best Seller <strong>${u.bestSellerSesi.id} (${u.bestSellerSesi.porsiAktif}p)</strong>` : "";
+      const infoRugi = u.rugiGagalJual > 0 ? ` &bull; Rugi Gagal Jual <strong>${formatRupiah(u.rugiGagalJual)}</strong>` : "";
+      html = `
+        <div class="state-banner ${u.semuaTerpenuhi ? "state-success" : "state-warn"}">
+          <strong>Keadaan ${u.semuaTerpenuhi ? "1: Optimal" : "2: Konflik / Restoran Penuh"} &mdash; ${hasil.input.namaSkenario}</strong>
+          <span>${infoPenuh} &bull; Promo <strong>${u.promoPersen}%</strong> &bull; Pendapatan <strong>${formatRupiah(u.totalOmzetLayak)}</strong> &bull; Profit Bersih <strong>${formatUntungRugi(u.profitBersihLayak)}</strong>${infoRugi}${infoBest}. <a href="evaluasi.html">Lihat detail &amp; 2 alternatif &rarr;</a></span>
+        </div>`;
     }
-    const u = hasil.solusiUtama;
-    const labelPenuh = {
-      takeaway: `dialihkan Takeaway`,
-      "waiting-list": u.antreanPenuh ? `Waiting List (${u.antreanPenuh.kodeAwal} s.d. ${u.antreanPenuh.kodeAkhir})` : `Waiting List`,
-      "kloter-2": u.antreanPenuh ? `Kloter 2 (${u.antreanPenuh.kodeAwal} s.d. ${u.antreanPenuh.kodeAkhir})` : `Kloter 2`,
-      "dine-in": `melebihi ${u.kapasitasKursi} kursi, belum tertampung`
-    };
-    const infoPenuh = u.kelebihanPengunjung > 0
-      ? `Penuh (+${u.kelebihanPengunjung} tamu ${labelPenuh[u.modePenuh] || labelPenuh["dine-in"]}, kursi ${u.kapasitasKursi})`
-      : `Kursi ${hasil.input.jumlahPengunjung}/${u.kapasitasKursi}`;
-    const infoBest = u.bestSellerSesi ? ` &bull; Best Seller <strong>${u.bestSellerSesi.id} (${u.bestSellerSesi.porsiAktif}p)</strong>` : "";
-    const infoRugi = u.rugiGagalJual > 0 ? ` &bull; Rugi Gagal Jual <strong>${formatRupiah(u.rugiGagalJual)}</strong>` : "";
-    ringkasan.innerHTML = `
-      <div class="state-banner ${u.semuaTerpenuhi ? "state-success" : "state-warn"}">
-        <strong>Keadaan ${u.semuaTerpenuhi ? "1: Optimal" : "2: Konflik / Restoran Penuh"} &mdash; ${hasil.input.namaSkenario}</strong>
-        <span>${infoPenuh} &bull; Promo <strong>${u.promoPersen}%</strong> &bull; Pendapatan <strong>${formatRupiah(u.totalOmzetLayak)}</strong> &bull; Profit Bersih <strong>${formatUntungRugi(u.profitBersihLayak)}</strong>${infoRugi}${infoBest}.</span>
-      </div>`;
+    ringkasan.innerHTML = html;
+    if (ringkasanBawah) ringkasanBawah.innerHTML = html;
   }
 
   const editorSim = bindEditorCrudMenu({
