@@ -75,20 +75,14 @@
               <div class="field-group"><label for="input-waktu-normal">Waktu Normal (Mnt):</label><input type="number" id="input-waktu-normal" value="60" min="5" max="300" required /></div>
             </div>
             <div class="grid-4" id="wadah-input-stok" style="margin-top: 6px;"></div>
-            <div class="grid-2" style="margin-top: 6px; align-items: end;">
-              <div class="field-group">
-                <label for="input-mode-penuh">Penanganan Saat Kursi Penuh (&gt; Kapasitas):</label>
-                <select id="input-mode-penuh">
-                  <option value="dine-in">Tandai Belum Tertampung (Konflik Kursi)</option>
-                  <option value="takeaway">Alihkan ke Takeaway / Bungkus (Sesi Ini)</option>
-                  <option value="waiting-list">Masukkan ke Waiting List (Nomor Antrean WL)</option>
-                  <option value="kloter-2">Jadwalkan ke Kloter 2 (Tiket Sesi Berikutnya)</option>
-                </select>
-              </div>
-              <label style="display: flex; align-items: center; gap: 8px; font-weight: 500; cursor: pointer; min-height: 36px;">
-                <input type="checkbox" id="input-takeaway" />
-                Izinkan Takeaway / Bungkus jika kursi penuh
-              </label>
+            <div class="field-group" style="margin-top: 6px;">
+              <label for="input-mode-penuh">Penanganan Saat Kursi Penuh (&gt; Kapasitas):</label>
+              <select id="input-mode-penuh">
+                <option value="dine-in">Tandai Belum Tertampung (Konflik Kursi)</option>
+                <option value="takeaway">Alihkan ke Takeaway / Bungkus (Sesi Ini)</option>
+                <option value="waiting-list">Masukkan ke Waiting List (Nomor Antrean WL)</option>
+                <option value="kloter-2">Jadwalkan ke Kloter 2 (Tiket Sesi Berikutnya)</option>
+              </select>
             </div>
           </section>
 

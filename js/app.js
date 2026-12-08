@@ -386,8 +386,6 @@ function initSimulasi() {
     const mode = preset.izinTakeaway ? "takeaway" : (preset.modePenuh || "dine-in");
     const elMode = document.getElementById("input-mode-penuh");
     if (elMode) elMode.value = mode;
-    const elTake = document.getElementById("input-takeaway");
-    if (elTake) elTake.checked = mode === "takeaway";
     document.getElementById("input-anggaran").value = preset.batasAnggaran;
     document.getElementById("input-waktu-normal").value = preset.waktuNormalMenit;
     document.getElementById("input-catatan").value = preset.catatanOperasional || "";
@@ -423,8 +421,8 @@ function initSimulasi() {
       kapasitasKursi: rk === "" ? 0 : Number(rk),
       jumlahPengunjung: rp === "" ? 0 : Number(rp),
       promoPersen: rpr === "" ? 0 : Number(rpr),
-      izinTakeaway: !!document.getElementById("input-takeaway")?.checked,
-      modePenuh: document.getElementById("input-mode-penuh")?.value || (document.getElementById("input-takeaway")?.checked ? "takeaway" : "dine-in"),
+      modePenuh: document.getElementById("input-mode-penuh")?.value || "dine-in",
+      izinTakeaway: document.getElementById("input-mode-penuh")?.value === "takeaway",
       batasAnggaran: ra === "" ? 0 : Number(ra),
       waktuNormalMenit: rw === "" ? 0 : Number(rw),
       modePerubahanMendadak: form.querySelector('input[name="modePerubahanMendadak"]:checked')?.value || "cancel",
@@ -539,15 +537,6 @@ function initSimulasi() {
     isiForm(blanko, true);
     jalankan();
     document.getElementById("input-nama-skenario")?.focus();
-  });
-
-  document.getElementById("input-takeaway")?.addEventListener("change", (e) => {
-    const elMode = document.getElementById("input-mode-penuh");
-    if (elMode) elMode.value = e.target.checked ? "takeaway" : "dine-in";
-  });
-  document.getElementById("input-mode-penuh")?.addEventListener("change", (e) => {
-    const elTake = document.getElementById("input-takeaway");
-    if (elTake) elTake.checked = e.target.value === "takeaway";
   });
 
   form.addEventListener("submit", (e) => { e.preventDefault(); jalankan(); });

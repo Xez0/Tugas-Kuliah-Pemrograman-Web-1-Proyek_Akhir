@@ -247,14 +247,17 @@ async function runE2ESuite() {
     await page.eval(() => document.querySelector('button[data-preset="konflik"]')?.click());
     await sleep(300);
     const takeBefore = await page.eval(() => ({
-      isCheckbox: document.getElementById('input-takeaway')?.type === 'checkbox',
+      hasSelect: document.getElementById('input-mode-penuh')?.tagName === 'SELECT',
       txt: document.getElementById('ringkasan-hasil-simulasi')?.textContent || ''
     }));
-    await page.eval(() => document.getElementById('input-takeaway')?.click());
+    await page.eval(() => {
+      const sel = document.getElementById('input-mode-penuh');
+      if (sel) { sel.value = 'takeaway'; sel.dispatchEvent(new Event('change', { bubbles: true })); }
+    });
     await sleep(300);
     const takeAfter = await page.eval(() => document.getElementById('ringkasan-hasil-simulasi')?.textContent || '');
-    assert('Checkbox statis Takeaway: kursi penuh (+15) berubah dari "belum tertampung" menjadi "dialihkan Takeaway"',
-      takeBefore.isCheckbox && takeBefore.txt.includes('belum tertampung') && takeAfter.includes('dialihkan Takeaway'), JSON.stringify({ takeBefore, takeAfter }));
+    assert('Dropdown Penanganan Penuh: kursi penuh (+15) berubah dari "belum tertampung" menjadi "dialihkan Takeaway"',
+      takeBefore.hasSelect && takeBefore.txt.includes('belum tertampung') && takeAfter.includes('dialihkan Takeaway'), JSON.stringify({ takeBefore, takeAfter }));
 
     await page.eval(() => document.querySelector('button[data-preset="konflik"]')?.click());
     await sleep(300);
