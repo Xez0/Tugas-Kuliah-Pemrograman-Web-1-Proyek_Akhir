@@ -383,6 +383,8 @@ function initSimulasi() {
     document.getElementById("input-kapasitas").value = preset.kapasitasKursi ?? IDENTITAS_PROYEK.kapasitasDefault;
     document.getElementById("input-pengunjung").value = preset.jumlahPengunjung;
     document.getElementById("input-promo").value = preset.promoPersen ?? 0;
+    const elTake = document.getElementById("input-takeaway");
+    if (elTake) elTake.checked = !!preset.izinTakeaway;
     document.getElementById("input-anggaran").value = preset.batasAnggaran;
     document.getElementById("input-waktu-normal").value = preset.waktuNormalMenit;
     document.getElementById("input-catatan").value = preset.catatanOperasional || "";
@@ -418,6 +420,7 @@ function initSimulasi() {
       kapasitasKursi: rk === "" ? 0 : Number(rk),
       jumlahPengunjung: rp === "" ? 0 : Number(rp),
       promoPersen: rpr === "" ? 0 : Number(rpr),
+      izinTakeaway: !!document.getElementById("input-takeaway")?.checked,
       batasAnggaran: ra === "" ? 0 : Number(ra),
       waktuNormalMenit: rw === "" ? 0 : Number(rw),
       modePerubahanMendadak: form.querySelector('input[name="modePerubahanMendadak"]:checked')?.value || "cancel",
@@ -449,7 +452,9 @@ function initSimulasi() {
     }
     const u = hasil.solusiUtama;
     const infoPenuh = u.kelebihanPengunjung > 0
-      ? `Penuh (+${u.kelebihanPengunjung} tamu melebihi ${u.kapasitasKursi} kursi)`
+      ? (u.statusAturan.patuhKapasitas
+        ? `Penuh (+${u.kelebihanPengunjung} tamu dialihkan Takeaway, kursi ${u.kapasitasKursi})`
+        : `Penuh (+${u.kelebihanPengunjung} tamu melebihi ${u.kapasitasKursi} kursi, belum tertampung)`)
       : `Kursi ${hasil.input.jumlahPengunjung}/${u.kapasitasKursi}`;
     const infoBest = u.bestSellerSesi ? ` &bull; Best Seller <strong>${u.bestSellerSesi.id} (${u.bestSellerSesi.porsiAktif}p)</strong>` : "";
     const infoRugi = u.rugiGagalJual > 0 ? ` &bull; Rugi Gagal Jual <strong>${formatRupiah(u.rugiGagalJual)}</strong>` : "";
@@ -579,7 +584,9 @@ function initEvaluasi() {
     ].filter(Boolean).join("");
 
     const labelKursi = u.kelebihanPengunjung > 0
-      ? `Penuh (+${u.kelebihanPengunjung} dialihkan Takeaway)`
+      ? (u.statusAturan.patuhKapasitas
+        ? `Penuh (+${u.kelebihanPengunjung} dialihkan Takeaway)`
+        : `Penuh (+${u.kelebihanPengunjung} belum tertampung)`)
       : `Tersedia (sisa ${u.sisaKursi} kursi)`;
     const labelProfit = u.profitBersihLayak >= 0 ? "Profit Bersih (Layak)" : "Rugi Jual (Promo)";
     const best = u.bestSellerSesi;
@@ -652,7 +659,7 @@ function initEvaluasi() {
               <tr><td data-label="Indikator"><strong>Kombinasi Menu &amp; Kursi</strong></td><td data-label="Solusi Utama">${u.rincianMenu.map((m) => `${m.id} (${m.porsiAktif}p)`).join(", ")}<div class="field-hint">Dine-in ${u.porsiDineIn}/${u.kapasitasKursi}${u.kelebihanPengunjung > 0 ? " (Penuh +" + u.kelebihanPengunjung + ")" : ""}</div></td><td data-label="Alternatif 1">${alt1.evaluasi.rincianMenu.map((m) => `${m.id} (${m.porsiAktif}p)`).join(", ")}<div class="field-hint">Dine-in ${alt1.evaluasi.porsiDineIn}${alt1.evaluasi.porsiTakeaway > 0 ? " + Takeaway " + alt1.evaluasi.porsiTakeaway + "p" : ""}</div></td><td data-label="Alternatif 2">${alt2.evaluasi.rincianMenu.map((m) => `${m.id} (${m.porsiAktif}p)`).join(", ")}<div class="field-hint">Dine-in ${alt2.evaluasi.porsiDineIn}${alt2.evaluasi.porsiTakeaway > 0 ? " + Takeaway " + alt2.evaluasi.porsiTakeaway + "p" : ""}</div></td></tr>
               <tr><td data-label="Indikator"><strong>Waktu vs ${u.tenggatEfektifMenit} mnt</strong></td><td class="${u.statusAturan.patuhWaktu ? "text-pos" : "text-neg"}" data-label="Solusi Utama">${u.totalWaktuDapur} mnt</td><td class="${alt1.evaluasi.statusAturan.patuhWaktu ? "text-pos" : "text-neg"}" data-label="Alternatif 1">${alt1.evaluasi.totalWaktuDapur} mnt</td><td class="${alt2.evaluasi.statusAturan.patuhWaktu ? "text-pos" : "text-neg"}" data-label="Alternatif 2">${alt2.evaluasi.totalWaktuDapur} mnt</td></tr>
               <tr><td data-label="Indikator"><strong>Pendapatan, Modal &amp; Profit</strong></td><td class="${u.profitBersihLayak >= 0 && u.rugiGagalJual === 0 ? "text-pos" : "text-neg"}" data-label="Solusi Utama">Omzet ${formatRupiah(u.totalOmzetLayak)} &bull; Modal ${formatRupiah(u.totalModalLayak)}<div class="field-hint">Profit: <strong>${formatUntungRugi(u.profitBersihLayak)}</strong>${u.rugiGagalJual > 0 ? " (Rugi gagal " + formatRupiah(u.rugiGagalJual) + ")" : ""}</div></td><td class="text-pos" data-label="Alternatif 1">Omzet ${formatRupiah(alt1.evaluasi.totalOmzetLayak)} &bull; Modal ${formatRupiah(alt1.evaluasi.totalModalLayak)}<div class="field-hint">Profit (Promo ${alt1.evaluasi.promoPersen}%): <strong>${formatUntungRugi(alt1.evaluasi.profitBersihLayak)}</strong></div></td><td class="text-pos" data-label="Alternatif 2">Omzet ${formatRupiah(alt2.evaluasi.totalOmzetLayak)} &bull; Modal ${formatRupiah(alt2.evaluasi.totalModalLayak)}<div class="field-hint">Profit (Promo ${alt2.evaluasi.promoPersen}%): <strong>${formatUntungRugi(alt2.evaluasi.profitBersihLayak)}</strong></div></td></tr>
-              <tr><td data-label="Indikator"><strong>Request (Target ${hasil.input.jumlahPengunjung})</strong></td><td data-label="Solusi Utama"><strong>${u.totalPorsiTerpenuhi} / ${hasil.input.jumlahPengunjung} porsi</strong></td><td data-label="Alternatif 1"><strong>${alt1.evaluasi.totalPorsiTerpenuhi} / ${hasil.input.jumlahPengunjung} porsi</strong></td><td data-label="Alternatif 2"><strong>${alt2.evaluasi.totalPorsiTerpenuhi} / ${hasil.input.jumlahPengunjung} porsi</strong></td></tr>
+              <tr><td data-label="Indikator"><strong>Request (Target ${hasil.input.jumlahPengunjung})</strong></td><td data-label="Solusi Utama"><strong>${u.totalPorsiTerpenuhi} / ${hasil.input.jumlahPengunjung} porsi</strong></td><td data-label="Alternatif 1"><strong>${alt1.evaluasi.totalPorsiTerpenuhi} / ${hasil.input.jumlahPengunjung} porsi</strong>${alt1.saranKekurangan ? `<div class="field-hint text-neg">${alt1.saranKekurangan}</div>` : ""}</td><td data-label="Alternatif 2"><strong>${alt2.evaluasi.totalPorsiTerpenuhi} / ${hasil.input.jumlahPengunjung} porsi</strong>${alt2.saranKekurangan ? `<div class="field-hint text-neg">${alt2.saranKekurangan}</div>` : ""}</td></tr>
             </tbody>
           </table>
         </div>

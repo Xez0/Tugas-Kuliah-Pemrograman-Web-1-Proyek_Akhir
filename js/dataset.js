@@ -1,10 +1,12 @@
 // Identitas Restoran Nyata, Mahasiswa & Seed NIM 241011402572 (Seed 72 -> +Rp 7.200)
+const NIM_PROYEK = "241011402572";
+const SEED_PROYEK = Number(NIM_PROYEK.slice(-2)); // dua digit terakhir NIM -> 72
 const IDENTITAS_PROYEK = {
   nama: "Hadi Sulaiman",
-  nim: "241011402572",
+  nim: NIM_PROYEK,
   kelas: "05TPLM003",
-  seed: 72,
-  tambahanHargaSeed: 72 * 100,
+  seed: SEED_PROYEK,
+  tambahanHargaSeed: SEED_PROYEK * 100, // soal: harga dasar = harga referensi + (2 digit terakhir x 100)
   namaRestoran: "Dapur Nusantara 72",
   jenisRestoran: "Restoran Keluarga & Katering Makan Siang Harian",
   kapasitasDefault: 90

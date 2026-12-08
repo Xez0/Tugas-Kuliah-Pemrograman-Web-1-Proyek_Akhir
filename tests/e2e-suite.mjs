@@ -143,6 +143,16 @@ async function runE2ESuite() {
     const katSearch = await page.eval(() => document.querySelectorAll('#tbody-katalog-menu tr').length);
     assert('Pencarian "Rawon" menyaring tabel katalog', katSearch === 1, `Rows=${katSearch}`);
 
+    await page.goto(`${baseUrl}/profil.html`, { settleMs: 300 });
+    const anchors = await page.eval(() => ({
+      nim: !!document.querySelector('a[href="#perhitungan-nim"]') && !!document.getElementById('perhitungan-nim'),
+      aturan: !!document.querySelector('a[href="#aturan-eksplisit"]') && !!document.getElementById('aturan-eksplisit'),
+      mailto: !!document.querySelector('a[href^="mailto:"]'),
+      eksternal: !!document.querySelector('a[target="_blank"][href^="https://"]')
+    }));
+    assert('M5 profil.html: anchor #perhitungan-nim & #aturan-eksplisit tertaut + mailto + tautan eksternal',
+      anchors.nim && anchors.aturan && anchors.mailto && anchors.eksternal, JSON.stringify(anchors));
+
     console.log('\n3. Menguji Video WebM, Audio WAV, Iframe & Frameset...');
     await page.goto(`${baseUrl}/multimedia.html`, { settleMs: 800 });
     const media = await page.eval(async () => {
@@ -236,6 +246,18 @@ async function runE2ESuite() {
 
     await page.eval(() => document.querySelector('button[data-preset="konflik"]')?.click());
     await sleep(300);
+    const takeBefore = await page.eval(() => ({
+      isCheckbox: document.getElementById('input-takeaway')?.type === 'checkbox',
+      txt: document.getElementById('ringkasan-hasil-simulasi')?.textContent || ''
+    }));
+    await page.eval(() => document.getElementById('input-takeaway')?.click());
+    await sleep(300);
+    const takeAfter = await page.eval(() => document.getElementById('ringkasan-hasil-simulasi')?.textContent || '');
+    assert('Checkbox statis Takeaway: kursi penuh (+15) berubah dari "belum tertampung" menjadi "dialihkan Takeaway"',
+      takeBefore.isCheckbox && takeBefore.txt.includes('belum tertampung') && takeAfter.includes('dialihkan Takeaway'), JSON.stringify({ takeBefore, takeAfter }));
+
+    await page.eval(() => document.querySelector('button[data-preset="konflik"]')?.click());
+    await sleep(300);
     await page.goto(`${baseUrl}/evaluasi.html`, { settleMs: 500 });
     const s2 = await page.eval(() => ({
       txt: document.getElementById('evaluasi-konten-dinamis')?.textContent || '',
@@ -287,6 +309,16 @@ async function runE2ESuite() {
       return t.includes('Promo Menggerus Modal') && t.includes('Rugi Jual');
     });
     assert('Panel Parameter atur promo 40% langsung memicu deteksi Rugi Jual promo menggerus modal', ujiPromo);
+
+    await typeInput('#param-promo', '0');
+    await typeInput('#param-pengunjung', '130');
+    await page.eval(() => document.getElementById('btn-terapkan-parameter')?.click());
+    await sleep(250);
+    const ujiHabis = await page.eval(() => {
+      const t = document.getElementById('evaluasi-alternatif')?.textContent || '';
+      return t.includes('Sisa 43 porsi') && t.includes('daftar tunggu') && t.includes('Nasi & Sayur');
+    });
+    assert('Request 130 > stok Nasi & Sayur: alternatif jujur hanya 87/130 + saran sisa 43 porsi (tambah stok/kloter/daftar tunggu)', ujiHabis);
 
     for (const lp of [
       { name: 'laptop1366', w: 1366, h: 768 },

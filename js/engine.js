@@ -435,18 +435,32 @@ function bangunAlternatifSolusi(input) {
   };
   const catatanPenuh = kelebihan > 0 ? ` Kelebihan ${kelebihan} tamu dialihkan ke Takeaway / Bungkus.` : "";
 
+  const evalAlt1 = evaluasiKombinasiMenu(petaAlt1, inputAlt, { terapkanGangguan: false, modePenuh: "takeaway" });
+  const evalAlt2 = evaluasiKombinasiMenu(petaAlt2, inputAlt, { terapkanGangguan: false, modePenuh: "takeaway" });
+
+  // Jika stok memang tidak cukup untuk semua request, jelaskan sisa porsi + saran tindak lanjut nyata
+  const saranKekurangan = (ev) => {
+    const kurang = target - ev.totalPorsiTerpenuhi;
+    if (kurang <= 0) return "";
+    const habis = ev.evaluasiBahan.filter((b) => b.selisih <= 0).map((b) => b.nama);
+    const sebab = habis.length ? `stok ${habis.join(", ")} habis` : "stok/anggaran tidak cukup";
+    return `Hanya ${ev.totalPorsiTerpenuhi}/${target} porsi bisa dilayani (${sebab}). Sisa ${kurang} porsi: tambah stok, buka kloter ke-2, atau minta ${kurang} tamu masuk daftar tunggu.`;
+  };
+
   return [
     {
       kode: "ALT-1",
       judul: "Alternatif 1: Cepat, Best Seller & Takeaway",
       strategi: "Mengalihkan ke menu cepat masak (B mod 3 = 1) & Best Seller tanpa bahan kritis agar bebas defisit." + catatanPenuh,
-      evaluasi: evaluasiKombinasiMenu(petaAlt1, inputAlt, { terapkanGangguan: false, modePenuh: "takeaway" })
+      evaluasi: evalAlt1,
+      saranKekurangan: saranKekurangan(evalAlt1)
     },
     {
       kode: "ALT-2",
       judul: "Alternatif 2: Hemat Modal & Jaga Profit",
       strategi: "Memprioritaskan menu bermodal terendah agar seluruh request terlayani di bawah pagu anggaran dengan profit terjaga." + catatanPenuh,
-      evaluasi: evaluasiKombinasiMenu(petaAlt2, inputAlt, { terapkanGangguan: false, modePenuh: "takeaway" })
+      evaluasi: evalAlt2,
+      saranKekurangan: saranKekurangan(evalAlt2)
     }
   ];
 }
@@ -461,7 +475,7 @@ function jalankanSimulasiRestoran(input) {
     variasiNIM: hitungVariasiNIM(IDENTITAS_PROYEK.nim),
     input,
     validasi,
-    solusiUtama: evaluasiKombinasiMenu(input.menuDipilih, input, { terapkanGangguan: true, modePenuh: "dine-in" }),
+    solusiUtama: evaluasiKombinasiMenu(input.menuDipilih, input, { terapkanGangguan: true, modePenuh: input.izinTakeaway ? "takeaway" : "dine-in" }),
     alternatif: bangunAlternatifSolusi(input)
   };
 }
