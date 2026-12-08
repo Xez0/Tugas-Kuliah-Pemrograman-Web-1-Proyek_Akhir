@@ -328,7 +328,7 @@ function evaluasiKombinasiMenu(petaPorsi, input, opsi = {}) {
 
   const daftarKonflik = [];
   if (!patuhWaktu) daftarKonflik.push({ aturan: "Prioritas 1 — Tenggat Pendek (C mod 3 = 2)", detail: `Durasi dapur ${totalWaktuDapur} mnt melampaui tenggat ${tenggatEfektifMenit} mnt (potongan 25% dari ${tenggatNormalMenit} mnt).` });
-  if (!patuhKapasitas) daftarKonflik.push({ aturan: "Prioritas 2 — Kapasitas Restoran Penuh", detail: `${input.jumlahPengunjung} pengunjung datang melebihi kapasitas ${kapasitasKursi} kursi (+${kelebihanPengunjung} tamu tak tertampung makan di tempat).` });
+  if (!patuhKapasitas) daftarKonflik.push({ aturan: "Prioritas 2 — Kapasitas Restoran Penuh", detail: `${input.jumlahPengunjung} pengunjung datang melebihi kapasitas ${kapasitasKursi} kursi (+${kelebihanPengunjung} tamu tak tertampung makan di tempat; alihkan ke Takeaway, Waiting List, atau Kloter 2).` });
   if (!patuhBahan) daftarKonflik.push({ aturan: "Prioritas 3 — Stok 4 Bahan & Gangguan (A mod 3 = 2)", detail: bahanDefisit.map((d) => `${d.nama} kurang ${Math.abs(d.selisih)} porsi`).join(", ") + "." });
   if (!patuhAnggaran) daftarKonflik.push({ aturan: "Prioritas 4 — Batas Anggaran Modal", detail: `Rencana modal Rp ${totalBiayaRencana.toLocaleString("id-ID")} melampaui pagu Rp ${input.batasAnggaran.toLocaleString("id-ID")} (kurang Rp ${Math.abs(input.batasAnggaran - totalBiayaRencana).toLocaleString("id-ID")}).` });
   if (!patuhKuota) daftarKonflik.push({ aturan: "Prioritas 5 — Pemenuhan Request Pesanan", detail: `Hanya ${totalPorsiTerpenuhi} dari ${input.jumlahPengunjung} porsi request terpenuhi.` });
