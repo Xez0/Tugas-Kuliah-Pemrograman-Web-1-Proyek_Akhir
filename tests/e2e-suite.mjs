@@ -259,6 +259,20 @@ async function runE2ESuite() {
     assert('Dropdown Penanganan Penuh: kursi penuh (+15) berubah dari "belum tertampung" menjadi "dialihkan Takeaway"',
       takeBefore.hasSelect && takeBefore.txt.includes('belum tertampung') && takeAfter.includes('dialihkan Takeaway'), JSON.stringify({ takeBefore, takeAfter }));
 
+    await page.eval(() => document.querySelector('button[data-preset="normal"]')?.click());
+    await sleep(250);
+    await page.eval(() => {
+      const rCancel = document.querySelector('input[name="modePerubahanMendadak"][value="cancel"]');
+      if (rCancel) rCancel.checked = true;
+      const pTerdampak = document.getElementById('input-porsi-terdampak');
+      if (pTerdampak) pTerdampak.value = '1';
+      document.getElementById('form-simulasi-restoran')?.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    await sleep(250);
+    const partialCancel = await page.eval(() => document.getElementById('ringkasan-hasil-bawah')?.textContent || '');
+    assert('Porsi Terdampak = 1 hanya membatalkan 1 dari 15 porsi MN-073 (14 porsi tetap diproses, 79/80 porsi)',
+      partialCancel.includes('79 / 80 porsi') && partialCancel.includes('1 dari 15 porsi Ayam Bakar Madu (MN-073) dibatalkan mendadak (14 porsi tetap diproses'), partialCancel);
+
     await page.eval(() => document.querySelector('button[data-preset="konflik"]')?.click());
     await sleep(300);
     await page.goto(`${baseUrl}/evaluasi.html`, { settleMs: 500 });

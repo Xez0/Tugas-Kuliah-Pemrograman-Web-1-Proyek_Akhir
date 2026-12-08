@@ -390,6 +390,8 @@ function initSimulasi() {
     document.getElementById("input-waktu-normal").value = preset.waktuNormalMenit;
     document.getElementById("input-catatan").value = preset.catatanOperasional || "";
     if (selGangguan && preset.menuTerdampakId) selGangguan.value = preset.menuTerdampakId;
+    const elPorsiTerdampak = document.getElementById("input-porsi-terdampak");
+    if (elPorsiTerdampak) elPorsiTerdampak.value = preset.porsiTerdampak ?? 0;
 
     form.querySelectorAll('input[name="modePerubahanMendadak"]').forEach((r) => { r.checked = r.value === (preset.modePerubahanMendadak || "cancel"); });
     for (const b of BAHAN_BAKU) {
@@ -427,6 +429,7 @@ function initSimulasi() {
       waktuNormalMenit: rw === "" ? 0 : Number(rw),
       modePerubahanMendadak: form.querySelector('input[name="modePerubahanMendadak"]:checked')?.value || "cancel",
       menuTerdampakId: selGangguan?.value || "",
+      porsiTerdampak: Math.max(0, Number(document.getElementById("input-porsi-terdampak")?.value || 0)),
       catatanOperasional: document.getElementById("input-catatan")?.value || "",
       stokBahan,
       menuDipilih,

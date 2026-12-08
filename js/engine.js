@@ -186,17 +186,26 @@ function evaluasiKombinasiMenu(petaPorsi, input, opsi = {}) {
     let statusGangguan = "Normal";
     const hargaJualEfektif = Math.round(menu.hargaJual * (1 - promoPersen / 100));
 
-    // Aturan A mod 3 = 2: 1 pesanan dibatalkan atau dijadwalkan ulang
+    // Aturan A mod 3 = 2: 1 pesanan dibatalkan atau dijadwalkan ulang (bisa sebagian porsi atau semua)
     if (terapkanGangguan && input.menuTerdampakId === menu.id) {
+      const reqTerdampak = Number(input.porsiTerdampak || 0);
+      const jmlTerdampak = reqTerdampak > 0 ? Math.min(porsiAwal, reqTerdampak) : porsiAwal;
       switch (input.modePerubahanMendadak) {
         case "cancel":
-          porsiAktif = 0;
-          statusGangguan = "Dibatalkan (A mod 3 = 2)";
-          infoPerubahanMendadak = `${porsiAwal} porsi ${menu.nama} (${menu.id}) dibatalkan mendadak (hilang pendapatan Rp ${(porsiAwal * hargaJualEfektif).toLocaleString("id-ID")}).`;
+          porsiAktif = Math.max(0, porsiAwal - jmlTerdampak);
+          if (porsiAktif === 0) {
+            statusGangguan = "Dibatalkan (A mod 3 = 2)";
+            infoPerubahanMendadak = `${porsiAwal} porsi ${menu.nama} (${menu.id}) dibatalkan mendadak (hilang pendapatan Rp ${(porsiAwal * hargaJualEfektif).toLocaleString("id-ID")}).`;
+          } else {
+            statusGangguan = `Sebagian Batal (-${jmlTerdampak}p, sisa ${porsiAktif}p)`;
+            infoPerubahanMendadak = `${jmlTerdampak} dari ${porsiAwal} porsi ${menu.nama} (${menu.id}) dibatalkan mendadak (${porsiAktif} porsi tetap diproses; hilang pendapatan Rp ${(jmlTerdampak * hargaJualEfektif).toLocaleString("id-ID")}).`;
+          }
           break;
         case "reschedule":
-          statusGangguan = "Jadwal Ulang (+5 mnt)";
-          infoPerubahanMendadak = `${porsiAwal} porsi ${menu.nama} (${menu.id}) dijadwalkan ulang (+5 menit).`;
+          statusGangguan = jmlTerdampak < porsiAwal ? `Jadwal Ulang Sebagian (${jmlTerdampak}/${porsiAwal}p, +5 mnt)` : "Jadwal Ulang (+5 mnt)";
+          infoPerubahanMendadak = jmlTerdampak < porsiAwal
+            ? `${jmlTerdampak} dari ${porsiAwal} porsi ${menu.nama} (${menu.id}) dijadwalkan ulang (+5 menit).`
+            : `${porsiAwal} porsi ${menu.nama} (${menu.id}) dijadwalkan ulang (+5 menit).`;
           break;
       }
     }
